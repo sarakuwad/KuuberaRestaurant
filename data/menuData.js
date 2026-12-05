@@ -199,7 +199,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("bf-idli", "Morning Steamed Idli", "Breakfast", "South Indian", 120, "Served fresh from 7:00 AM with hot sambar and coconut chutney.", { isJain: true, isPopular: true }),
   m("bf-idli-wada", "Idli Wada Combo", "Breakfast", "South Indian", 140, "1 Idli + 1 Medu Wada with sambar and coconut chutney.", { isJain: true, isPopular: true }),
   m("bf-upma", "Garam Upma", "Breakfast", "South Indian", 90, "Warm tempered semolina upma garnished with fresh coriander and sev.", { isJain: true }),
-  m("bf-poha", "Kanda Poha", "Breakfast", "South Indian", 90, "Traditional Maharashtrian flattened rice tempered with mustard seeds, curry leaves, onions, and peanuts.", { isPopular: true }),
+  m("bf-poha", "Kanda Poha", "Breakfast", "South Indian", 90, "Traditional Maharashtrian flattened rice tempered with mustard seeds, curry leaves, onions, and peanuts.", { isPopular: true, image: "./assets/images/menu/poha.webp" }),
   m("bf-puri-bhaji", "Puri Bhaji", "Breakfast", "North Indian", 210, "Fluffy golden fried wheat puris served with classic spiced potato bhaji.", { isPopular: true }),
   m("bf-sheera", "Pineapple Sheera", "Breakfast", "South Indian", 90, "Sweet golden semolina halwa infused with pineapple, ghee, and dry fruits.", { isJain: true }),
   m("bf-bread-butter", "Bread Butter", "Breakfast", "Snacks", 90, "Fresh bread slices generously spread with creamy butter.", { isJain: true }),
@@ -210,7 +210,7 @@ window.KUUBERA_MENU_ITEMS = [
   // PAGE 2: MAHARASHTRIAN SPECIALITIES
   // ==========================================================================
   m("mh-1", "Upma", "Maharashtrian", "South Indian", 90, "Savoury roasted semolina tempered with mustard seeds, curry leaves, and mild spices.", { isJain: true }),
-  m("mh-2", "Poha", "Maharashtrian", "Snacks", 90, "Classic light and fluffy Maharashtrian Kanda Poha topped with farsan and fresh coriander.", { isPopular: true }),
+  m("mh-2", "Poha", "Maharashtrian", "Snacks", 90, "Classic light and fluffy Maharashtrian Kanda Poha topped with farsan and fresh coriander.", { isPopular: true, image: "./assets/images/menu/poha.webp" }),
   m("mh-3", "Vada Pav", "Maharashtrian", "Snacks", 40, "Mumbai & Pune's iconic spiced potato fritter tucked inside soft pav with spicy dry garlic chutney.", { isPopular: true, image: "./assets/images/menu/vada-pav.webp" }),
   m("mh-4", "Misal Pav", "Maharashtrian", "Snacks", 150, "Zesty sprouted moth bean usal topped with farsan, onions, and coriander, served with pav.", { isPopular: true, image: "./assets/images/menu/misal-pav.webp" }),
   m("mh-5", "Kanda Bhaji", "Maharashtrian", "Snacks", 120, "Crispy golden-fried onion and gram flour fritters—perfect with hot masala tea.", { isPopular: true, image: "./assets/images/menu/kanda-bhaji.webp" }),
@@ -293,7 +293,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("cht-3", "Chowpati Bhel (Oli Bhel)", "Pav Bhaji & Street Food", "Street Food", 140, "Mumbai Chowpatty-style wet bhel tossed with sweet-and-sour tamarind and mint chutneys.", { isJain: true, isPopular: true, image: "./assets/images/menu/bhel.webp" }),
   m("cht-4", "Shev Batata Puri", "Pav Bhaji & Street Food", "Street Food", 150, "Crisp flat puris topped with diced potatoes, three chutneys, and fine nylon sev."),
   m("cht-5", "Shev Dahi Batata Puri", "Pav Bhaji & Street Food", "Street Food", 180, "Crisp puris topped with potatoes, chilled sweetened curd, chutneys, and nylon sev."),
-  m("cht-6", "Shev Puri Dahi Puri (SPDP)", "Pav Bhaji & Street Food", "Street Food", 180, "Pune's beloved SPDP—crisp puris filled with potato/sprouts, tangy chutneys, sweet curd, and sev.", { isJain: true, isPopular: true }),
+  m("cht-6", "Shev Puri Dahi Puri (SPDP)", "Pav Bhaji & Street Food", "Street Food", 180, "Pune's beloved SPDP—crisp puris filled with potato/sprouts, tangy chutneys, sweet curd, and sev.", { isJain: true, isPopular: true, image: "./assets/images/menu/spdp.webp" }),
   m("cht-7", "Golden Bhel", "Pav Bhaji & Street Food", "Street Food", 140, "Special crunchy golden bhel mix.", { isJain: true }),
   m("cht-8", "Ragada Puri", "Pav Bhaji & Street Food", "Street Food", 120, "Crisp puris topped with warm spiced white pea ragada, chutneys, and sev.", { isJain: true }),
   m("cht-9", "Matki Bhel", "Pav Bhaji & Street Food", "Street Food", 120, "Wholesome bhel tossed with sprouted moth beans (matki), chutneys, onions, and sev."),
@@ -328,7 +328,7 @@ window.KUUBERA_MENU_ITEMS = [
   // ==========================================================================
   m("pst-1", "Hara Bhara Kabab", "Starters", "North Indian", 360, "Pan-seared spinach, green pea, and cottage cheese patties spiced with royal herbs.", { isJain: true, isPopular: true }),
   m("pst-2", "Cheese Corn Balls", "Starters", "Starters", 360, "Golden-fried crunchy spheres filled with molten cheese, sweet corn, and herbs.", { isJain: true, isPopular: true }),
-  m("pst-3", "Amritsari Tikki", "Starters", "North Indian", 360, "Crisp Punjabi spiced potato and lentil tikkis served with mint chutney."),
+  m("pst-3", "Amritsari Tikki", "Starters", "North Indian", 360, "Crisp Punjabi spiced potato and lentil tikkis served with mint chutney.", { image: "./assets/images/menu/amritsari-tikki.webp" }),
   m("pst-4", "Veg Eclair", "Starters", "Starters", 360, "Chef's special savoury stuffed vegetable and cheese starter.", { isJain: true }),
   m("pst-5", "Paneer Chatpata", "Starters", "North Indian", 370, "Soft paneer cubes tossed in a tangy, zesty chatpata masala.", { isJain: true }),
   m("pst-6", "Methi Corn Tikki", "Starters", "North Indian", 330, "Aromatic fresh fenugreek leaves and sweet corn patties grilled until crisp.", { isJain: true }),
@@ -337,7 +337,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("pst-9", "Tandoori Mushroom", "Starters", "North Indian", 320, "Fresh button mushrooms marinated in spiced hung curd and roasted in the tandoor."),
   m("pst-10", "Cheese Stuffed Mushroom", "Starters", "North Indian", 370, "Button mushrooms stuffed with seasoned cheese and herbs, char-grilled to perfection."),
   m("pst-11", "Paneer Sholay (Kuubera Special)", "Starters", "North Indian", 420, "Kuubera Special fiery and smoky tandoori paneer preparation.", { isJain: true, isPopular: true }),
-  m("pst-12", "Veg Sheek Kabab (Kuubera Special)", "Starters", "North Indian", 330, "Minced garden vegetables and spices skewered and roasted in the clay tandoor.", { isJain: true, isPopular: true }),
+  m("pst-12", "Veg Sheek Kabab (Kuubera Special)", "Starters", "North Indian", 330, "Minced garden vegetables and spices skewered and roasted in the clay tandoor.", { isJain: true, isPopular: true, image: "./assets/images/menu/seekh-kabab.webp" }),
   m("pst-13", "Palak Sheek Kabab (Kuubera Special)", "Starters", "North Indian", 330, "Iron-rich spinach and cottage cheese seekh kababs roasted on skewers.", { isJain: true }),
   m("pst-14", "Cheese Chilly Kabab", "Starters", "North Indian", 360, "Creamy cheese and green chilli kababs with a melt-in-the-mouth texture.", { isJain: true }),
   m("pst-15", "Paneer Lasuni Tikka", "Starters", "North Indian", 390, "Cottage cheese cubes marinated in a bold roasted garlic and yogurt marinade."),
@@ -512,7 +512,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("cha-6", "Veg 65", "Chinese", "Chinese", 340, "South-meets-Chinese spiced crispy vegetable nuggets tempered with curry leaves and chillies.", { isJain: true }),
   m("cha-7", "Spicy Roasted Chilli Potato", "Chinese", "Chinese", 360, "Crispy potato wedges wok-tossed with fiery red chillies, sesame, and spring onions."),
   m("cha-8", "Veg Finger", "Chinese", "Chinese", 340, "Crunchy golden-fried spiced vegetable fingers.", { isJain: true }),
-  m("cha-9", "Chinese Bhel", "Chinese", "Chinese", 290, "Crispy fried noodles tossed with julienned cabbage, carrots, capsicum, and tangy Schezwan sauce.", { isJain: true, isPopular: true }),
+  m("cha-9", "Chinese Bhel", "Chinese", "Chinese", 290, "Crispy fried noodles tossed with julienned cabbage, carrots, capsicum, and tangy Schezwan sauce.", { isJain: true, isPopular: true, image: "./assets/images/menu/chinese-bhel.webp" }),
   m("cha-10", "Veg Lolly Pop", "Chinese", "Chinese", 320, "Spiced minced vegetable lollipops fried crisp and served with Schezwan dip.", { isJain: true }),
   m("cha-11", "Paneer Chilly Dry (Kuubera Special)", "Chinese", "Chinese", 390, "Kuubera Special batter-fried cottage cheese cubes wok-tossed with bell peppers and chillies.", { isJain: true, isPopular: true }),
   m("cha-12", "Paneer 65 (Kuubera Special)", "Chinese", "Chinese", 420, "Kuubera Special crisp paneer cubes tossed in a fiery yogurt, curry leaf, and chilli tempering.", { isJain: true, isPopular: true }),
@@ -525,7 +525,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("cha-19", "Paneer Cranchi Dry (Kuubera Special)", "Chinese", "Chinese", 420, "Kuubera Special extra-crunchy coated paneer fingers with dipping sauce.", { isJain: true, isPopular: true }),
   m("cha-20", "Veg Hongkong Paneer", "Chinese", "Chinese", 430, "Cottage cheese and exotic veggies tossed in a sweet-and-spicy Hong Kong style glaze.", { isJain: true }),
   m("cha-21", "Paneer Splendar (Red, Kaju, Paneer)", "Chinese", "Chinese", 420, "Rich oriental fusion starter featuring soft paneer and roasted cashews in red glaze.", { isJain: true }),
-  m("cha-22", "Veg Spring Roll (Red, Yellow, Dry)", "Chinese", "Chinese", 370, "Crispy golden pastry rolls stuffed with seasoned julienned vegetables.", { isJain: true, isPopular: true }),
+  m("cha-22", "Veg Spring Roll (Red, Yellow, Dry)", "Chinese", "Chinese", 370, "Crispy golden pastry rolls stuffed with seasoned julienned vegetables.", { isJain: true, isPopular: true, image: "./assets/images/menu/veg-spring-roll.webp" }),
   m("cha-23", "Paneer Spring Roll", "Chinese", "Chinese", 390, "Crisp golden rolls stuffed with spiced cottage cheese and vegetables.", { isJain: true }),
   m("cha-24", "Paneer Crispy", "Chinese", "Chinese", 420, "Crunchy batter-fried paneer strips tossed in tangy Schezwan dressing.", { isJain: true }),
 
@@ -537,7 +537,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("chg-5", "Paneer Chilly Gravy", "Chinese", "Chinese", 390, "Batter-fried paneer and capsicum in a spicy soy-chilli gravy.", { isJain: true }),
 
   // CHINESE RICE (Page 6)
-  m("chr-1", "Veg Fried Rice", "Chinese", "Chinese", 320, "Wok-tossed fragrant rice with finely diced carrots, French beans, cabbage, and capsicum.", { isJain: true, isPopular: true }),
+  m("chr-1", "Veg Fried Rice", "Chinese", "Chinese", 320, "Wok-tossed fragrant rice with finely diced carrots, French beans, cabbage, and capsicum.", { isJain: true, isPopular: true, image: "./assets/images/menu/fried-rice.webp" }),
   m("chr-2", "Veg Schezwan Fried Rice", "Chinese", "Chinese", 330, "Spicy wok-tossed fried rice infused with house Schezwan pepper sauce.", { isJain: true, isPopular: true }),
   m("chr-3", "Manchurian Rice (With Gravy)", "Chinese", "Chinese", 360, "Wok-tossed fried rice served with savoury Veg Manchurian gravy.", { isJain: true }),
   m("chr-4", "Spl Hot Pot Rice (English Veg Brown)", "Chinese", "Chinese", 360, "Special oriental brown-gravy hot pot rice with exotic English vegetables.", { isJain: true }),
