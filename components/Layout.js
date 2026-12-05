@@ -291,7 +291,7 @@
   }
 
   // Rich Royal-Blue Footer with Gold Detailing (#12)
-  function Footer({ onNavigate, onOpenReservation, onOpenAdmin, config }) {
+  function Footer({ onNavigate, onOpenReservation, onOpenWhatsAppEnquiry, onOpenAdmin, config }) {
     return h(
       "footer",
       {
@@ -484,16 +484,25 @@
                 `Phone: ${config.contact.phoneDisplay}`
               ),
               h(
-                "a",
+                "button",
                 {
-                  href: `https://wa.me/${config.contact.whatsappNumber}?text=${encodeURIComponent(
-                    "Hello Kuubera Pure Veg, I would like to enquire about dining / table reservation."
-                  )}`,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
+                  type: "button",
+                  onClick: () => {
+                    if (onOpenWhatsAppEnquiry) {
+                      onOpenWhatsAppEnquiry();
+                    } else {
+                      window.open(
+                        `https://wa.me/${config.contact.whatsappNumber}?text=${encodeURIComponent(
+                          "Hello Kuubera Pure Veg, I would like to enquire about dining / table reservation."
+                        )}`,
+                        "_blank",
+                        "noopener,noreferrer"
+                      );
+                    }
+                  },
                   className: "inline-block text-xs uppercase tracking-widest text-emerald-400 hover:text-emerald-300 font-semibold"
                 },
-                "Chat on WhatsApp →"
+                "WhatsApp Enquiry →"
               )
             )
           )

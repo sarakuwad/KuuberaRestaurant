@@ -22,6 +22,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.path = "/index.html"
         return super().do_GET()
 
+    def do_POST(self):
+        # Provide a clean JSON response for /api/enquiry when testing locally via server.py
+        clean_path = self.path.split("?", 1)[0]
+        if clean_path == "/api/enquiry":
+            import json
+            length = int(self.headers.get("Content-Length", 0))
+            raw = self.rfile.read(length).decode("utf-8", errors="ignore") if length else "{}"
+            try:
+                body = json.loads(raw)
+            except Exception:
+                body = {}
+            payload = {
+                "ok": False,
+                "status": "not_configured",
+                "message": "Local preview server does not host WhatsApp Cloud API credentials. Deploy on Vercel with environment variables configured, or send your enquiry directly on WhatsApp (+91 90281 67333).",
+                "primaryWhatsAppUrl": "https://wa.me/919028167333"
+            }
+            data = json.dumps(payload).encode("utf-8")
+            self.send_response(503)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        self.send_error(405, "Method Not Allowed")
+
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')

@@ -15,8 +15,6 @@ window.KUUBERA_LAWNS_DATA = {
   description:
     "Introducing Kuubera Lawns — our newly unveiled open-air outdoor venue at Varve Budruk, Pune. Framed by warm architectural lighting, an illuminated Kuubera waterfall feature wall, and lush greenery, Kuubera Lawns brings together contemporary elegance and Kuubera's signature pure vegetarian & Jain culinary hospitality for every milestone occasion.",
   heroImage: "./assets/images/kuubera-lawns.webp",
-  secondaryPhoneDisplay: "+91 98508 29963",
-  secondaryPhoneClean: "+919850829963",
   partyOrderNotice: "We Accept Party Orders & Custom Pure Veg / Jain Event Catering",
 
   eventTypes: [

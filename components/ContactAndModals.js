@@ -8,14 +8,15 @@
   const h = React.createElement;
   const { GoldOrnamentDivider, KuuberaLogo } = window.KuuberaBrand;
   const { formatDishPrice } = window.KuuberaMenu;
+  const { submitEnquiry, EnquiryStatusBanner } = window.KuuberaEnquiry;
 
-  // Helper to build WhatsApp URL to +91 90281 67333
+  // Helper to build public primary WhatsApp URL (+91 90281 67333 ONLY)
   function buildWhatsAppUrl(whatsappNumber, messageText) {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(messageText)}`;
   }
 
   // 9. LOCATION & CONTACT SECTION ("WE LOOK FORWARD TO WELCOMING YOU")
-  function ContactLocationSection({ config }) {
+  function ContactLocationSection({ config, onOpenWhatsAppEnquiry }) {
     const [activeFormTab, setActiveFormTab] = React.useState("reservation"); // "reservation" | "enquiry"
 
     // Table Reservation Enquiry State
@@ -23,11 +24,13 @@
       name: "",
       phone: "",
       date: "",
-      time: "08:00 PM",
+      time: "08:00 PM (Dinner)",
       guests: "4 Guests",
       dietary: "Pure Vegetarian (Standard)",
       notes: ""
     });
+    const [resSubmitting, setResSubmitting] = React.useState(false);
+    const [resResult, setResResult] = React.useState(null);
 
     // General Contact Enquiry State
     const [enqForm, setEnqForm] = React.useState({
@@ -36,41 +39,67 @@
       subject: "Family Dining / Group Enquiry",
       message: ""
     });
+    const [enqSubmitting, setEnqSubmitting] = React.useState(false);
+    const [enqResult, setEnqResult] = React.useState(null);
 
-    const handleReservationSubmit = (e) => {
+    const handleReservationSubmit = async (e) => {
       e.preventDefault();
-      const lines = [
-        "*TABLE RESERVATION ENQUIRY — KUUBERA PURE VEG*",
-        "----------------------------------------",
-        `*Guest Name:* ${resForm.name || "Guest"}`,
-        `*Phone Number:* ${resForm.phone || "Not provided"}`,
-        `*Preferred Date:* ${resForm.date || "Today"}`,
-        `*Preferred Time:* ${resForm.time}`,
-        `*Party Size:* ${resForm.guests}`,
-        `*Dietary Preference:* ${resForm.dietary}`,
-        resForm.notes ? `*Special Notes:* ${resForm.notes}` : "",
-        "----------------------------------------",
-        "Please let us know table availability at Kuubera Pure Veg, Varve Budruk."
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, lines), "_blank", "noopener,noreferrer");
+      if (resSubmitting) return;
+      setResSubmitting(true);
+      setResResult(null);
+      const res = await submitEnquiry(
+        {
+          enquiryType: "Table Reservation Enquiry",
+          name: resForm.name,
+          phone: resForm.phone,
+          date: resForm.date,
+          time: resForm.time,
+          guests: resForm.guests,
+          dietary: resForm.dietary,
+          message: resForm.notes
+        },
+        config
+      );
+      setResResult(res);
+      setResSubmitting(false);
+      if (res.ok) {
+        setResForm({
+          name: "",
+          phone: "",
+          date: "",
+          time: "08:00 PM (Dinner)",
+          guests: "4 Guests",
+          dietary: "Pure Vegetarian (Standard)",
+          notes: ""
+        });
+      }
     };
 
-    const handleEnquirySubmit = (e) => {
+    const handleEnquirySubmit = async (e) => {
       e.preventDefault();
-      const lines = [
-        "*GENERAL ENQUIRY — KUUBERA PURE VEG*",
-        "----------------------------------------",
-        `*Name:* ${enqForm.name || "Guest"}`,
-        `*Phone:* ${enqForm.phone || "Not provided"}`,
-        `*Topic:* ${enqForm.subject}`,
-        `*Message:* ${enqForm.message}`,
-        "----------------------------------------"
-      ].join("\n");
-
-      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, lines), "_blank", "noopener,noreferrer");
+      if (enqSubmitting) return;
+      setEnqSubmitting(true);
+      setEnqResult(null);
+      const res = await submitEnquiry(
+        {
+          enquiryType: "General Contact Enquiry",
+          name: enqForm.name,
+          phone: enqForm.phone,
+          subject: enqForm.subject,
+          message: enqForm.message
+        },
+        config
+      );
+      setEnqResult(res);
+      setEnqSubmitting(false);
+      if (res.ok) {
+        setEnqForm({
+          name: "",
+          phone: "",
+          subject: "Family Dining / Group Enquiry",
+          message: ""
+        });
+      }
     };
 
     return h(
@@ -247,14 +276,23 @@
                   "CALL NOW"
                 ),
                 h(
-                  "a",
+                  "button",
                   {
-                    href: buildWhatsAppUrl(
-                      config.contact.whatsappNumber,
-                      "Hello Kuubera Pure Veg, I would like to enquire about dining / directions."
-                    ),
-                    target: "_blank",
-                    rel: "noopener noreferrer",
+                    type: "button",
+                    onClick: () => {
+                      if (onOpenWhatsAppEnquiry) {
+                        onOpenWhatsAppEnquiry();
+                      } else {
+                        window.open(
+                          buildWhatsAppUrl(
+                            config.contact.whatsappNumber,
+                            "Hello Kuubera Pure Veg, I would like to enquire about dining / directions."
+                          ),
+                          "_blank",
+                          "noopener,noreferrer"
+                        );
+                      }
+                    },
                     className:
                       "flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold uppercase tracking-[0.16em] bg-emerald-700 text-[#FFF9EF] border border-emerald-400/50 rounded-sm hover:bg-emerald-600 transition-all text-center shadow-md"
                   },
@@ -524,19 +562,22 @@
                     })
                   ),
 
+                  h(EnquiryStatusBanner, { result: resResult, config }),
+
                   h(
                     "button",
                     {
                       type: "submit",
+                      disabled: resSubmitting,
                       className:
-                        "w-full py-3.5 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] transition-all"
+                        "w-full py-3.5 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] disabled:opacity-60 transition-all"
                     },
-                    "SEND TABLE ENQUIRY VIA WHATSAPP →"
+                    resSubmitting ? "SUBMITTING ENQUIRY..." : "SUBMIT TABLE ENQUIRY →"
                   ),
                   h(
                     "p",
                     { className: "text-[11px] text-[#E8D7A5]/70 text-center" },
-                    "Opens an instant WhatsApp conversation with Kuubera Pure Veg (+91 90281 67333) to confirm your table directly with our team."
+                    "Routes your table enquiry to Kuubera Pure Veg's official WhatsApp desk (+91 90281 67333). Availability is confirmed directly by our team."
                   )
                 )
               : // FORM 2: GENERAL CONTACT ENQUIRY FORM
@@ -644,6 +685,8 @@
                     })
                   ),
 
+                  h(EnquiryStatusBanner, { result: enqResult, config }),
+
                   h(
                     "div",
                     { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
@@ -651,10 +694,11 @@
                       "button",
                       {
                         type: "submit",
+                        disabled: enqSubmitting,
                         className:
-                          "w-full py-3.5 px-4 text-xs font-bold uppercase tracking-[0.18em] bg-emerald-700 text-[#FFF9EF] border border-emerald-400/50 rounded-sm hover:bg-emerald-600 transition-all"
+                          "w-full py-3.5 px-4 text-xs font-bold uppercase tracking-[0.18em] bg-emerald-700 text-[#FFF9EF] border border-emerald-400/50 rounded-sm hover:bg-emerald-600 disabled:opacity-60 transition-all"
                       },
-                      "SEND ON WHATSAPP →"
+                      enqSubmitting ? "SUBMITTING..." : "SUBMIT ENQUIRY →"
                     ),
                     h(
                       "a",
@@ -673,7 +717,7 @@
     );
   }
 
-  // BOOK A TABLE MODAL (Accessible from Sticky Navbar from anywhere on the site)
+  // BOOK A TABLE MODAL
   function ReservationModal({ isOpen, onClose, config }) {
     const [form, setForm] = React.useState({
       name: "",
@@ -684,28 +728,35 @@
       dietary: "Pure Vegetarian (Standard)",
       notes: ""
     });
+    const [isSubmitting, setIsSubmitting] = React.useState(false);
+    const [result, setResult] = React.useState(null);
+
+    React.useEffect(() => {
+      if (!isOpen) setResult(null);
+    }, [isOpen]);
 
     if (!isOpen) return null;
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
-      const text = [
-        "*TABLE RESERVATION ENQUIRY — KUUBERA PURE VEG*",
-        "----------------------------------------",
-        `*Name:* ${form.name}`,
-        `*Phone:* ${form.phone}`,
-        `*Date:* ${form.date || "Today"}`,
-        `*Time:* ${form.time}`,
-        `*Guests:* ${form.guests}`,
-        `*Dietary:* ${form.dietary}`,
-        form.notes ? `*Notes:* ${form.notes}` : "",
-        "----------------------------------------"
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, text), "_blank", "noopener,noreferrer");
-      onClose();
+      if (isSubmitting) return;
+      setIsSubmitting(true);
+      setResult(null);
+      const res = await submitEnquiry(
+        {
+          enquiryType: "Table Reservation Enquiry",
+          name: form.name,
+          phone: form.phone,
+          date: form.date,
+          time: form.time,
+          guests: form.guests,
+          dietary: form.dietary,
+          message: form.notes
+        },
+        config
+      );
+      setResult(res);
+      setIsSubmitting(false);
     };
 
     return h(
@@ -754,6 +805,7 @@
         h(
           "form",
           { onSubmit: handleSubmit, className: "p-6 space-y-4" },
+          h(EnquiryStatusBanner, { result, config }),
           h(
             "div",
             { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" },
@@ -1089,28 +1141,40 @@
       dietary: "Pure Vegetarian (Standard)",
       notes: ""
     });
-    const [enquirySent, setEnquirySent] = React.useState(false);
+    const [isSubmitting, setIsSubmitting] = React.useState(false);
+    const [result, setResult] = React.useState(null);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
-      const text = [
-        "*TABLE RESERVATION ENQUIRY — KUUBERA PURE VEG*",
-        "----------------------------------------",
-        `*Customer Name:* ${form.name}`,
-        `*Mobile Number:* ${form.phone}`,
-        `*Date:* ${form.date || "Today"}`,
-        `*Preferred Time:* ${form.time}`,
-        `*Number of Guests:* ${form.guests}`,
-        `*Dietary Preference:* ${form.dietary}`,
-        form.notes ? `*Special Requests:* ${form.notes}` : "",
-        "----------------------------------------",
-        "Note: Awaiting confirmation from Kuubera Pure Veg desk."
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, text), "_blank", "noopener,noreferrer");
-      setEnquirySent(true);
+      if (isSubmitting) return;
+      setIsSubmitting(true);
+      setResult(null);
+      const res = await submitEnquiry(
+        {
+          enquiryType: "Table Reservation Enquiry",
+          name: form.name,
+          phone: form.phone,
+          date: form.date,
+          time: form.time,
+          guests: form.guests,
+          dietary: form.dietary,
+          message: form.notes
+        },
+        config
+      );
+      setResult(res);
+      setIsSubmitting(false);
+      if (res.ok) {
+        setForm({
+          name: "",
+          phone: "",
+          date: "",
+          time: "08:00 PM (Dinner)",
+          guests: "4 Guests",
+          dietary: "Pure Vegetarian (Standard)",
+          notes: ""
+        });
+      }
     };
 
     return h(
@@ -1209,17 +1273,7 @@
               )
             ),
 
-            enquirySent &&
-              h(
-                "div",
-                { className: "mb-6 p-4 rounded-sm bg-[#10265C] border border-[#D4AF37] text-xs text-[#FFF9EF] space-y-1" },
-                h("p", { className: "font-bold text-[#D4AF37] uppercase tracking-wider" }, "Enquiry Prepared for WhatsApp"),
-                h(
-                  "p",
-                  { className: "text-[#E8D7A5]" },
-                  "Your reservation enquiry has been opened in WhatsApp (+91 90281 67333). Please send the pre-filled message—your table will be confirmed once our team replies or calls you back."
-                )
-              ),
+            h("div", { className: "mb-6" }, h(EnquiryStatusBanner, { result, config })),
 
             h(
               "form",
@@ -1363,10 +1417,11 @@
                   "button",
                   {
                     type: "submit",
+                    disabled: isSubmitting,
                     className:
-                      "flex-1 py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] transition-all"
+                      "flex-1 py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] disabled:opacity-60 transition-all"
                   },
-                  "SUBMIT ENQUIRY →"
+                  isSubmitting ? "SUBMITTING ENQUIRY..." : "SUBMIT ENQUIRY →"
                 ),
                 h(
                   "a",

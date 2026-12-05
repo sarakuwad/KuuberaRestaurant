@@ -22,6 +22,7 @@
   const { SignatureDishesSection, InteractiveMenuSection } = window.KuuberaMenu;
   const { GallerySection, ReviewsSection } = window.KuuberaGalleryReviews;
   const { ContactLocationSection, BookTablePage, ReservationModal, PrintableMenuModal } = window.KuuberaContactModals;
+  const { WhatsAppEnquiryModal } = window.KuuberaEnquiry;
   const { OwnerAdminDrawer } = window.KuuberaAdmin;
   const { GoldOrnamentDivider } = window.KuuberaBrand;
 
@@ -243,6 +244,7 @@
     const [currentPage, setCurrentPage] = React.useState(resolvePageFromLocation);
     const [lawnsEventFocus, setLawnsEventFocus] = React.useState("Weddings & Receptions");
     const [reservationModalOpen, setReservationModalOpen] = React.useState(false);
+    const [whatsappModalOpen, setWhatsappModalOpen] = React.useState(false);
     const [printableMenuOpen, setPrintableMenuOpen] = React.useState(false);
     const [adminDrawerOpen, setAdminDrawerOpen] = React.useState(false);
 
@@ -419,7 +421,10 @@
               subtitle: PAGE_META.contact.subtitle,
               onBackHome: () => navigateTo("home")
             }),
-            h(ContactLocationSection, { config })
+            h(ContactLocationSection, {
+              config,
+              onOpenWhatsAppEnquiry: () => setWhatsappModalOpen(true)
+            })
           ),
 
         // ==================== ROUTE: /book (BOOK A TABLE) ====================
@@ -444,11 +449,12 @@
         h(Footer, {
           onNavigate: navigateTo,
           onOpenReservation: () => navigateTo("book"),
+          onOpenWhatsAppEnquiry: () => setWhatsappModalOpen(true),
           onOpenAdmin: () => setAdminDrawerOpen(true),
           config
         }),
 
-      // Subtle Floating WhatsApp Quick Action (On Inner Pages so Homepage ambience stays uncluttered)
+      // Floating WhatsApp Enquiry Button (Opens Unified Enquiry Router)
       currentPage !== "home" &&
         h(
           "div",
@@ -456,14 +462,11 @@
             className: "fixed bottom-5 right-5 z-40 flex items-center gap-2 no-print"
           },
           h(
-            "a",
+            "button",
             {
-              href: `https://wa.me/${config.contact.whatsappNumber}?text=${encodeURIComponent(
-                "Hello Kuubera Pure Veg, I would like to enquire about dining / table reservation."
-              )}`,
-              target: "_blank",
-              rel: "noopener noreferrer",
-              "aria-label": "Chat with Kuubera Pure Veg on WhatsApp",
+              type: "button",
+              onClick: () => setWhatsappModalOpen(true),
+              "aria-label": "Send WhatsApp Enquiry to Kuubera Pure Veg",
               className:
                 "inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-semibold text-xs uppercase tracking-wider shadow-[0_6px_20px_rgba(5,150,105,0.5)] border border-[#D4AF37] hover:bg-emerald-500 hover:scale-105 transition-all"
             },
@@ -473,6 +476,11 @@
         ),
 
       // Modals & Owner Admin Studio Drawer
+      h(WhatsAppEnquiryModal, {
+        isOpen: whatsappModalOpen,
+        onClose: () => setWhatsappModalOpen(false),
+        config
+      }),
       h(ReservationModal, {
         isOpen: reservationModalOpen,
         onClose: () => setReservationModalOpen(false),

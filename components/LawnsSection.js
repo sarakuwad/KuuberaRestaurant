@@ -12,10 +12,7 @@
 (function () {
   const h = React.createElement;
   const { GoldOrnamentDivider } = window.KuuberaBrand;
-
-  function buildWhatsAppUrl(phoneDigits, message) {
-    return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`;
-  }
+  const { submitEnquiry, EnquiryStatusBanner } = window.KuuberaEnquiry;
 
   // Bespoke Minimalist Antique-Gold SVG Icons for Events & Venue Highlights
   function LawnsIcon({ type, className = "w-5 h-5 text-[#D4AF37]" }) {
@@ -82,36 +79,52 @@
       notes: ""
     });
 
+    const [isSubmitting, setIsSubmitting] = React.useState(false);
+    const [result, setResult] = React.useState(null);
+
     React.useEffect(() => {
       if (preselectedEvent) {
         setForm((prev) => ({ ...prev, eventType: preselectedEvent }));
       }
     }, [preselectedEvent]);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
-      const text = [
-        "*KUUBERA LAWNS — EVENT & FUNCTION ENQUIRY*",
-        "----------------------------------------",
-        `*Name:* ${form.name}`,
-        `*Phone:* ${form.phone}`,
-        `*Event / Occasion:* ${form.eventType}`,
-        `*Preferred Date:* ${form.date || "Flexible / To be discussed"}`,
-        `*Estimated Guests:* ${form.guestEstimate}`,
-        `*Catering Preference:* ${form.catering}`,
-        form.notes ? `*Event Details / Requests:* ${form.notes}` : "",
-        "----------------------------------------",
-        "Sent via Kuubera Pure Veg & Lawns Website"
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, text), "_blank", "noopener,noreferrer");
+      if (isSubmitting) return;
+      setIsSubmitting(true);
+      setResult(null);
+      const res = await submitEnquiry(
+        {
+          enquiryType: "Kuubera Lawns Event Enquiry",
+          name: form.name,
+          phone: form.phone,
+          eventType: form.eventType,
+          date: form.date,
+          guests: form.guestEstimate,
+          dietary: form.catering,
+          message: form.notes
+        },
+        config
+      );
+      setResult(res);
+      setIsSubmitting(false);
+      if (res.ok) {
+        setForm({
+          name: "",
+          phone: "",
+          eventType: preselectedEvent || "Weddings & Receptions",
+          date: "",
+          guestEstimate: "50 – 100 Guests",
+          catering: "100% Pure Vegetarian Menu",
+          notes: ""
+        });
+      }
     };
 
     return h(
       "form",
       { onSubmit: handleSubmit, className: "space-y-4" },
+      h(EnquiryStatusBanner, { result, config }),
       h(
         "div",
         { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" },
@@ -280,10 +293,11 @@
           "button",
           {
             type: "submit",
+            disabled: isSubmitting,
             className:
-              "flex-1 py-3.5 px-6 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFFFFF] border border-[#D4AF37]/70 rounded-sm shadow-lg hover:bg-[#a1252e] transition-all"
+              "flex-1 py-3.5 px-6 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFFFFF] border border-[#D4AF37]/70 rounded-sm shadow-lg hover:bg-[#a1252e] disabled:opacity-60 transition-all"
           },
-          "Send Event Enquiry on WhatsApp →"
+          isSubmitting ? "Submitting Event Enquiry..." : "Submit Event Enquiry →"
         ),
         h(
           "a",
@@ -296,23 +310,16 @@
         )
       ),
 
-      lawnsData.secondaryPhoneDisplay &&
+      h(
+        "p",
+        { className: "text-[11px] text-[#E8D7A5]/75 text-center pt-1" },
+        "Official Kuubera Lawns Enquiry Desk: ",
         h(
-          "p",
-          { className: "text-[11px] text-[#E8D7A5]/75 text-center pt-1" },
-          "Direct Event & Party Order Desk: ",
-          h(
-            "a",
-            { href: `tel:${config.contact.phoneClean}`, className: "text-[#D4AF37] hover:underline font-medium" },
-            config.contact.phoneDisplay
-          ),
-          "  •  ",
-          h(
-            "a",
-            { href: `tel:${lawnsData.secondaryPhoneClean}`, className: "text-[#D4AF37] hover:underline font-medium" },
-            lawnsData.secondaryPhoneDisplay
-          )
+          "a",
+          { href: `tel:${config.contact.phoneClean}`, className: "text-[#D4AF37] hover:underline font-medium" },
+          config.contact.phoneDisplay
         )
+      )
     );
   }
 
