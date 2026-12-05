@@ -16,6 +16,7 @@
   const h = React.createElement;
   const { Navbar, Footer } = window.KuuberaLayout;
   const { HeroSection, VideoReelsCarouselSection, AboutSection, SpecialExperienceSection } = window.KuuberaHeroAbout;
+  const { LawnsShowcaseSection, KuuberaLawnsPage } = window.KuuberaLawns;
   const { SignatureDishesSection, InteractiveMenuSection } = window.KuuberaMenu;
   const { GallerySection, ReviewsSection } = window.KuuberaGalleryReviews;
   const { ContactLocationSection, ReservationModal, PrintableMenuModal } = window.KuuberaContactModals;
@@ -36,6 +37,11 @@
       title: "Our Menu | 14-Category Pure Veg & Jain Multi-Cuisine Menu — Kuubera Pure Veg",
       heading: "OUR MENU",
       subtitle: "South Indian, North Indian, Punjabi, Chinese, Pav Bhaji & Special Jain Delicacies"
+    },
+    lawns: {
+      title: "Kuubera Lawns | Outdoor Events, Weddings, Corporate Gatherings & Celebrations — Pune",
+      heading: "KUUBERA LAWNS",
+      subtitle: "Open-Air Venue for Weddings, Corporate Events, Birthdays & Festivities at Varve Budruk, Pune"
     },
     gallery: {
       title: "Gallery | A Glimpse of Kuubera (@_kuubera_) — Interiors, Ambience & Food",
@@ -109,7 +115,7 @@
     // Load initial data from editable `/data/*.js` files (with optional localStorage overrides from Admin Studio)
     const [config, setConfig] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_config_v4");
+        const saved = localStorage.getItem("kuubera_config_v5");
         return saved ? JSON.parse(saved) : window.KUUBERA_CONFIG;
       } catch (e) {
         return window.KUUBERA_CONFIG;
@@ -118,7 +124,7 @@
 
     const [menuItems, setMenuItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_menu_v4");
+        const saved = localStorage.getItem("kuubera_menu_v5");
         return saved ? JSON.parse(saved) : window.KUUBERA_MENU_ITEMS;
       } catch (e) {
         return window.KUUBERA_MENU_ITEMS;
@@ -127,7 +133,7 @@
 
     const [signatureDishes, setSignatureDishes] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_signatures_v4");
+        const saved = localStorage.getItem("kuubera_signatures_v5");
         return saved ? JSON.parse(saved) : window.KUUBERA_SIGNATURE_DISHES;
       } catch (e) {
         return window.KUUBERA_SIGNATURE_DISHES;
@@ -136,7 +142,7 @@
 
     const [galleryItems, setGalleryItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_gallery_v4");
+        const saved = localStorage.getItem("kuubera_gallery_v5");
         return saved ? JSON.parse(saved) : window.KUUBERA_GALLERY_ITEMS;
       } catch (e) {
         return window.KUUBERA_GALLERY_ITEMS;
@@ -151,34 +157,34 @@
     // Persist owner edits automatically
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_config_v4", JSON.stringify(config));
+        localStorage.setItem("kuubera_config_v5", JSON.stringify(config));
       } catch (e) {}
     }, [config]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_menu_v4", JSON.stringify(menuItems));
+        localStorage.setItem("kuubera_menu_v5", JSON.stringify(menuItems));
       } catch (e) {}
     }, [menuItems]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_signatures_v4", JSON.stringify(signatureDishes));
+        localStorage.setItem("kuubera_signatures_v5", JSON.stringify(signatureDishes));
       } catch (e) {}
     }, [signatureDishes]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_gallery_v4", JSON.stringify(galleryItems));
+        localStorage.setItem("kuubera_gallery_v5", JSON.stringify(galleryItems));
       } catch (e) {}
     }, [galleryItems]);
 
     const handleResetToDefaults = () => {
       try {
-        localStorage.removeItem("kuubera_config_v4");
-        localStorage.removeItem("kuubera_menu_v4");
-        localStorage.removeItem("kuubera_signatures_v4");
-        localStorage.removeItem("kuubera_gallery_v4");
+        localStorage.removeItem("kuubera_config_v5");
+        localStorage.removeItem("kuubera_menu_v5");
+        localStorage.removeItem("kuubera_signatures_v5");
+        localStorage.removeItem("kuubera_gallery_v5");
       } catch (e) {}
       setConfig(window.KUUBERA_CONFIG);
       setMenuItems(window.KUUBERA_MENU_ITEMS);
@@ -187,15 +193,17 @@
     };
 
     // Page Navigation & Hash Routing
+    const VALID_PAGES = ["home", "about", "menu", "lawns", "gallery", "reviews", "contact"];
     const getPageFromHash = () => {
       const hash = (window.location.hash || "").replace("#", "").toLowerCase();
-      if (["home", "about", "menu", "gallery", "reviews", "contact"].includes(hash)) {
+      if (VALID_PAGES.includes(hash)) {
         return hash;
       }
       return "home";
     };
 
     const [currentPage, setCurrentPage] = React.useState(getPageFromHash);
+    const [lawnsEventFocus, setLawnsEventFocus] = React.useState("Weddings & Receptions");
     const [reservationModalOpen, setReservationModalOpen] = React.useState(false);
     const [printableMenuOpen, setPrintableMenuOpen] = React.useState(false);
     const [adminDrawerOpen, setAdminDrawerOpen] = React.useState(false);
@@ -207,7 +215,7 @@
           setAdminDrawerOpen(true);
           return;
         }
-        if (["home", "about", "menu", "gallery", "reviews", "contact"].includes(hash)) {
+        if (VALID_PAGES.includes(hash)) {
           setCurrentPage(hash);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -226,6 +234,16 @@
       setCurrentPage(pageId);
       window.location.hash = pageId;
       window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const navigateToLawnsEnquiry = (eventTitle) => {
+      if (eventTitle) setLawnsEventFocus(eventTitle);
+      setCurrentPage("lawns");
+      window.location.hash = "lawns";
+      setTimeout(() => {
+        const el = document.getElementById("lawns-enquiry-form");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 120);
     };
 
     return h(
@@ -264,6 +282,11 @@
               config,
               isFullPage: false,
               onNavigate: navigateTo
+            }),
+            h(LawnsShowcaseSection, {
+              config,
+              onExploreLawns: () => navigateTo("lawns"),
+              onEnquireEvent: navigateToLawnsEnquiry
             }),
             h(SignatureDishesSection, {
               signatureDishes,
@@ -350,7 +373,19 @@
             })
           ),
 
-        // ==================== PAGE 4: GALLERY ====================
+        // ==================== PAGE 4: KUUBERA LAWNS (OUTDOOR EVENTS & CELEBRATIONS) ====================
+        currentPage === "lawns" &&
+          h(
+            React.Fragment,
+            null,
+            h(KuuberaLawnsPage, {
+              config,
+              onNavigate: navigateTo,
+              initialEventType: lawnsEventFocus
+            })
+          ),
+
+        // ==================== PAGE 5: GALLERY ====================
         currentPage === "gallery" &&
           h(
             React.Fragment,

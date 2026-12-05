@@ -15,6 +15,7 @@
 
 window.KUUBERA_GALLERY_CATEGORIES = [
   "All",
+  "Kuubera Lawns",
   "Restaurant Interiors",
   "Exterior & Entrance",
   "Food Photographs",
@@ -24,6 +25,18 @@ window.KUUBERA_GALLERY_CATEGORIES = [
 ];
 
 window.KUUBERA_GALLERY_ITEMS = [
+  {
+    id: "gal-lawns",
+    title: "Kuubera Lawns — Twilight Outdoor Event Courtyard",
+    category: "Kuubera Lawns",
+    caption: "Our open-air outdoor venue with illuminated KUUBERA waterfall wall and candlelit banquet dining for weddings, corporate events, birthdays, and festivities.",
+    instagramRef: "@_kuubera_ • Kuubera Lawns",
+    gridSpan: "col-span-12 row-span-1",
+    aspectClass: "min-h-[340px] md:min-h-[460px]",
+    imageUrl: "./assets/images/kuubera-lawns.webp",
+    recommendedPath: "assets/images/kuubera-lawns.webp",
+    placeholderArt: "kuubera-lawns"
+  },
   {
     id: "gal-1",
     title: "Spacious Royal Dining Hall & Mandala Feature Wall",

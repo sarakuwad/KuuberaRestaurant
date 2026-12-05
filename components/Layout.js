@@ -12,6 +12,7 @@
     { id: "home", label: "HOME" },
     { id: "about", label: "ABOUT" },
     { id: "menu", label: "MENU" },
+    { id: "lawns", label: "KUUBERA LAWNS", isNew: true },
     { id: "gallery", label: "GALLERY" },
     { id: "reviews", label: "REVIEWS" },
     { id: "contact", label: "CONTACT" }
@@ -114,7 +115,7 @@
           // Desktop Links
           h(
             "div",
-            { className: "hidden lg:flex items-center gap-7 xl:gap-9" },
+            { className: "hidden lg:flex items-center gap-5 xl:gap-7" },
             NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
               return h(
@@ -123,11 +124,20 @@
                   key: item.id,
                   type: "button",
                   onClick: () => handleNavClick(item.id),
-                  className: `nav-gold-underline relative py-2 text-xs font-semibold tracking-[0.22em] uppercase transition-colors duration-300 ${
+                  className: `nav-gold-underline relative py-2 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300 inline-flex items-center gap-1.5 whitespace-nowrap ${
                     isActive ? "text-[#D4AF37] active-nav" : "text-[#FFF9EF] hover:text-[#E8D7A5]"
                   }`
                 },
-                item.label
+                item.label,
+                item.isNew &&
+                  h(
+                    "span",
+                    {
+                      className:
+                        "px-1.5 py-0.5 text-[9px] font-bold tracking-wider bg-[#8D2028] text-[#FFFFFF] border border-[#C6A15B]/60 rounded-sm leading-none"
+                    },
+                    "NEW"
+                  )
               );
             })
           ),
@@ -206,13 +216,22 @@
                     key: item.id,
                     type: "button",
                     onClick: () => handleNavClick(item.id),
-                    className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all ${
+                    className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all flex items-center justify-between ${
                       isActive
                         ? "border-[#D4AF37] bg-[#10265C] text-[#D4AF37]"
                         : "border-transparent text-[#FFF9EF] hover:bg-[#10265C]/50 hover:text-[#E8D7A5]"
                     }`
                   },
-                  item.label
+                  h("span", null, item.label),
+                  item.isNew &&
+                    h(
+                      "span",
+                      {
+                        className:
+                          "px-2 py-0.5 text-[9px] font-bold tracking-wider bg-[#8D2028] text-[#FFFFFF] border border-[#C6A15B]/60 rounded-sm"
+                      },
+                      "NEW"
+                    )
                 );
               })
             ),
