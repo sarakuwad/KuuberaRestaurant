@@ -63,7 +63,7 @@
 
     return h(
       "svg",
-      { viewBox: "0 0 24 24", fill: "none", className: "w-6 h-6 sm:w-7 sm:h-7 text-[#D4AF37] group-hover:scale-110 transition-transform duration-300", "aria-hidden": "true" },
+      { viewBox: "0 0 24 24", fill: "none", className: "w-[18px] h-[18px] md:w-7 md:h-7 text-[#E8D7A5] md:text-[#D4AF37] group-hover:text-[#D4AF37] group-hover:scale-110 transition-all duration-300", "aria-hidden": "true" },
       paths[type] || paths.story
     );
   }
@@ -77,7 +77,16 @@
     { id: "book", path: "/book", label: "BOOK A TABLE", sub: "Reservation Enquiry", icon: "book" }
   ];
 
-  // 3. HOMEPAGE — FULL-SCREEN ACTUAL AMBIENCE PHOTOGRAPH, PROMINENT KUUBERA WORDMARK & 6 BOLD NAV CARDS
+  const MOBILE_MINIMAL_NAV = [
+    { id: "about", path: "/about", label: "STORY", icon: "story" },
+    { id: "gallery", path: "/gallery", label: "GALLERY", icon: "gallery" },
+    { id: "reviews", path: "/reviews", label: "REVIEWS", icon: "reviews" },
+    { id: "contact", path: "/contact", label: "CONTACT", icon: "contact" }
+  ];
+
+  // 3. HOMEPAGE — FULL-SCREEN ACTUAL AMBIENCE PHOTOGRAPH
+  //    Desktop (md+): Preserved full-screen layout with 6 nav cards
+  //    Mobile (< md): Understated Taj / Oberoi / Four Seasons luxury layout (zero clutter, zero duplicate CTAs)
   function HeroSection({ config, onNavigate, onExploreKuubera, onExploreMenu }) {
     const heroPhoto =
       (config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl) ||
@@ -87,7 +96,7 @@
       "section",
       {
         className:
-          "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-20 sm:pt-24 pb-5 sm:pb-7 px-4 sm:px-6 lg:px-10"
+          "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-16 md:pt-24 pb-5 md:pb-7 px-5 sm:px-6 lg:px-10"
       },
       // Full-Screen Edge-to-Edge Actual Kuubera Restaurant Ambience Photograph
       h("div", {
@@ -101,23 +110,23 @@
         className: "absolute inset-0 w-full h-full animate-subtleZoom pointer-events-none"
       }),
 
-      // Subtle Dark Navy Vignette Overlay — Keeps the Actual Ambience Visually Prominent While Ensuring Crisp Readability
+      // Cinematic Midnight Navy Overlay — Refined Calm Contrast on Mobile, Preserved Vignette on Desktop
       h("div", {
         className:
-          "absolute inset-0 bg-gradient-to-b from-[#091735]/70 via-[#091735]/38 to-[#091735]/90 pointer-events-none"
+          "absolute inset-0 bg-gradient-to-b from-[#091735]/80 via-[#091735]/45 to-[#091735]/95 md:from-[#091735]/70 md:via-[#091735]/38 md:to-[#091735]/90 pointer-events-none"
       }),
 
-      // Subtle Gold Architectural Frame
+      // Subtle Gold Architectural Frame (Desktop only)
       h("div", {
         className:
           "hidden md:block absolute inset-x-5 top-20 bottom-5 border border-[#D4AF37]/25 pointer-events-none z-10",
         "aria-hidden": "true"
       }),
 
-      // Top Subtle Location & Kuubera Lawns Bar
+      // DESKTOP Top Subtle Location & Kuubera Lawns Bar (Hidden on Mobile — replaced by understated typography)
       h(
         "div",
-        { className: "relative z-20 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-[#E8D7A5]" },
+        { className: "hidden md:flex relative z-20 max-w-7xl mx-auto w-full flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-[#E8D7A5]" },
         h(
           "div",
           { className: "inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#091735]/65 backdrop-blur-sm border border-[#D4AF37]/35" },
@@ -140,32 +149,146 @@
         )
       ),
 
-      // Centered Focal Hierarchy:
-      // 1. KUUBERA (Largest & Boldest)
-      // 2. AN EXPERIENCE BEYOND ORDINARY (Noticeably smaller, elegant & prominent)
-      // 3. "Where Every Meal Becomes a Royal Experience." (Refined italic serif)
-      // 4. Explore Buttons
+      // ==================== MOBILE LUXURY HERO (< md) ====================
       h(
         "div",
-        { className: "relative z-20 max-w-5xl mx-auto text-center my-auto py-5 sm:py-7 animate-heroEntrance" },
+        { className: "md:hidden relative z-20 flex-1 flex flex-col justify-between pt-6 pb-2 animate-heroEntrance" },
+        // Top whisper-quiet location line (no box, no border, no badge)
+        h(
+          "p",
+          { className: "text-center text-[10px] font-medium uppercase tracking-[0.28em] text-[#E8D7A5]/75" },
+          "Pure Veg & Jain  ·  Varve Budruk, Pune"
+        ),
+
+        // Centered Luxury Focal Stack with Generous Negative Space
+        h(
+          "div",
+          { className: "my-auto text-center px-2 py-8" },
+          h(
+            "h1",
+            {
+              className:
+                "font-serif text-[2.65rem] sm:text-5xl font-semibold uppercase tracking-[0.22em] pl-[0.22em] leading-none text-[#E8D7A5]"
+            },
+            "KUUBERA"
+          ),
+          h("div", {
+            className: "h-[1px] w-12 bg-[#D4AF37]/55 mx-auto my-4",
+            "aria-hidden": "true"
+          }),
+          h(
+            "h2",
+            {
+              className:
+                "font-serif text-[13px] sm:text-base font-medium uppercase tracking-[0.24em] text-[#FFF9EF]/90 leading-relaxed"
+            },
+            "An Experience Beyond Ordinary"
+          ),
+          h(
+            "p",
+            {
+              className:
+                "font-display italic text-base sm:text-lg text-[#E8D7A5]/80 font-normal tracking-wide mt-2 mb-9"
+            },
+            "Where Every Meal Becomes a Royal Experience."
+          ),
+
+          // Single Restrained Burgundy Primary CTA (No duplicate buttons)
+          h(
+            "div",
+            { className: "flex flex-col items-center gap-5" },
+            h(
+              "a",
+              {
+                href: "/menu",
+                onClick: (e) => {
+                  e.preventDefault();
+                  if (onExploreMenu) onExploreMenu();
+                  else if (onNavigate) onNavigate("menu");
+                },
+                className:
+                  "inline-flex items-center justify-center px-9 py-3.5 text-[11px] font-medium tracking-[0.26em] uppercase bg-[#8B1726]/95 text-[#FFF9EF] border border-[#D4AF37]/55 rounded-sm hover:bg-[#8B1726] active:scale-[0.99] transition-all duration-300"
+              },
+              "EXPLORE OUR MENU"
+            ),
+
+            // Subtle Understated Editorial Link to Kuubera Lawns (replaces bulky banner)
+            h(
+              "a",
+              {
+                href: "/lawns",
+                onClick: (e) => {
+                  e.preventDefault();
+                  if (onNavigate) onNavigate("lawns");
+                },
+                className:
+                  "inline-flex items-center gap-2 text-[11px] font-normal tracking-[0.22em] uppercase text-[#E8D7A5]/85 hover:text-[#D4AF37] border-b border-[#D4AF37]/35 pb-1 transition-colors"
+              },
+              "Kuubera Lawns  ·  Outdoor Events →"
+            )
+          )
+        ),
+
+        // Bottom Minimalist Borderless Navigation Strip (Icons + Titles + Subtle Hairline Dividers Only)
+        h(
+          "nav",
+          {
+            "aria-label": "Quick Page Navigation",
+            className: "w-full border-t border-[#D4AF37]/25 pt-4 pb-1"
+          },
+          h(
+            "div",
+            { className: "grid grid-cols-4 divide-x divide-[#D4AF37]/20" },
+            MOBILE_MINIMAL_NAV.map((item) =>
+              h(
+                "a",
+                {
+                  key: item.id,
+                  href: item.path,
+                  onClick: (e) => {
+                    e.preventDefault();
+                    if (onNavigate) onNavigate(item.id);
+                  },
+                  className:
+                    "group flex flex-col items-center justify-center gap-1.5 py-1.5 px-1 text-center transition-colors"
+                },
+                h(NavCardIcon, { type: item.icon }),
+                h(
+                  "span",
+                  {
+                    className:
+                      "font-serif text-[10px] font-medium uppercase tracking-[0.16em] text-[#FFF9EF]/90 group-hover:text-[#D4AF37] transition-colors"
+                  },
+                  item.label
+                )
+              )
+            )
+          )
+        )
+      ),
+
+      // ==================== DESKTOP HERO (md+ — 100% PRESERVED) ====================
+      h(
+        "div",
+        { className: "hidden md:block relative z-20 max-w-5xl mx-auto text-center my-auto py-7 animate-heroEntrance" },
         // 1. MAIN FOCAL BRAND WORDMARK: KUUBERA
         h(
           "h1",
           {
             className:
-              "font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-bold uppercase tracking-[0.18em] leading-none kuubera-hero-wordmark pl-[0.18em]"
+              "font-serif text-7xl md:text-8xl lg:text-[6.25rem] font-bold uppercase tracking-[0.18em] leading-none kuubera-hero-wordmark pl-[0.18em]"
           },
           "KUUBERA"
         ),
 
-        h(GoldOrnamentDivider, { className: "my-4 sm:my-5" }),
+        h(GoldOrnamentDivider, { className: "my-5" }),
 
         // 2. SMALLER ELEGANT SUBHEADING
         h(
           "h2",
           {
             className:
-              "font-serif text-lg sm:text-2xl md:text-[1.75rem] font-semibold uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-[0_3px_14px_rgba(9,23,53,0.95)]"
+              "font-serif text-2xl md:text-[1.75rem] font-semibold uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-[0_3px_14px_rgba(9,23,53,0.95)]"
           },
           "AN EXPERIENCE BEYOND ORDINARY"
         ),
@@ -175,7 +298,7 @@
           "p",
           {
             className:
-              "font-display italic text-lg sm:text-xl md:text-2xl text-[#E8D7A5] font-medium tracking-wide mt-3 mb-7 sm:mb-8 drop-shadow-[0_2px_12px_rgba(9,23,53,0.95)]"
+              "font-display italic text-xl md:text-2xl text-[#E8D7A5] font-medium tracking-wide mt-3 mb-8 drop-shadow-[0_2px_12px_rgba(9,23,53,0.95)]"
           },
           "\"Where Every Meal Becomes a Royal Experience.\""
         ),
@@ -183,7 +306,7 @@
         // 4. TWO PRIMARY ACTION BUTTONS
         h(
           "div",
-          { className: "flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5" },
+          { className: "flex flex-row items-center justify-center gap-5" },
           h(
             "a",
             {
@@ -194,7 +317,7 @@
                 else if (onNavigate) onNavigate("about");
               },
               className:
-                "w-full sm:w-auto min-w-[220px] px-7 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase bg-[#10265C]/90 text-[#FFF9EF] border border-[#D4AF37] rounded-sm backdrop-blur-sm shadow-lg hover:bg-[#D4AF37] hover:text-[#091735] hover:-translate-y-0.5 transition-all duration-300"
+                "min-w-[220px] px-7 py-3.5 text-sm font-semibold tracking-[0.22em] uppercase bg-[#10265C]/90 text-[#FFF9EF] border border-[#D4AF37] rounded-sm backdrop-blur-sm shadow-lg hover:bg-[#D4AF37] hover:text-[#091735] hover:-translate-y-0.5 transition-all duration-300"
             },
             "EXPLORE KUUBERA"
           ),
@@ -208,22 +331,22 @@
                 else if (onNavigate) onNavigate("menu");
               },
               className:
-                "w-full sm:w-auto min-w-[220px] px-7 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-[0_8px_24px_rgba(139,23,38,0.55)] hover:bg-[#a31c2d] hover:-translate-y-0.5 transition-all duration-300"
+                "min-w-[220px] px-7 py-3.5 text-sm font-semibold tracking-[0.22em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-[0_8px_24px_rgba(139,23,38,0.55)] hover:bg-[#a31c2d] hover:-translate-y-0.5 transition-all duration-300"
             },
             "EXPLORE OUR MENU"
           )
         )
       ),
 
-      // 5. SIX PROMINENT, ENLARGED, BOLD NAVIGATION CARDS
+      // 5. DESKTOP SIX NAVIGATION CARDS (md+ — 100% PRESERVED)
       h(
         "div",
-        { className: "relative z-20 max-w-7xl mx-auto w-full pt-4" },
+        { className: "hidden md:block relative z-20 max-w-7xl mx-auto w-full pt-4" },
         h(
           "div",
           {
             className:
-              "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5"
+              "grid grid-cols-3 lg:grid-cols-6 gap-3.5"
           },
           HOME_NAV_CARDS.map((card) =>
             h(
@@ -236,20 +359,20 @@
                   if (onNavigate) onNavigate(card.id);
                 },
                 className:
-                  "group flex flex-col items-center justify-center text-center px-3.5 py-4 sm:py-5 rounded-sm bg-[#091735]/84 hover:bg-[#10265C]/95 backdrop-blur-md border border-[#D4AF37]/55 hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_24px_rgba(9,23,53,0.6)]"
+                  "group flex flex-col items-center justify-center text-center px-3.5 py-5 rounded-sm bg-[#091735]/84 hover:bg-[#10265C]/95 backdrop-blur-md border border-[#D4AF37]/55 hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_24px_rgba(9,23,53,0.6)]"
               },
               h(NavCardIcon, { type: card.icon }),
               h(
                 "span",
                 {
                   className:
-                    "mt-2.5 font-serif text-sm sm:text-base md:text-[17px] font-bold uppercase tracking-[0.14em] text-[#FFF9EF] group-hover:text-[#D4AF37] transition-colors leading-snug"
+                    "mt-2.5 font-serif text-base md:text-[17px] font-bold uppercase tracking-[0.14em] text-[#FFF9EF] group-hover:text-[#D4AF37] transition-colors leading-snug"
                 },
                 card.label
               ),
               h(
                 "span",
-                { className: "text-[11px] sm:text-xs font-medium text-[#E8D7A5]/90 mt-1 leading-tight" },
+                { className: "text-xs font-medium text-[#E8D7A5]/90 mt-1 leading-tight" },
                 card.sub
               )
             )

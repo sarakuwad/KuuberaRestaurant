@@ -46,7 +46,7 @@
           isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
         } z-50 w-full transition-all duration-300`
       },
-      // Optional Top Royal Announcement Bar (Shown on inner pages so Homepage ambience remains 100% full-screen)
+      // Optional Top Royal Announcement Bar (Desktop only — hidden on mobile to keep luxury minimal header)
       !isHome &&
         config.announcement &&
         config.announcement.enabled &&
@@ -54,7 +54,7 @@
           "div",
           {
             className:
-              "bg-[#091735] border-b border-[#D4AF37]/30 text-[#E8D7A5] text-[11px] md:text-xs py-1.5 px-4"
+              "hidden md:block bg-[#091735] border-b border-[#D4AF37]/30 text-[#E8D7A5] text-[11px] md:text-xs py-1.5 px-4"
           },
           h(
             "div",
@@ -107,10 +107,10 @@
           "aria-label": "Primary Navigation",
           className: `w-full transition-all duration-300 border-b ${
             isHome && !scrolled
-              ? "bg-[#091735]/75 backdrop-blur-md border-[#D4AF37]/35 py-3.5"
+              ? "bg-[#091735]/60 md:bg-[#091735]/75 backdrop-blur-md border-[#D4AF37]/20 md:border-[#D4AF37]/35 py-2.5 md:py-3.5"
               : scrolled
-              ? "bg-[#10265C]/95 backdrop-blur-md shadow-[0_10px_30px_rgba(9,23,53,0.75)] border-[#D4AF37]/45 py-3"
-              : "bg-[#10265C] border-[#D4AF37]/30 py-3.5"
+              ? "bg-[#091735]/95 md:bg-[#10265C]/95 backdrop-blur-md shadow-[0_6px_20px_rgba(9,23,53,0.5)] md:shadow-[0_10px_30px_rgba(9,23,53,0.75)] border-[#D4AF37]/25 md:border-[#D4AF37]/45 py-2.5 md:py-3"
+              : "bg-[#091735] md:bg-[#10265C] border-[#D4AF37]/25 md:border-[#D4AF37]/30 py-2.5 md:py-3.5"
           }`
         },
         h(
@@ -171,19 +171,19 @@
             )
           ),
 
-          // Mobile Hamburger & Quick Book Button
+          // Mobile Compact Single-Line Book a Table & Refined Menu Trigger
           h(
             "div",
-            { className: "flex lg:hidden items-center gap-2.5" },
+            { className: "flex lg:hidden items-center gap-2 shrink-0" },
             h(
               "a",
               {
                 href: "/book",
                 onClick: (e) => handleNavClick("book", e),
                 className:
-                  "px-3.5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm"
+                  "whitespace-nowrap px-3 py-1.5 text-[10px] font-medium tracking-[0.15em] uppercase bg-[#8B1726]/90 text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm hover:bg-[#8B1726] transition-colors"
               },
-              "BOOK A TABLE"
+              "Book a Table"
             ),
             h(
               "button",
@@ -193,34 +193,34 @@
                 "aria-label": mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu",
                 "aria-expanded": mobileMenuOpen,
                 className:
-                  "p-2 rounded-sm border border-[#D4AF37]/60 text-[#D4AF37] bg-[#091735] hover:bg-[#10265C] focus:outline-none"
+                  "p-1.5 rounded-sm border border-[#D4AF37]/30 text-[#E8D7A5] bg-transparent hover:border-[#D4AF37]/70 hover:text-[#D4AF37] transition-colors focus:outline-none"
               },
               mobileMenuOpen
                 ? h(
                     "svg",
-                    { viewBox: "0 0 24 24", className: "w-6 h-6", fill: "none", stroke: "currentColor", strokeWidth: "2" },
+                    { viewBox: "0 0 24 24", className: "w-5 h-5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" },
                     h("path", { d: "M6 18L18 6M6 6l12 12", strokeLinecap: "round" })
                   )
                 : h(
                     "svg",
-                    { viewBox: "0 0 24 24", className: "w-6 h-6", fill: "none", stroke: "currentColor", strokeWidth: "2" },
+                    { viewBox: "0 0 24 24", className: "w-5 h-5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" },
                     h("path", { d: "M4 7h16M4 12h16M4 17h16", strokeLinecap: "round" })
                   )
             )
           )
         ),
 
-        // Mobile Dropdown Drawer
+        // Understated Luxury Mobile Dropdown Drawer
         mobileMenuOpen &&
           h(
             "div",
             {
               className:
-                "lg:hidden bg-[#091735] border-t border-[#D4AF37]/30 px-6 py-6 shadow-2xl animate-fadeIn"
+                "lg:hidden bg-[#091735]/98 backdrop-blur-lg border-t border-[#D4AF37]/20 px-6 py-5 animate-fadeIn"
             },
             h(
               "div",
-              { className: "flex flex-col space-y-2.5" },
+              { className: "flex flex-col divide-y divide-[#D4AF37]/15" },
               NAV_ITEMS.map((item) => {
                 const isActive = currentPage === item.id;
                 return h(
@@ -229,60 +229,56 @@
                     key: item.id,
                     href: item.path,
                     onClick: (e) => handleNavClick(item.id, e),
-                    className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all flex items-center justify-between ${
+                    className: `w-full text-left py-3 text-xs font-medium tracking-[0.24em] uppercase transition-colors flex items-center justify-between ${
                       isActive
-                        ? "border-[#D4AF37] bg-[#10265C] text-[#D4AF37]"
-                        : "border-transparent text-[#FFF9EF] hover:bg-[#10265C]/50 hover:text-[#E8D7A5]"
+                        ? "text-[#D4AF37]"
+                        : "text-[#FFF9EF]/85 hover:text-[#E8D7A5]"
                     }`
                   },
-                  h("span", null, item.label),
+                  h("span", { className: "font-serif text-sm tracking-[0.18em]" }, item.label),
                   item.isNew &&
                     h(
                       "span",
                       {
                         className:
-                          "px-2 py-0.5 text-[9px] font-bold tracking-wider bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm"
+                          "text-[9px] font-medium tracking-[0.2em] uppercase text-[#E8D7A5]/70"
                       },
-                      "NEW"
+                      "Outdoor Events"
                     )
                 );
-              }),
-              h(
-                "a",
-                {
-                  href: "/book",
-                  onClick: (e) => handleNavClick("book", e),
-                  className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all ${
-                    currentPage === "book"
-                      ? "border-[#D4AF37] bg-[#8B1726] text-[#FFF9EF]"
-                      : "border-[#D4AF37]/60 bg-[#8B1726]/80 text-[#FFF9EF]"
-                  }`
-                },
-                "BOOK A TABLE"
-              )
+              })
             ),
             h(
               "div",
-              { className: "mt-6 pt-5 border-t border-[#D4AF37]/25 grid grid-cols-2 gap-3" },
+              { className: "mt-4 pt-4 border-t border-[#D4AF37]/20 flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-[#E8D7A5]/85" },
               h(
                 "a",
                 {
                   href: `tel:${config.contact.phoneClean}`,
-                  className:
-                    "flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-semibold uppercase tracking-wider border border-[#D4AF37]/60 text-[#E8D7A5] rounded-sm hover:bg-[#10265C]"
+                  className: "hover:text-[#D4AF37] transition-colors"
                 },
-                "Call Now"
+                "Call"
               ),
+              h("span", { className: "text-[#D4AF37]/35" }, "|"),
               h(
                 "a",
                 {
                   href: config.links.googleMapsDirectionsUrl,
                   target: "_blank",
                   rel: "noopener noreferrer",
-                  className:
-                    "flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-semibold uppercase tracking-wider border border-[#D4AF37]/60 text-[#E8D7A5] rounded-sm hover:bg-[#10265C]"
+                  className: "hover:text-[#D4AF37] transition-colors"
                 },
                 "Directions"
+              ),
+              h("span", { className: "text-[#D4AF37]/35" }, "|"),
+              h(
+                "a",
+                {
+                  href: "/book",
+                  onClick: (e) => handleNavClick("book", e),
+                  className: "text-[#D4AF37] font-medium hover:text-[#FFF9EF] transition-colors"
+                },
+                "Reserve"
               )
             )
           )

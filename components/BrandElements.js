@@ -11,15 +11,15 @@
   function KuuberaLogo({ size = "md", variant = "horizontal", onClick, showSubtitle = true }) {
     const sizeClasses = {
       sm: {
-        wordmarkImg: "h-5 md:h-6",
-        subImg: "h-2.5 md:h-3",
-        emblem: "w-9 h-9",
+        wordmarkImg: "h-[16px] md:h-6",
+        subImg: "h-2 md:h-3",
+        emblem: "w-7 h-7 md:w-9 md:h-9",
         stackedImg: "h-14"
       },
       md: {
-        wordmarkImg: "h-6 md:h-7",
-        subImg: "h-3 md:h-3.5",
-        emblem: "w-11 h-11",
+        wordmarkImg: "h-[17px] md:h-7",
+        subImg: "h-2 md:h-3.5",
+        emblem: "w-8 h-8 md:w-11 md:h-11",
         stackedImg: "h-20"
       },
       lg: {
@@ -29,9 +29,9 @@
         stackedImg: "h-28"
       }
     }[size] || {
-      wordmarkImg: "h-6 md:h-7",
-      subImg: "h-3 md:h-3.5",
-      emblem: "w-11 h-11",
+      wordmarkImg: "h-[17px] md:h-7",
+      subImg: "h-2 md:h-3.5",
+      emblem: "w-8 h-8 md:w-11 md:h-11",
       stackedImg: "h-20"
     };
 
@@ -57,7 +57,7 @@
       {
         type: "button",
         onClick: onClick,
-        className: "group inline-flex items-center gap-3 text-left focus:outline-none",
+        className: "group inline-flex items-center gap-2 md:gap-3 text-left focus:outline-none",
         "aria-label": "KUUBERA PURE VEG — Return to Home"
       },
       // Official K-Leaf Emblem (Transparent — No White Box)
@@ -84,14 +84,14 @@
         showSubtitle &&
           h(
             "div",
-            { className: "flex items-center gap-2 mt-1.5" },
-            h("span", { className: "h-[1px] w-3.5 bg-[#D4AF37]/80" }),
+            { className: "flex items-center gap-1.5 md:gap-2 mt-1 md:mt-1.5" },
+            h("span", { className: "h-[1px] w-2.5 md:w-3.5 bg-[#D4AF37]/80" }),
             h("img", {
               src: "./assets/images/kuubera-pureveg-transparent.png",
               alt: "PURE VEG",
               className: `${sizeClasses.subImg} w-auto object-contain`
             }),
-            h("span", { className: "h-[1px] w-3.5 bg-[#D4AF37]/80" })
+            h("span", { className: "h-[1px] w-2.5 md:w-3.5 bg-[#D4AF37]/80" })
           )
       )
     );
