@@ -42,37 +42,37 @@
     }
   ];
 
-  // Minimalist Gold Outline Icons for the 6 Homepage Quick-Navigation Cards
+  // Minimalist Gold Outline Icons for the 6 Homepage Quick-Navigation Cards (Enlarged for Crisp Visibility)
   function NavCardIcon({ type }) {
     const paths = {
       story: [
-        h("path", { key: 1, d: "M4 19.5A2.5 2.5 0 016.5 17H20", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }),
-        h("path", { key: 2, d: "M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z", stroke: "currentColor", strokeWidth: "1.6" })
+        h("path", { key: 1, d: "M4 19.5A2.5 2.5 0 016.5 17H20", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }),
+        h("path", { key: 2, d: "M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z", stroke: "currentColor", strokeWidth: "1.8" })
       ],
       menu: [
-        h("path", { key: 1, d: "M4 17h16M6 17c0-4 2.7-7 6-7s6 3 6 7M12 10V8M3 20h18", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
+        h("path", { key: 1, d: "M4 17h16M6 17c0-4 2.7-7 6-7s6 3 6 7M12 10V8M3 20h18", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" })
       ],
       gallery: [
-        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "14", rx: "2", stroke: "currentColor", strokeWidth: "1.6" }),
-        h("circle", { key: 2, cx: "8.5", cy: "10.5", r: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
-        h("path", { key: 3, d: "M21 15l-5-5L5 19", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round", strokeLinejoin: "round" })
+        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "14", rx: "2", stroke: "currentColor", strokeWidth: "1.8" }),
+        h("circle", { key: 2, cx: "8.5", cy: "10.5", r: "1.5", stroke: "currentColor", strokeWidth: "1.7" }),
+        h("path", { key: 3, d: "M21 15l-5-5L5 19", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })
       ],
       reviews: [
-        h("path", { key: 1, d: "M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3z", stroke: "currentColor", strokeWidth: "1.6", strokeLinejoin: "round" })
+        h("path", { key: 1, d: "M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3z", stroke: "currentColor", strokeWidth: "1.8", strokeLinejoin: "round" })
       ],
       contact: [
-        h("path", { key: 1, d: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1113 0c0 5.4-6.5 11-6.5 11z", stroke: "currentColor", strokeWidth: "1.6" }),
-        h("circle", { key: 2, cx: "12", cy: "10", r: "2.2", stroke: "currentColor", strokeWidth: "1.6" })
+        h("path", { key: 1, d: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1113 0c0 5.4-6.5 11-6.5 11z", stroke: "currentColor", strokeWidth: "1.8" }),
+        h("circle", { key: 2, cx: "12", cy: "10", r: "2.2", stroke: "currentColor", strokeWidth: "1.8" })
       ],
       book: [
-        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "16", rx: "2", stroke: "currentColor", strokeWidth: "1.6" }),
-        h("path", { key: 2, d: "M16 3v4M8 3v4M3 10h18", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
+        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "16", rx: "2", stroke: "currentColor", strokeWidth: "1.8" }),
+        h("path", { key: 2, d: "M16 3v4M8 3v4M3 10h18", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" })
       ]
     };
 
     return h(
       "svg",
-      { viewBox: "0 0 24 24", fill: "none", className: "w-5 h-5 text-[#D4AF37] group-hover:scale-110 transition-transform duration-300", "aria-hidden": "true" },
+      { viewBox: "0 0 24 24", fill: "none", className: "w-6 h-6 sm:w-7 sm:h-7 text-[#D4AF37] group-hover:scale-110 transition-transform duration-300", "aria-hidden": "true" },
       paths[type] || paths.story
     );
   }
@@ -86,50 +86,138 @@
     { id: "book", path: "/book", label: "BOOK A TABLE", sub: "Reservation Enquiry", icon: "book" }
   ];
 
-  // 3. HOMEPAGE — COMPACT FULL-SCREEN ACTUAL RESTAURANT AMBIENCE HERO
+  // Curated Full-Screen Ambience & Exterior Carousel Slides (100% Authentic Kuubera Photographs)
+  const HERO_AMBIENCE_SLIDES = [
+    {
+      src: "./assets/images/kuubera-hero-interior.webp",
+      label: "Grand Dining Hall",
+      position: "center center",
+      alt: "Kuubera Pure Veg spacious main dining hall interior overlooking greenery at Varve Budruk, Pune"
+    },
+    {
+      src: "./assets/images/kuubera-lawns.webp",
+      label: "Kuubera Lawns",
+      position: "center center",
+      alt: "Kuubera Lawns open-air twilight outdoor seating courtyard with illuminated KUUBERA waterfall wall"
+    },
+    {
+      src: "./assets/images/kuubera-exterior-sunset.webp",
+      label: "Sunset Exterior",
+      position: "center 55%",
+      alt: "Kuubera Pure Veg restaurant exterior facade and parking forecourt at golden sunset"
+    },
+    {
+      src: "./assets/images/kuubera-window-dining.webp",
+      label: "Scenic Window Dining",
+      position: "center 48%",
+      alt: "Window-side family dining seating overlooking lush trees at Kuubera Pure Veg"
+    },
+    {
+      src: "./assets/images/kuubera-brick-signage.webp",
+      label: "Terracotta Entrance",
+      position: "center 45%",
+      alt: "Signature terracotta brick signage wall welcoming guests at Kuubera Pure Veg"
+    }
+  ];
+
+  // 3. HOMEPAGE — FULL-SCREEN AMBIENCE CAROUSEL, PROMINENT KUUBERA WORDMARK & 6 BOLD NAV CARDS
   function HeroSection({ config, onNavigate, onExploreKuubera, onExploreMenu }) {
-    const heroPhoto =
-      (config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl) ||
-      "./assets/images/kuubera-hero-interior.webp";
+    const [activeSlide, setActiveSlide] = React.useState(0);
+    const [isPaused, setIsPaused] = React.useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
+
+    const slides = React.useMemo(() => {
+      const customHero =
+        config && config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl;
+      if (customHero && !HERO_AMBIENCE_SLIDES.some((s) => s.src === customHero)) {
+        return [
+          { src: customHero, label: "Main Ambience", position: "center center", alt: "Kuubera Pure Veg Restaurant Ambience" },
+          ...HERO_AMBIENCE_SLIDES
+        ];
+      }
+      return HERO_AMBIENCE_SLIDES;
+    }, [config]);
+
+    // Respect prefers-reduced-motion accessibility preference
+    React.useEffect(() => {
+      if (typeof window === "undefined" || !window.matchMedia) return;
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const update = () => setPrefersReducedMotion(Boolean(mq.matches));
+      update();
+      if (mq.addEventListener) mq.addEventListener("change", update);
+      return () => {
+        if (mq.removeEventListener) mq.removeEventListener("change", update);
+      };
+    }, []);
+
+    // Automatic crossfade every 5.5 seconds (pauses on reduced motion or manual pause)
+    React.useEffect(() => {
+      if (isPaused || prefersReducedMotion || slides.length <= 1) return;
+      const timer = setInterval(() => {
+        setActiveSlide((prev) => (prev + 1) % slides.length);
+      }, 5500);
+      return () => clearInterval(timer);
+    }, [isPaused, prefersReducedMotion, slides.length]);
+
+    const goPrev = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    const goNext = () => setActiveSlide((prev) => (prev + 1) % slides.length);
 
     return h(
       "section",
       {
+        "aria-roledescription": "carousel",
+        "aria-label": "Kuubera Pure Veg Restaurant Ambience & Exterior Showcase",
         className:
-          "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-24 sm:pt-28 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-10"
+          "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-20 sm:pt-24 pb-5 sm:pb-7 px-4 sm:px-6 lg:px-10"
       },
-      // Full-Screen Edge-to-Edge Actual Kuubera Restaurant Ambience Photograph
-      h("div", {
-        role: "img",
-        "aria-label": "Kuubera Pure Veg actual restaurant dining hall interior overlooking greenery at Varve Budruk, Pune",
-        style: {
-          backgroundImage: `url('${heroPhoto}')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center center"
-        },
-        className: "absolute inset-0 w-full h-full animate-subtleZoom pointer-events-none"
-      }),
-
-      // Subtle Dark Navy Vignette Overlay — Keeps the Actual Ambience Visually Prominent While Ensuring Crisp Readability
-      h("div", {
-        className:
-          "absolute inset-0 bg-gradient-to-b from-[#091735]/70 via-[#091735]/38 to-[#091735]/90 pointer-events-none"
-      }),
-
-      // Subtle Gold Architectural Corner Framing
+      // Full-Screen Smooth Crossfade & Subtle Zoom Background Carousel
       h(
         "div",
-        {
-          className:
-            "hidden md:block absolute inset-x-6 top-20 bottom-6 border border-[#D4AF37]/25 pointer-events-none z-10",
-          "aria-hidden": "true"
-        }
+        { className: "absolute inset-0 w-full h-full overflow-hidden pointer-events-none" },
+        slides.map((slide, idx) => {
+          const isCurrent = idx === activeSlide;
+          return h("div", {
+            key: slide.src,
+            role: "img",
+            "aria-label": slide.alt,
+            "aria-hidden": !isCurrent,
+            style: {
+              backgroundImage: `url('${slide.src}')`,
+              backgroundSize: "cover",
+              backgroundPosition: slide.position || "center center",
+              opacity: isCurrent ? 1 : 0,
+              transform: isCurrent && !prefersReducedMotion ? "scale(1.06)" : "scale(1.0)",
+              transition: prefersReducedMotion
+                ? "opacity 0.25s ease"
+                : "opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1), transform 6200ms ease-out"
+            },
+            className: "absolute inset-0 w-full h-full will-change-[opacity,transform]"
+          });
+        })
       ),
 
-      // Top Subtle Location & Lawns Cue Bar
+      // Balanced Dark Navy Overlay — Keeps Actual Ambience Clearly Visible While Ensuring Crisp Contrast
+      h("div", {
+        className:
+          "absolute inset-0 bg-gradient-to-b from-[#091735]/62 via-[#091735]/34 to-[#091735]/86 pointer-events-none"
+      }),
+      // Subtle radial cushion strictly behind center text for effortless readability on bright skies/windows
+      h("div", {
+        className:
+          "absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(9,23,53,0.48)_0%,_rgba(9,23,53,0.08)_62%,_rgba(9,23,53,0.32)_100%)] pointer-events-none"
+      }),
+
+      // Subtle Gold Architectural Frame
+      h("div", {
+        className:
+          "hidden md:block absolute inset-x-5 top-20 bottom-5 border border-[#D4AF37]/25 pointer-events-none z-10",
+        "aria-hidden": "true"
+      }),
+
+      // Top Subtle Location & Kuubera Lawns Bar
       h(
         "div",
-        { className: "relative z-20 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-[#E8D7A5]/90" },
+        { className: "relative z-20 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-[#E8D7A5]" },
         h(
           "div",
           { className: "inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#091735]/65 backdrop-blur-sm border border-[#D4AF37]/35" },
@@ -152,43 +240,47 @@
         )
       ),
 
-      // Centered Hero Focal Typography & Primary CTAs
+      // Centered Focal Hierarchy:
+      // 1. KUUBERA (Largest & Boldest)
+      // 2. AN EXPERIENCE BEYOND ORDINARY (Noticeably smaller, elegant & prominent)
+      // 3. "Where Every Meal Becomes a Royal Experience." (Refined italic serif)
+      // 4. Explore Buttons
       h(
         "div",
-        { className: "relative z-20 max-w-4xl mx-auto text-center my-auto py-8 sm:py-10 animate-heroEntrance" },
-        // Brand Eyebrow: KUUBERA
-        h(
-          "p",
-          {
-            className:
-              "font-serif text-sm sm:text-base md:text-lg font-semibold uppercase tracking-[0.42em] text-[#D4AF37] mb-3 drop-shadow-[0_2px_10px_rgba(9,23,53,0.9)]"
-          },
-          "KUUBERA"
-        ),
-
-        // Main Heading
+        { className: "relative z-20 max-w-5xl mx-auto text-center my-auto py-5 sm:py-7 animate-heroEntrance" },
+        // 1. MAIN FOCAL BRAND WORDMARK: KUUBERA
         h(
           "h1",
           {
             className:
-              "font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-[0.07em] leading-[1.1] text-[#FFF9EF] drop-shadow-[0_4px_24px_rgba(9,23,53,0.95)]"
+              "font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-bold uppercase tracking-[0.18em] leading-none kuubera-hero-wordmark pl-[0.18em]"
           },
-          "AN EXPERIENCE BEYOND ORDINARY"
+          "KUUBERA"
         ),
 
         h(GoldOrnamentDivider, { className: "my-4 sm:my-5" }),
 
-        // Tagline
+        // 2. SMALLER ELEGANT SUBHEADING
+        h(
+          "h2",
+          {
+            className:
+              "font-serif text-lg sm:text-2xl md:text-[1.75rem] font-semibold uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-[0_3px_14px_rgba(9,23,53,0.95)]"
+          },
+          "AN EXPERIENCE BEYOND ORDINARY"
+        ),
+
+        // 3. SUPPORTING ITALIC SERIF TAGLINE
         h(
           "p",
           {
             className:
-              "font-display italic text-xl sm:text-2xl md:text-3xl text-[#E8D7A5] font-medium tracking-wide mb-7 sm:mb-8 drop-shadow-[0_2px_12px_rgba(9,23,53,0.95)]"
+              "font-display italic text-lg sm:text-xl md:text-2xl text-[#E8D7A5] font-medium tracking-wide mt-3 mb-7 sm:mb-8 drop-shadow-[0_2px_12px_rgba(9,23,53,0.95)]"
           },
           "\"Where Every Meal Becomes a Royal Experience.\""
         ),
 
-        // Two Primary Action Buttons: EXPLORE KUUBERA & EXPLORE OUR MENU
+        // 4. TWO PRIMARY ACTION BUTTONS
         h(
           "div",
           { className: "flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5" },
@@ -223,15 +315,89 @@
         )
       ),
 
-      // Bottom 6 Elegant Clickable Navigation Cards Overlaid Cleanly Without Cluttering Ambience
+      // Bottom Block: Subtle Gold Carousel Indicators + 6 Enlarged, Bold Navigation Cards
       h(
         "div",
-        { className: "relative z-20 max-w-6xl mx-auto w-full pt-4" },
+        { className: "relative z-20 max-w-7xl mx-auto w-full space-y-3.5" },
+        // Small, Elegant Gold Carousel Navigation Indicators & Accessibility Pause Control
+        h(
+          "div",
+          {
+            onMouseEnter: () => setIsPaused(true),
+            onMouseLeave: () => setIsPaused(false),
+            className: "flex items-center justify-center gap-3"
+          },
+          h(
+            "div",
+            {
+              className:
+                "inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#091735]/72 backdrop-blur-md border border-[#D4AF37]/40 shadow-md"
+            },
+            h(
+              "button",
+              {
+                type: "button",
+                onClick: goPrev,
+                "aria-label": "Previous restaurant photograph",
+                className: "w-5 h-5 flex items-center justify-center text-[#E8D7A5] hover:text-[#D4AF37] text-sm leading-none transition-colors"
+              },
+              "‹"
+            ),
+            h(
+              "div",
+              { className: "flex items-center gap-1.5" },
+              slides.map((slide, idx) => {
+                const isCurrent = idx === activeSlide;
+                return h("button", {
+                  key: slide.src,
+                  type: "button",
+                  onClick: () => setActiveSlide(idx),
+                  "aria-label": `Show ${slide.label}`,
+                  "aria-current": isCurrent ? "true" : "false",
+                  className: `h-1.5 rounded-full transition-all duration-300 ${
+                    isCurrent
+                      ? "w-6 bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.75)]"
+                      : "w-1.5 bg-[#E8D7A5]/45 hover:bg-[#E8D7A5]/85"
+                  }`
+                });
+              })
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                onClick: goNext,
+                "aria-label": "Next restaurant photograph",
+                className: "w-5 h-5 flex items-center justify-center text-[#E8D7A5] hover:text-[#D4AF37] text-sm leading-none transition-colors"
+              },
+              "›"
+            ),
+            h("span", { className: "hidden sm:inline text-[#D4AF37]/35 text-xs" }, "|"),
+            h(
+              "span",
+              { className: "hidden sm:inline text-[10px] uppercase tracking-[0.18em] text-[#E8D7A5]/90 font-medium min-w-[115px] text-center" },
+              slides[activeSlide] ? slides[activeSlide].label : ""
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                onClick: () => setIsPaused((p) => !p),
+                "aria-label": isPaused ? "Resume ambience slideshow" : "Pause ambience slideshow",
+                title: isPaused ? "Resume slideshow" : "Pause slideshow",
+                className: "text-[10px] text-[#D4AF37] hover:text-[#FFF9EF] px-1 transition-colors"
+              },
+              isPaused ? "▶" : "❚❚"
+            )
+          )
+        ),
+
+        // 5. SIX PROMINENT, ENLARGED, BOLD NAVIGATION CARDS
         h(
           "div",
           {
             className:
-              "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"
+              "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5"
           },
           HOME_NAV_CARDS.map((card) =>
             h(
@@ -244,20 +410,20 @@
                   if (onNavigate) onNavigate(card.id);
                 },
                 className:
-                  "group flex flex-col items-center justify-center text-center px-3 py-3.5 sm:py-4 rounded-sm bg-[#091735]/78 hover:bg-[#10265C]/95 backdrop-blur-md border border-[#D4AF37]/40 hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 shadow-lg"
+                  "group flex flex-col items-center justify-center text-center px-3.5 py-4 sm:py-5 rounded-sm bg-[#091735]/84 hover:bg-[#10265C]/95 backdrop-blur-md border border-[#D4AF37]/55 hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_24px_rgba(9,23,53,0.6)]"
               },
               h(NavCardIcon, { type: card.icon }),
               h(
                 "span",
                 {
                   className:
-                    "mt-2 font-serif text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFF9EF] group-hover:text-[#D4AF37] transition-colors"
+                    "mt-2.5 font-serif text-sm sm:text-base md:text-[17px] font-bold uppercase tracking-[0.14em] text-[#FFF9EF] group-hover:text-[#D4AF37] transition-colors leading-snug"
                 },
                 card.label
               ),
               h(
                 "span",
-                { className: "text-[10px] text-[#E8D7A5]/75 mt-0.5 hidden sm:block" },
+                { className: "text-[11px] sm:text-xs font-medium text-[#E8D7A5]/90 mt-1 leading-tight" },
                 card.sub
               )
             )

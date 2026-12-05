@@ -37,6 +37,8 @@
       name: "",
       phone: "",
       subject: "Family Dining / Group Enquiry",
+      date: "",
+      guests: "4 Guests",
       message: ""
     });
     const [enqSubmitting, setEnqSubmitting] = React.useState(false);
@@ -46,7 +48,6 @@
       e.preventDefault();
       if (resSubmitting) return;
       setResSubmitting(true);
-      setResResult(null);
       const res = await submitEnquiry(
         {
           enquiryType: "Table Reservation Enquiry",
@@ -62,44 +63,25 @@
       );
       setResResult(res);
       setResSubmitting(false);
-      if (res.ok) {
-        setResForm({
-          name: "",
-          phone: "",
-          date: "",
-          time: "08:00 PM (Dinner)",
-          guests: "4 Guests",
-          dietary: "Pure Vegetarian (Standard)",
-          notes: ""
-        });
-      }
     };
 
     const handleEnquirySubmit = async (e) => {
       e.preventDefault();
       if (enqSubmitting) return;
       setEnqSubmitting(true);
-      setEnqResult(null);
       const res = await submitEnquiry(
         {
-          enquiryType: "General Contact Enquiry",
+          enquiryType: enqForm.subject || "General Contact Enquiry",
           name: enqForm.name,
           phone: enqForm.phone,
-          subject: enqForm.subject,
+          date: enqForm.date,
+          guests: enqForm.guests,
           message: enqForm.message
         },
         config
       );
       setEnqResult(res);
       setEnqSubmitting(false);
-      if (res.ok) {
-        setEnqForm({
-          name: "",
-          phone: "",
-          subject: "Family Dining / Group Enquiry",
-          message: ""
-        });
-      }
     };
 
     return h(
@@ -576,8 +558,8 @@
                   ),
                   h(
                     "p",
-                    { className: "text-[11px] text-[#E8D7A5]/70 text-center" },
-                    "Routes your table enquiry to Kuubera Pure Veg's official WhatsApp desk (+91 90281 67333). Availability is confirmed directly by our team."
+                    { className: "text-[11px] text-[#E8D7A5]/75 text-center" },
+                    "Clicking Submit opens WhatsApp (+91 90281 67333) with your enquiry pre-filled — simply press Send to complete your enquiry."
                   )
                 )
               : // FORM 2: GENERAL CONTACT ENQUIRY FORM
@@ -642,27 +624,74 @@
 
                   h(
                     "div",
-                    null,
+                    { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" },
                     h(
-                      "label",
-                      { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" },
-                      "Enquiry Subject"
+                      "div",
+                      null,
+                      h(
+                        "label",
+                        { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" },
+                        "Enquiry Type"
+                      ),
+                      h(
+                        "select",
+                        {
+                          value: enqForm.subject,
+                          onChange: (e) => setEnqForm({ ...enqForm, subject: e.target.value }),
+                          className:
+                            "w-full px-3 py-2.5 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                        },
+                        [
+                          "Family Dining / Group Enquiry",
+                          "Table Reservation",
+                          "Kuubera Lawns Event / Function",
+                          "Jain Food / Custom Dietary Enquiry",
+                          "Highway Group / Travel Halt Order",
+                          "Other Enquiry"
+                        ].map((s) => h("option", { key: s, value: s }, s))
+                      )
                     ),
                     h(
-                      "select",
-                      {
-                        value: enqForm.subject,
-                        onChange: (e) => setEnqForm({ ...enqForm, subject: e.target.value }),
+                      "div",
+                      null,
+                      h(
+                        "label",
+                        { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" },
+                        "Preferred Date"
+                      ),
+                      h("input", {
+                        type: "date",
+                        value: enqForm.date,
+                        onChange: (e) => setEnqForm({ ...enqForm, date: e.target.value }),
                         className:
-                          "w-full px-3.5 py-2.5 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
-                      },
-                      [
-                        "Family Dining / Group Enquiry",
-                        "Jain Food / Custom Dietary Enquiry",
-                        "Highway Group / Travel Halt Order",
-                        "Feedback & Suggestions",
-                        "Other Enquiry"
-                      ].map((s) => h("option", { key: s, value: s }, s))
+                          "w-full px-3 py-2.5 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                      })
+                    ),
+                    h(
+                      "div",
+                      null,
+                      h(
+                        "label",
+                        { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" },
+                        "Number of Guests"
+                      ),
+                      h(
+                        "select",
+                        {
+                          value: enqForm.guests,
+                          onChange: (e) => setEnqForm({ ...enqForm, guests: e.target.value }),
+                          className:
+                            "w-full px-3 py-2.5 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                        },
+                        [
+                          "2 Guests",
+                          "3 – 4 Guests",
+                          "5 – 6 Guests",
+                          "7 – 10 Guests (Family)",
+                          "10 – 20 Guests (Group)",
+                          "20+ Guests / Event"
+                        ].map((g) => h("option", { key: g, value: g }, g))
+                      )
                     )
                   ),
 
@@ -1148,7 +1177,6 @@
       e.preventDefault();
       if (isSubmitting) return;
       setIsSubmitting(true);
-      setResult(null);
       const res = await submitEnquiry(
         {
           enquiryType: "Table Reservation Enquiry",
@@ -1164,17 +1192,6 @@
       );
       setResult(res);
       setIsSubmitting(false);
-      if (res.ok) {
-        setForm({
-          name: "",
-          phone: "",
-          date: "",
-          time: "08:00 PM (Dinner)",
-          guests: "4 Guests",
-          dietary: "Pure Vegetarian (Standard)",
-          notes: ""
-        });
-      }
     };
 
     return h(
@@ -1225,7 +1242,7 @@
               h(
                 "p",
                 { className: "text-xs text-[#E8D7A5]/90 leading-relaxed" },
-                "Submitting this form sends a table reservation enquiry directly to Kuubera Pure Veg on WhatsApp (+91 90281 67333). It is an enquiry and not an automatic confirmed booking—our team will confirm availability with you directly."
+                "Clicking Submit Enquiry opens WhatsApp (+91 90281 67333) with your details pre-filled. Please press Send in WhatsApp to complete your enquiry—our hospitality team will confirm table availability with you directly."
               ),
               h(
                 "div",

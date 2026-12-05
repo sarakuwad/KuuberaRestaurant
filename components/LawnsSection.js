@@ -92,7 +92,6 @@
       e.preventDefault();
       if (isSubmitting) return;
       setIsSubmitting(true);
-      setResult(null);
       const res = await submitEnquiry(
         {
           enquiryType: "Kuubera Lawns Event Enquiry",
@@ -108,17 +107,6 @@
       );
       setResult(res);
       setIsSubmitting(false);
-      if (res.ok) {
-        setForm({
-          name: "",
-          phone: "",
-          eventType: preselectedEvent || "Weddings & Receptions",
-          date: "",
-          guestEstimate: "50 – 100 Guests",
-          catering: "100% Pure Vegetarian Menu",
-          notes: ""
-        });
-      }
     };
 
     return h(
