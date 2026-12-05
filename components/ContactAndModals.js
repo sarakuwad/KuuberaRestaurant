@@ -89,7 +89,7 @@
       {
         id: "contact-section",
         className:
-          "bg-[#10265C] text-[#FFF9EF] py-20 md:py-28 border-t border-[#D4AF37]/40 relative overflow-hidden"
+          "bg-[#10265C] text-[#FFF9EF] pt-10 md:pt-12 pb-16 md:pb-20 relative overflow-hidden"
       },
       h(
         "div",
@@ -1196,7 +1196,7 @@
 
     return h(
       "section",
-      { className: "bg-[#FFF9EF] text-[#091735] py-16 md:py-24" },
+      { className: "bg-[#FFF9EF] text-[#091735] pt-8 md:pt-10 pb-14 md:pb-20" },
       h(
         "div",
         { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },

@@ -267,7 +267,7 @@
       "section",
       {
         id: "about-section",
-        className: "bg-[#FFF9EF] text-[#091735] py-10 sm:py-14 relative overflow-hidden"
+        className: "bg-[#FFF9EF] text-[#091735] pt-8 sm:pt-10 pb-10 sm:pb-14 relative overflow-hidden"
       },
       h(
         "div",

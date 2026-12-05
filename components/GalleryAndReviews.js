@@ -42,7 +42,7 @@
       {
         id: "gallery-section",
         className:
-          "bg-[#091735] text-[#FFF9EF] py-20 md:py-28 border-t border-[#D4AF37]/30 relative overflow-hidden"
+          "bg-[#091735] text-[#FFF9EF] pt-10 md:pt-12 pb-16 md:pb-20 relative overflow-hidden"
       },
       h(
         "div",
@@ -409,7 +409,7 @@
       "section",
       {
         id: "reviews-section",
-        className: "bg-[#FFF9EF] text-[#091735] py-16 md:py-24 relative overflow-hidden"
+        className: "bg-[#FFF9EF] text-[#091735] pt-10 md:pt-12 pb-16 md:pb-20 relative overflow-hidden"
       },
       h(
         "div",

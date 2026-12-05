@@ -106,56 +106,26 @@
     return "home";
   }
 
-  // Royal Inner Page Hero Banner
-  function InnerPageBanner({ heading, subtitle, onBackHome }) {
+  // Sleek Royal Inner Page Title Strip (64px mobile / 80px desktop)
+  function InnerPageBanner({ heading }) {
     return h(
       "div",
       {
+        "data-inner-banner": "true",
         className:
-          "relative bg-[#091735] text-[#FFF9EF] py-12 sm:py-16 px-4 border-b border-[#D4AF37]/50 overflow-hidden"
+          "relative bg-[#091735] text-[#FFF9EF] h-[64px] sm:h-[80px] px-4 border-b border-[#D4AF37]/45 overflow-hidden flex items-center justify-center"
       },
       h("div", {
         className:
           "absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(16,38,92,0.9)_0%,_rgba(9,23,53,1)_80%)] pointer-events-none"
       }),
       h(
-        "div",
-        { className: "relative z-10 max-w-4xl mx-auto text-center" },
-        h(
-          "div",
-          {
-            className:
-              "inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#E8D7A5] mb-3"
-          },
-          h(
-            "a",
-            {
-              href: "/",
-              onClick: (e) => {
-                e.preventDefault();
-                onBackHome();
-              },
-              className: "hover:text-[#D4AF37] transition-colors"
-            },
-            "HOME"
-          ),
-          h("span", { className: "text-[#D4AF37]" }, "◆"),
-          h("span", { className: "text-[#D4AF37] font-semibold" }, heading)
-        ),
-        h(
-          "h1",
-          {
-            className:
-              "font-serif text-3xl sm:text-5xl font-bold uppercase tracking-wider text-[#D4AF37]"
-          },
-          heading
-        ),
-        h(GoldOrnamentDivider, { className: "my-3" }),
-        h(
-          "p",
-          { className: "text-sm sm:text-base text-[#E8D7A5]/90 max-w-2xl mx-auto" },
-          subtitle
-        )
+        "h1",
+        {
+          className:
+            "relative z-10 font-serif text-xl sm:text-2xl md:text-[1.75rem] font-bold uppercase tracking-[0.14em] text-[#D4AF37] leading-none text-center"
+        },
+        heading
       )
     );
   }
@@ -365,11 +335,18 @@
 
         // ==================== ROUTE: /lawns (KUUBERA LAWNS — OUTDOOR EVENTS) ====================
         currentPage === "lawns" &&
-          h(KuuberaLawnsPage, {
-            config,
-            onNavigate: navigateTo,
-            initialEventType: lawnsEventFocus
-          }),
+          h(
+            React.Fragment,
+            null,
+            h(InnerPageBanner, {
+              heading: PAGE_META.lawns.heading
+            }),
+            h(KuuberaLawnsPage, {
+              config,
+              onNavigate: navigateTo,
+              initialEventType: lawnsEventFocus
+            })
+          ),
 
         // ==================== ROUTE: /gallery (PHOTO GALLERY) ====================
         currentPage === "gallery" &&

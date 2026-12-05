@@ -708,7 +708,7 @@
       // 1. Photography-Led Compact Full-Bleed Hero
       h(
         "section",
-        { className: "relative min-h-[52vh] sm:min-h-[60vh] flex items-end overflow-hidden" },
+        { className: "relative min-h-[46vh] sm:min-h-[54vh] flex items-end overflow-hidden" },
         h("img", {
           src: lawnsData.heroImage,
           alt: "Kuubera Lawns — Open-air twilight celebration venue with illuminated waterfall wall",
@@ -721,41 +721,21 @@
         }),
         h("div", {
           className:
-            "absolute inset-0 bg-gradient-to-t from-[#091735] via-[#091735]/35 to-transparent pointer-events-none"
+            "absolute inset-0 bg-gradient-to-t from-[#091735] via-[#091735]/30 to-transparent pointer-events-none"
         }),
         h(
           "div",
-          { className: "relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pb-12" },
+          { className: "relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 pb-7 sm:pb-10" },
           h(
             "div",
-            { className: "flex flex-col md:flex-row md:items-end justify-between gap-5 animate-heroEntrance" },
+            { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 animate-heroEntrance" },
             h(
-              "div",
-              { className: "space-y-2" },
-              h(
-                "div",
-                { className: "inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#E8D7A5]" },
-                h(
-                  "button",
-                  { type: "button", onClick: () => onNavigate("home"), className: "hover:text-[#D4AF37] transition-colors" },
-                  "HOME"
-                ),
-                h("span", { className: "text-[#D4AF37]" }, "◆"),
-                h("span", { className: "text-[#D4AF37] font-semibold" }, "KUUBERA LAWNS")
-              ),
-              h(
-                "h1",
-                {
-                  className:
-                    "font-serif text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[0.08em] text-[#FFF9EF] leading-none drop-shadow-[0_4px_20px_rgba(9,23,53,0.9)]"
-                },
-                "KUUBERA LAWNS"
-              ),
-              h(
-                "p",
-                { className: "font-display italic text-lg sm:text-2xl text-[#D4AF37] tracking-wide" },
-                "Celebrate Under the Open Sky"
-              )
+              "h2",
+              {
+                className:
+                  "font-display italic text-2xl sm:text-3xl md:text-4xl font-semibold text-[#D4AF37] tracking-wide drop-shadow-[0_3px_16px_rgba(9,23,53,0.95)]"
+              },
+              "Celebrate Under the Open Sky"
             ),
             h(
               "div",
