@@ -42,270 +42,226 @@
     }
   ];
 
-  // 3. HOMEPAGE — CINEMATIC HERO SECTION WITH LIVE BACKGROUND VIDEO CAROUSEL
-  function HeroSection({ config, videos = [], onExploreMenu, onFindUs, onOpenReservation }) {
-    const [currentVidIdx, setCurrentVidIdx] = React.useState(0);
-    const [isMuted, setIsMuted] = React.useState(true);
-    const videoRef = React.useRef(null);
-
-    const hasVideos = Array.isArray(videos) && videos.length > 0;
-    const activeVideo = hasVideos ? videos[currentVidIdx % videos.length] : null;
-
-    const handleNextVideo = () => {
-      if (!hasVideos) return;
-      setCurrentVidIdx((prev) => (prev + 1) % videos.length);
+  // Minimalist Gold Outline Icons for the 6 Homepage Quick-Navigation Cards
+  function NavCardIcon({ type }) {
+    const paths = {
+      story: [
+        h("path", { key: 1, d: "M4 19.5A2.5 2.5 0 016.5 17H20", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }),
+        h("path", { key: 2, d: "M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z", stroke: "currentColor", strokeWidth: "1.6" })
+      ],
+      menu: [
+        h("path", { key: 1, d: "M4 17h16M6 17c0-4 2.7-7 6-7s6 3 6 7M12 10V8M3 20h18", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
+      ],
+      gallery: [
+        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "14", rx: "2", stroke: "currentColor", strokeWidth: "1.6" }),
+        h("circle", { key: 2, cx: "8.5", cy: "10.5", r: "1.5", stroke: "currentColor", strokeWidth: "1.5" }),
+        h("path", { key: 3, d: "M21 15l-5-5L5 19", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round", strokeLinejoin: "round" })
+      ],
+      reviews: [
+        h("path", { key: 1, d: "M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3z", stroke: "currentColor", strokeWidth: "1.6", strokeLinejoin: "round" })
+      ],
+      contact: [
+        h("path", { key: 1, d: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1113 0c0 5.4-6.5 11-6.5 11z", stroke: "currentColor", strokeWidth: "1.6" }),
+        h("circle", { key: 2, cx: "12", cy: "10", r: "2.2", stroke: "currentColor", strokeWidth: "1.6" })
+      ],
+      book: [
+        h("rect", { key: 1, x: "3", y: "5", width: "18", height: "16", rx: "2", stroke: "currentColor", strokeWidth: "1.6" }),
+        h("path", { key: 2, d: "M16 3v4M8 3v4M3 10h18", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
+      ]
     };
 
-    const handlePrevVideo = () => {
-      if (!hasVideos) return;
-      setCurrentVidIdx((prev) => (prev - 1 + videos.length) % videos.length);
-    };
+    return h(
+      "svg",
+      { viewBox: "0 0 24 24", fill: "none", className: "w-5 h-5 text-[#D4AF37] group-hover:scale-110 transition-transform duration-300", "aria-hidden": "true" },
+      paths[type] || paths.story
+    );
+  }
 
-    React.useEffect(() => {
-      if (videoRef.current && activeVideo) {
-        videoRef.current.load();
-        const playPromise = videoRef.current.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
-        }
-      }
-    }, [currentVidIdx, activeVideo]);
+  const HOME_NAV_CARDS = [
+    { id: "about", path: "/about", label: "OUR STORY", sub: "Philosophy & Dining", icon: "story" },
+    { id: "menu", path: "/menu", label: "OUR MENU", sub: "14 Pure Veg Categories", icon: "menu" },
+    { id: "gallery", path: "/gallery", label: "GALLERY", sub: "Ambience & Delicacies", icon: "gallery" },
+    { id: "reviews", path: "/reviews", label: "REVIEWS", sub: "4.6 ★ Guest Stories", icon: "reviews" },
+    { id: "contact", path: "/contact", label: "CONTACT", sub: "Varve Budruk, Pune", icon: "contact" },
+    { id: "book", path: "/book", label: "BOOK A TABLE", sub: "Reservation Enquiry", icon: "book" }
+  ];
+
+  // 3. HOMEPAGE — COMPACT FULL-SCREEN ACTUAL RESTAURANT AMBIENCE HERO
+  function HeroSection({ config, onNavigate, onExploreKuubera, onExploreMenu }) {
+    const heroPhoto =
+      (config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl) ||
+      "./assets/images/kuubera-hero-interior.webp";
 
     return h(
       "section",
       {
         className:
-          "relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#09132D] text-[#F8F5ED] py-24 px-4 sm:px-6 lg:px-8"
+          "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-24 sm:pt-28 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-10"
       },
-      // Authentic Kuubera High-Resolution Backdrop Photograph + Live Video
-      h("img", {
-        src: "./assets/images/frames/kuubera-frame-07.webp",
-        alt: "Kuubera Pure Veg Restaurant Entrance & Dining Hall",
-        className: "absolute inset-0 w-full h-full object-cover opacity-35 scale-105 animate-subtleZoom pointer-events-none"
+      // Full-Screen Edge-to-Edge Actual Kuubera Restaurant Ambience Photograph
+      h("div", {
+        role: "img",
+        "aria-label": "Kuubera Pure Veg actual restaurant dining hall interior overlooking greenery at Varve Budruk, Pune",
+        style: {
+          backgroundImage: `url('${heroPhoto}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center center"
+        },
+        className: "absolute inset-0 w-full h-full animate-subtleZoom pointer-events-none"
       }),
-      activeVideo
-        ? h("video", {
-            ref: videoRef,
-            key: activeVideo.file,
-            src: activeVideo.file,
-            poster: "./assets/images/frames/kuubera-frame-07.webp",
-            autoPlay: true,
-            muted: isMuted,
-            playsInline: true,
-            onEnded: handleNextVideo,
-            onError: handleNextVideo,
-            className: "absolute inset-0 w-full h-full object-cover opacity-45 transition-opacity duration-700"
-          })
-        : null,
 
-      // Refined Cinematic Midnight Navy Overlay for High Contrast Readability
+      // Subtle Dark Navy Vignette Overlay — Keeps the Actual Ambience Visually Prominent While Ensuring Crisp Readability
       h("div", {
         className:
-          "absolute inset-0 bg-gradient-to-b from-[#09132D]/85 via-[#101C46]/75 to-[#09132D]/95 pointer-events-none"
+          "absolute inset-0 bg-gradient-to-b from-[#091735]/70 via-[#091735]/38 to-[#091735]/90 pointer-events-none"
       }),
 
-      // Restrained 1px Antique Gold Architectural Frame
+      // Subtle Gold Architectural Corner Framing
       h(
         "div",
         {
           className:
-            "absolute inset-5 sm:inset-8 md:inset-12 border border-[#C6A15B]/25 pointer-events-none z-10",
+            "hidden md:block absolute inset-x-6 top-20 bottom-6 border border-[#D4AF37]/25 pointer-events-none z-10",
           "aria-hidden": "true"
         }
       ),
 
-      // Hero Content Container
+      // Top Subtle Location & Lawns Cue Bar
       h(
         "div",
-        { className: "relative z-20 max-w-4xl mx-auto text-center px-4 sm:px-8 py-10 animate-heroEntrance" },
-        // Official Kuubera Pure Veg Logo Lockup
+        { className: "relative z-20 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.22em] text-[#E8D7A5]/90" },
         h(
           "div",
-          { className: "mb-7 flex justify-center" },
-          h(
-            "div",
-            {
-              className:
-                "inline-flex items-center justify-center px-6 py-3 rounded-sm bg-[#09132D]/80 border border-[#C6A15B]/45 backdrop-blur-md shadow-2xl"
-            },
-            h(KuuberaLogo, { size: "lg" })
-          )
+          { className: "inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#091735]/65 backdrop-blur-sm border border-[#D4AF37]/35" },
+          h("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-400" }),
+          h("span", null, "Pure Vegetarian & Jain Dining • Varve Budruk, Pune")
         ),
-
-        // Top Location Pill
         h(
-          "div",
+          "a",
+          {
+            href: "/lawns",
+            onClick: (e) => {
+              e.preventDefault();
+              if (onNavigate) onNavigate("lawns");
+            },
+            className:
+              "inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#10265C]/80 backdrop-blur-sm border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#091735] transition-all font-semibold"
+          },
+          h("span", { className: "px-1.5 py-0.5 text-[9px] bg-[#8B1726] text-[#FFF9EF] rounded-sm" }, "NEW"),
+          "Kuubera Lawns — Outdoor Events →"
+        )
+      ),
+
+      // Centered Hero Focal Typography & Primary CTAs
+      h(
+        "div",
+        { className: "relative z-20 max-w-4xl mx-auto text-center my-auto py-8 sm:py-10 animate-heroEntrance" },
+        // Brand Eyebrow: KUUBERA
+        h(
+          "p",
           {
             className:
-              "inline-flex items-center gap-2.5 px-4 py-1.5 mb-6 rounded-sm bg-[#101C46]/80 border border-[#C6A15B]/35"
+              "font-serif text-sm sm:text-base md:text-lg font-semibold uppercase tracking-[0.42em] text-[#D4AF37] mb-3 drop-shadow-[0_2px_10px_rgba(9,23,53,0.9)]"
           },
-          h("span", { className: "w-1.5 h-1.5 rounded-full bg-[#C6A15B]" }),
-          h(
-            "span",
-            { className: "text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-[#C6A15B]" },
-            "ELEVATED PURE VEGETARIAN DINING • VARVE BUDRUK, PUNE"
-          )
+          "KUUBERA"
         ),
 
-        // Main Heading (Elegant Serif Display Typography)
+        // Main Heading
         h(
           "h1",
           {
             className:
-              "font-serif text-4xl sm:text-6xl md:text-7xl font-semibold uppercase tracking-[0.08em] leading-[1.1] text-[#F8F5ED] drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]"
+              "font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-[0.07em] leading-[1.1] text-[#FFF9EF] drop-shadow-[0_4px_24px_rgba(9,23,53,0.95)]"
           },
           "AN EXPERIENCE BEYOND ORDINARY"
         ),
 
-        h(GoldOrnamentDivider, { className: "my-6" }),
+        h(GoldOrnamentDivider, { className: "my-4 sm:my-5" }),
 
-        // Supporting Tagline
+        // Tagline
         h(
           "p",
           {
             className:
-              "font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#C6A15B] font-medium tracking-wide mb-5"
+              "font-display italic text-xl sm:text-2xl md:text-3xl text-[#E8D7A5] font-medium tracking-wide mb-7 sm:mb-8 drop-shadow-[0_2px_12px_rgba(9,23,53,0.95)]"
           },
-          "Where Every Meal Becomes a Royal Experience."
+          "\"Where Every Meal Becomes a Royal Experience.\""
         ),
 
-        // Supporting Text
-        h(
-          "p",
-          {
-            className:
-              "font-sans text-sm sm:text-base md:text-lg text-[#F8F5ED]/85 max-w-2xl mx-auto leading-relaxed mb-10 font-light"
-          },
-          "Discover exceptional vegetarian cuisine, warm hospitality and memorable dining experiences at Kuubera."
-        ),
-
-        // Action Buttons: Explore Our Menu & Find Us
+        // Two Primary Action Buttons: EXPLORE KUUBERA & EXPLORE OUR MENU
         h(
           "div",
-          { className: "flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6" },
+          { className: "flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5" },
           h(
-            "button",
+            "a",
             {
-              type: "button",
-              onClick: onExploreMenu,
+              href: "/about",
+              onClick: (e) => {
+                e.preventDefault();
+                if (onExploreKuubera) onExploreKuubera();
+                else if (onNavigate) onNavigate("about");
+              },
               className:
-                "w-full sm:w-auto min-w-[220px] px-8 py-4 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase bg-[#8D2028] text-[#FFFFFF] border border-[#C6A15B]/70 rounded-sm shadow-lg hover:bg-[#a1252e] hover:-translate-y-0.5 transition-all duration-300"
+                "w-full sm:w-auto min-w-[220px] px-7 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase bg-[#10265C]/90 text-[#FFF9EF] border border-[#D4AF37] rounded-sm backdrop-blur-sm shadow-lg hover:bg-[#D4AF37] hover:text-[#091735] hover:-translate-y-0.5 transition-all duration-300"
             },
-            "Explore Our Menu"
+            "EXPLORE KUUBERA"
           ),
           h(
-            "button",
+            "a",
             {
-              type: "button",
-              onClick: onFindUs,
+              href: "/menu",
+              onClick: (e) => {
+                e.preventDefault();
+                if (onExploreMenu) onExploreMenu();
+                else if (onNavigate) onNavigate("menu");
+              },
               className:
-                "w-full sm:w-auto min-w-[220px] px-8 py-4 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase bg-[#101C46]/85 text-[#F8F5ED] border border-[#C6A15B]/70 rounded-sm hover:bg-[#C6A15B] hover:text-[#09132D] hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-sm"
+                "w-full sm:w-auto min-w-[220px] px-7 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-[0_8px_24px_rgba(139,23,38,0.55)] hover:bg-[#a31c2d] hover:-translate-y-0.5 transition-all duration-300"
             },
-            "Find Us"
-          )
-        ),
-
-        // Hero Background Video Carousel Controls Bar
-        hasVideos &&
-          h(
-            "div",
-            {
-              className:
-                "mt-10 inline-flex items-center gap-3 px-4 py-2 rounded-sm bg-[#091735]/85 border border-[#D4AF37]/50 backdrop-blur-md text-xs text-[#E8D7A5]"
-            },
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: handlePrevVideo,
-                "aria-label": "Previous Hero Video",
-                className: "px-2 py-1 text-[#D4AF37] hover:text-[#FFF9EF] font-bold"
-              },
-              "← Prev"
-            ),
-            h(
-              "span",
-              { className: "font-mono text-[11px] text-[#FFF9EF]" },
-              `Video ${(currentVidIdx % videos.length) + 1} / ${videos.length}`
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: handleNextVideo,
-                "aria-label": "Next Hero Video",
-                className: "px-2 py-1 text-[#D4AF37] hover:text-[#FFF9EF] font-bold"
-              },
-              "Next →"
-            ),
-            h("span", { className: "text-[#D4AF37]/40" }, "|"),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => setIsMuted(!isMuted),
-                className: "px-2 py-1 text-[#D4AF37] hover:text-[#FFF9EF] font-semibold uppercase tracking-wider text-[10px]"
-              },
-              isMuted ? "Unmute 🔇" : "Sound On 🔊"
-            )
-          ),
-
-        // Quick Verified Trust Badges Strip
-        h(
-          "div",
-          {
-            className:
-              "mt-10 pt-8 border-t border-[#D4AF37]/25 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center max-w-3xl mx-auto"
-          },
-          h(
-            "div",
-            null,
-            h("p", { className: "font-serif text-lg sm:text-xl font-bold text-[#D4AF37]" }, "100% Pure Veg"),
-            h("p", { className: "text-[11px] uppercase tracking-widest text-[#E8D7A5]/80" }, "& Jain Friendly")
-          ),
-          h(
-            "div",
-            null,
-            h("p", { className: "font-serif text-lg sm:text-xl font-bold text-[#D4AF37]" }, "4.6 ★ Rated"),
-            h("p", { className: "text-[11px] uppercase tracking-widest text-[#E8D7A5]/80" }, "1,300+ Guest Ratings")
-          ),
-          h(
-            "div",
-            null,
-            h("p", { className: "font-serif text-lg sm:text-xl font-bold text-[#D4AF37]" }, "7 AM – 11 PM"),
-            h("p", { className: "text-[11px] uppercase tracking-widest text-[#E8D7A5]/80" }, "Open All Days")
-          ),
-          h(
-            "div",
-            null,
-            h("p", { className: "font-serif text-lg sm:text-xl font-bold text-[#D4AF37]" }, "NH-48 Highway"),
-            h("p", { className: "text-[11px] uppercase tracking-widest text-[#E8D7A5]/80" }, "Varve Budruk, Pune")
+            "EXPLORE OUR MENU"
           )
         )
       ),
 
-      // Subtle Animated Scroll Indicator
+      // Bottom 6 Elegant Clickable Navigation Cards Overlaid Cleanly Without Cluttering Ambience
       h(
-        "a",
-        {
-          href: "#video-carousel-section",
-          onClick: (e) => {
-            e.preventDefault();
-            const el = document.getElementById("video-carousel-section");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-          },
-          "aria-label": "Scroll down to watch Kuubera videos",
-          className:
-            "absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-[#E8D7A5]/80 hover:text-[#D4AF37] transition-colors cursor-pointer"
-        },
-        h("span", { className: "text-[10px] uppercase tracking-[0.3em]" }, "Scroll"),
+        "div",
+        { className: "relative z-20 max-w-6xl mx-auto w-full pt-4" },
         h(
           "div",
           {
             className:
-              "w-5 h-8 rounded-full border border-[#D4AF37]/60 flex items-start justify-center p-1"
+              "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"
           },
-          h("span", { className: "w-1 h-2 rounded-full bg-[#D4AF37] animate-scrollDot" })
+          HOME_NAV_CARDS.map((card) =>
+            h(
+              "a",
+              {
+                key: card.id,
+                href: card.path,
+                onClick: (e) => {
+                  e.preventDefault();
+                  if (onNavigate) onNavigate(card.id);
+                },
+                className:
+                  "group flex flex-col items-center justify-center text-center px-3 py-3.5 sm:py-4 rounded-sm bg-[#091735]/78 hover:bg-[#10265C]/95 backdrop-blur-md border border-[#D4AF37]/40 hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 shadow-lg"
+              },
+              h(NavCardIcon, { type: card.icon }),
+              h(
+                "span",
+                {
+                  className:
+                    "mt-2 font-serif text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFF9EF] group-hover:text-[#D4AF37] transition-colors"
+                },
+                card.label
+              ),
+              h(
+                "span",
+                { className: "text-[10px] text-[#E8D7A5]/75 mt-0.5 hidden sm:block" },
+                card.sub
+              )
+            )
+          )
         )
       )
     );

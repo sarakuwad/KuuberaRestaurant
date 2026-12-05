@@ -1078,8 +1078,316 @@
     );
   }
 
+  // 10. DEDICATED BOOK A TABLE PAGE (/book)
+  function BookTablePage({ config, onNavigate }) {
+    const [form, setForm] = React.useState({
+      name: "",
+      phone: "",
+      date: "",
+      time: "08:00 PM (Dinner)",
+      guests: "4 Guests",
+      dietary: "Pure Vegetarian (Standard)",
+      notes: ""
+    });
+    const [enquirySent, setEnquirySent] = React.useState(false);
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      const text = [
+        "*TABLE RESERVATION ENQUIRY — KUUBERA PURE VEG*",
+        "----------------------------------------",
+        `*Customer Name:* ${form.name}`,
+        `*Mobile Number:* ${form.phone}`,
+        `*Date:* ${form.date || "Today"}`,
+        `*Preferred Time:* ${form.time}`,
+        `*Number of Guests:* ${form.guests}`,
+        `*Dietary Preference:* ${form.dietary}`,
+        form.notes ? `*Special Requests:* ${form.notes}` : "",
+        "----------------------------------------",
+        "Note: Awaiting confirmation from Kuubera Pure Veg desk."
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      window.open(buildWhatsAppUrl(config.contact.whatsappNumber, text), "_blank", "noopener,noreferrer");
+      setEnquirySent(true);
+    };
+
+    return h(
+      "section",
+      { className: "bg-[#FFF9EF] text-[#091735] py-16 md:py-24" },
+      h(
+        "div",
+        { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
+        h(
+          "div",
+          { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 items-start" },
+
+          // Left Column: Real Kuubera Window Dining Ambience Photo & Dining Information (5 cols)
+          h(
+            "div",
+            { className: "lg:col-span-5 space-y-6" },
+            h(
+              "div",
+              { className: "rounded-sm overflow-hidden border-2 border-[#D4AF37] shadow-xl bg-[#091735]" },
+              h("img", {
+                src: "./assets/images/kuubera-window-dining.webp",
+                alt: "Kuubera Pure Veg window-side family dining seating",
+                className: "w-full h-[320px] sm:h-[380px] object-cover"
+              }),
+              h(
+                "div",
+                { className: "p-5 bg-[#10265C] text-[#FFF9EF] border-t border-[#D4AF37]/60 space-y-2" },
+                h("p", { className: "font-serif text-xl font-bold text-[#D4AF37]" }, "Kuubera Pure Veg"),
+                h("p", { className: "text-xs text-[#E8D7A5] leading-relaxed" }, config.contact.addressLines.join(" ")),
+                h(
+                  "div",
+                  { className: "pt-2 border-t border-[#D4AF37]/25 flex flex-wrap items-center justify-between gap-2 text-xs" },
+                  h("span", { className: "text-[#FFF9EF] font-semibold" }, config.contact.openingHours),
+                  h(
+                    "a",
+                    { href: `tel:${config.contact.phoneClean}`, className: "text-[#D4AF37] font-bold hover:underline" },
+                    config.contact.phoneDisplay
+                  )
+                )
+              )
+            ),
+
+            // Honest Enquiry vs Confirmation Notice
+            h(
+              "div",
+              { className: "p-5 bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm space-y-2.5" },
+              h("p", { className: "text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37]" }, "Reservation Enquiry Notice"),
+              h(
+                "p",
+                { className: "text-xs text-[#E8D7A5]/90 leading-relaxed" },
+                "Submitting this form sends a table reservation enquiry directly to Kuubera Pure Veg on WhatsApp (+91 90281 67333). It is an enquiry and not an automatic confirmed booking—our team will confirm availability with you directly."
+              ),
+              h(
+                "div",
+                { className: "pt-2 flex flex-wrap gap-3" },
+                h(
+                  "a",
+                  {
+                    href: `tel:${config.contact.phoneClean}`,
+                    className:
+                      "px-4 py-2 text-[11px] font-bold uppercase tracking-wider bg-[#091735] text-[#D4AF37] border border-[#D4AF37]/60 rounded-sm hover:bg-[#D4AF37] hover:text-[#091735] transition-all"
+                  },
+                  "Call Reception Directly"
+                ),
+                onNavigate &&
+                  h(
+                    "a",
+                    {
+                      href: "/lawns",
+                      onClick: (e) => {
+                        e.preventDefault();
+                        onNavigate("lawns");
+                      },
+                      className:
+                        "px-4 py-2 text-[11px] font-bold uppercase tracking-wider bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm hover:bg-[#a31c2d] transition-all"
+                    },
+                    "Large Event? Explore Kuubera Lawns →"
+                  )
+              )
+            )
+          ),
+
+          // Right Column: Dedicated Reservation Enquiry Form (7 cols)
+          h(
+            "div",
+            { className: "lg:col-span-7 bg-[#091735] text-[#FFF9EF] border-2 border-[#D4AF37] rounded-sm p-6 sm:p-10 shadow-2xl" },
+            h(
+              "div",
+              { className: "pb-6 mb-6 border-b border-[#D4AF37]/30" },
+              h("p", { className: "text-xs font-semibold uppercase tracking-[0.26em] text-[#D4AF37] mb-1.5" }, "TABLE RESERVATION ENQUIRY"),
+              h("h2", { className: "font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EF]" }, "Plan Your Visit to Kuubera"),
+              h(
+                "p",
+                { className: "text-xs sm:text-sm text-[#E8D7A5]/85 mt-2 leading-relaxed" },
+                "Share your preferred date, timing, and party size below to send your enquiry straight to our hospitality desk."
+              )
+            ),
+
+            enquirySent &&
+              h(
+                "div",
+                { className: "mb-6 p-4 rounded-sm bg-[#10265C] border border-[#D4AF37] text-xs text-[#FFF9EF] space-y-1" },
+                h("p", { className: "font-bold text-[#D4AF37] uppercase tracking-wider" }, "Enquiry Prepared for WhatsApp"),
+                h(
+                  "p",
+                  { className: "text-[#E8D7A5]" },
+                  "Your reservation enquiry has been opened in WhatsApp (+91 90281 67333). Please send the pre-filled message—your table will be confirmed once our team replies or calls you back."
+                )
+              ),
+
+            h(
+              "form",
+              { onSubmit: handleSubmit, className: "space-y-5" },
+              h(
+                "div",
+                { className: "grid grid-cols-1 sm:grid-cols-2 gap-5" },
+                h(
+                  "div",
+                  null,
+                  h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Customer Name *"),
+                  h("input", {
+                    type: "text",
+                    required: true,
+                    value: form.name,
+                    onChange: (e) => setForm({ ...form, name: e.target.value }),
+                    placeholder: "Enter your full name",
+                    className:
+                      "w-full px-4 py-3 text-sm bg-[#10265C] text-[#FFF9EF] placeholder-[#E8D7A5]/50 border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                  })
+                ),
+                h(
+                  "div",
+                  null,
+                  h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Mobile Number *"),
+                  h("input", {
+                    type: "tel",
+                    required: true,
+                    value: form.phone,
+                    onChange: (e) => setForm({ ...form, phone: e.target.value }),
+                    placeholder: "+91 98XXX XXXXX",
+                    className:
+                      "w-full px-4 py-3 text-sm bg-[#10265C] text-[#FFF9EF] placeholder-[#E8D7A5]/50 border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                  })
+                )
+              ),
+
+              h(
+                "div",
+                { className: "grid grid-cols-1 sm:grid-cols-3 gap-5" },
+                h(
+                  "div",
+                  null,
+                  h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Date *"),
+                  h("input", {
+                    type: "date",
+                    required: true,
+                    value: form.date,
+                    onChange: (e) => setForm({ ...form, date: e.target.value }),
+                    className:
+                      "w-full px-3.5 py-3 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                  })
+                ),
+                h(
+                  "div",
+                  null,
+                  h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Preferred Time"),
+                  h(
+                    "select",
+                    {
+                      value: form.time,
+                      onChange: (e) => setForm({ ...form, time: e.target.value }),
+                      className:
+                        "w-full px-3.5 py-3 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                    },
+                    [
+                      "08:00 AM (Breakfast)",
+                      "09:30 AM (Breakfast)",
+                      "12:30 PM (Lunch)",
+                      "01:30 PM (Lunch)",
+                      "05:00 PM (Evening Snacks)",
+                      "07:30 PM (Dinner)",
+                      "08:00 PM (Dinner)",
+                      "09:00 PM (Dinner)",
+                      "10:00 PM (Dinner)"
+                    ].map((t) => h("option", { key: t, value: t }, t))
+                  )
+                ),
+                h(
+                  "div",
+                  null,
+                  h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Number of Guests"),
+                  h(
+                    "select",
+                    {
+                      value: form.guests,
+                      onChange: (e) => setForm({ ...form, guests: e.target.value }),
+                      className:
+                        "w-full px-3.5 py-3 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                    },
+                    [
+                      "2 Guests",
+                      "3 – 4 Guests",
+                      "5 – 6 Guests",
+                      "7 – 10 Guests (Family)",
+                      "10 – 20 Guests (Group)",
+                      "20+ Guests (Celebration)"
+                    ].map((g) => h("option", { key: g, value: g }, g))
+                  )
+                )
+              ),
+
+              h(
+                "div",
+                null,
+                h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Dietary Preference"),
+                h(
+                  "select",
+                  {
+                    value: form.dietary,
+                    onChange: (e) => setForm({ ...form, dietary: e.target.value }),
+                    className:
+                      "w-full px-4 py-3 text-sm bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                  },
+                  [
+                    "Pure Vegetarian (Standard)",
+                    "Jain Food Required (No Onion / No Garlic)",
+                    "Both Regular Pure Veg & Jain Dishes"
+                  ].map((d) => h("option", { key: d, value: d }, d))
+                )
+              ),
+
+              h(
+                "div",
+                null,
+                h("label", { className: "block text-xs font-semibold uppercase tracking-wider text-[#E8D7A5] mb-1.5" }, "Special Requests"),
+                h("textarea", {
+                  rows: 3,
+                  value: form.notes,
+                  onChange: (e) => setForm({ ...form, notes: e.target.value }),
+                  placeholder: "Window-side table, highway halt arrival time, child seating, birthday celebration, or Jain dining notes...",
+                  className:
+                    "w-full px-4 py-3 text-sm bg-[#10265C] text-[#FFF9EF] placeholder-[#E8D7A5]/50 border border-[#D4AF37]/50 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+                })
+              ),
+
+              h(
+                "div",
+                { className: "pt-2 flex flex-col sm:flex-row gap-3" },
+                h(
+                  "button",
+                  {
+                    type: "submit",
+                    className:
+                      "flex-1 py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] transition-all"
+                  },
+                  "SUBMIT ENQUIRY →"
+                ),
+                h(
+                  "a",
+                  {
+                    href: `tel:${config.contact.phoneClean}`,
+                    className:
+                      "py-4 px-6 text-xs font-bold uppercase tracking-[0.18em] bg-[#10265C] text-[#D4AF37] border border-[#D4AF37] rounded-sm text-center hover:bg-[#D4AF37] hover:text-[#091735] transition-all"
+                  },
+                  `CALL ${config.contact.phoneDisplay}`
+                )
+              )
+            )
+          )
+        )
+      )
+    );
+  }
+
   window.KuuberaContactModals = {
     ContactLocationSection,
+    BookTablePage,
     ReservationModal,
     PrintableMenuModal
   };

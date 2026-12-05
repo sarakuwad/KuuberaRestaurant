@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <base href="/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KUUBERA PURE VEG | Premium Vegetarian Restaurant at Varve Budruk, Khed Shivapur, Pune</title>
@@ -104,16 +105,16 @@
         theme: {
           extend: {
             colors: {
-              royal: "#101C46",
-              navy: "#09132D",
-              gold: "#C6A15B",
-              champagne: "#E5D3B3",
-              crimson: "#8D2028",
-              ivory: "#F8F5ED"
+              royal: "#10265C",
+              navy: "#091735",
+              gold: "#D4AF37",
+              champagne: "#E8D7A5",
+              crimson: "#8B1726",
+              ivory: "#FFF9EF"
             },
             fontFamily: {
-              serif: ["'Cormorant Garamond'", "'Playfair Display'", "Georgia", "serif"],
-              display: ["'Playfair Display'", "'Cormorant Garamond'", "Georgia", "serif"],
+              serif: ["'Playfair Display'", "'Cormorant Garamond'", "Georgia", "serif"],
+              display: ["'Cormorant Garamond'", "'Playfair Display'", "Georgia", "serif"],
               sans: ["'Montserrat'", "system-ui", "-apple-system", "sans-serif"]
             }
           }
@@ -132,54 +133,56 @@
     }
   </script>
 
-  <!-- Custom Contemporary Indian Luxury Styling & Reduced-Motion Safe Animations -->
+  <!-- Custom Royal Hospitality Styling & Reduced-Motion Safe Transitions -->
   <style>
     :root {
-      --color-royal-blue: #101C46;
-      --color-midnight-navy: #09132D;
-      --color-antique-gold: #C6A15B;
-      --color-warm-ivory: #F8F5ED;
-      --color-rich-red: #8D2028;
-      --color-white: #FFFFFF;
+      --color-royal-blue: #10265C;
+      --color-deep-navy: #091735;
+      --color-metallic-gold: #D4AF37;
+      --color-champagne-gold: #E8D7A5;
+      --color-crimson-red: #8B1726;
+      --color-ivory: #FFF9EF;
     }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: #09132D;
-      color: #F8F5ED;
+      background-color: #091735;
+      color: #FFF9EF;
       margin: 0;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     .font-serif {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-      letter-spacing: 0.04em;
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.03em;
     }
 
     .font-display {
-      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
       letter-spacing: 0.05em;
     }
 
-    /* Refined Antique Gold Text Treatment (Restrained & Sophisticated, No Harsh Gradients) */
+    /* Refined Metallic Gold Text (Sophisticated, Not Bright Yellow) */
     .gold-metallic-text {
-      color: #C6A15B;
+      color: #D4AF37;
     }
 
-    /* Map legacy hex utility classes cleanly to the new luxury palette (60% Navy/Royal, 25% Ivory, 10% Antique Gold, 5% Rich Red) */
-    .bg-\[\#10265C\] { background-color: #101C46 !important; }
-    .bg-\[\#091735\] { background-color: #09132D !important; }
-    .bg-\[\#FFF9EF\] { background-color: #F8F5ED !important; }
-    .bg-\[\#D4AF37\] { background-color: #C6A15B !important; }
-    .bg-\[\#8B1726\] { background-color: #8D2028 !important; }
-    .text-\[\#D4AF37\] { color: #C6A15B !important; }
-    .text-\[\#E8D7A5\] { color: #E2D5BE !important; }
-    .text-\[\#FFF9EF\] { color: #F8F5ED !important; }
-    .text-\[\#10265C\] { color: #101C46 !important; }
-    .text-\[\#091735\] { color: #09132D !important; }
-    .text-\[\#8B1726\] { color: #8D2028 !important; }
-    .border-\[\#D4AF37\] { border-color: rgba(198, 161, 91, 0.45) !important; }
+    /* Smooth Page Transition Reveal */
+    @keyframes pageReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-pageReveal {
+      animation: pageReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
     /* Animated Gold Underline on Navigation Hover */
     .nav-gold-underline::after {

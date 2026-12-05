@@ -14,6 +14,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=DIRECTORY, **kwargs)
 
+    def do_GET(self):
+        # Support SPA direct URLs (/about, /menu, /lawns, /gallery, /reviews, /contact, /book)
+        clean_path = self.path.split("?", 1)[0].split("#", 1)[0]
+        fs_path = os.path.join(DIRECTORY, clean_path.lstrip("/"))
+        if clean_path != "/" and not os.path.exists(fs_path) and "." not in os.path.basename(clean_path):
+            self.path = "/index.html"
+        return super().do_GET()
+
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')

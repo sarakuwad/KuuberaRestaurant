@@ -1,14 +1,16 @@
 /**
  * ============================================================================
- * KUUBERA PURE VEG — MAIN APPLICATION ROUTER & PAGE VIEWS
+ * KUUBERA PURE VEG — MAIN APPLICATION ROUTER & DEDICATED PAGE VIEWS
  * ============================================================================
- * Pages:
- * 1. Home (`home`)
- * 2. About Kuubera (`about`)
- * 3. Our Menu (`menu`)
- * 4. Gallery (`gallery`)
- * 5. Reviews (`reviews`)
- * 6. Contact & Location (`contact`)
+ * Clean Multi-Page SPA Routing (Real Direct URLs via History API + Hash Fallback):
+ * - `/`        -> Home (Compact Full-Screen Actual Ambience + 6 Nav Cards)
+ * - `/about`   -> Our Story
+ * - `/menu`    -> Our Menu
+ * - `/lawns`   -> Kuubera Lawns (Outdoor Events & Celebrations)
+ * - `/gallery` -> Gallery (Actual Photos + 24 Official Reels)
+ * - `/reviews` -> Customer Reviews
+ * - `/contact` -> Contact Us
+ * - `/book`    -> Book a Table (Dedicated Reservation Enquiry Page)
  * ============================================================================
  */
 
@@ -19,19 +21,43 @@
   const { LawnsShowcaseSection, KuuberaLawnsPage } = window.KuuberaLawns;
   const { SignatureDishesSection, InteractiveMenuSection } = window.KuuberaMenu;
   const { GallerySection, ReviewsSection } = window.KuuberaGalleryReviews;
-  const { ContactLocationSection, ReservationModal, PrintableMenuModal } = window.KuuberaContactModals;
+  const { ContactLocationSection, BookTablePage, ReservationModal, PrintableMenuModal } = window.KuuberaContactModals;
   const { OwnerAdminDrawer } = window.KuuberaAdmin;
   const { GoldOrnamentDivider } = window.KuuberaBrand;
 
+  const ROUTE_TO_PAGE = {
+    "/": "home",
+    "/home": "home",
+    "/about": "about",
+    "/our-story": "about",
+    "/menu": "menu",
+    "/lawns": "lawns",
+    "/gallery": "gallery",
+    "/reviews": "reviews",
+    "/contact": "contact",
+    "/book": "book"
+  };
+
+  const PAGE_TO_PATH = {
+    home: "/",
+    about: "/about",
+    menu: "/menu",
+    lawns: "/lawns",
+    gallery: "/gallery",
+    reviews: "/reviews",
+    contact: "/contact",
+    book: "/book"
+  };
+
   const PAGE_META = {
     home: {
-      title: "KUUBERA PURE VEG | Premium Vegetarian Restaurant at Varve Budruk, Khed Shivapur, Pune",
+      title: "KUUBERA PURE VEG | Premium Vegetarian Restaurant at Varve Budruk, Pune",
       subtitle: "Where Every Meal Becomes a Royal Experience."
     },
     about: {
-      title: "About Kuubera | The Art of Pure Vegetarian Dining — Kuubera Pure Veg, Pune",
-      heading: "ABOUT KUUBERA",
-      subtitle: "Warm Hospitality, Hygienic Preparation & Memorable Family Dining Near Khed Shivapur"
+      title: "Our Story | The Art of Pure Vegetarian Dining — Kuubera Pure Veg, Pune",
+      heading: "OUR STORY",
+      subtitle: "The Art of Pure Vegetarian Dining & Warm Family Hospitality at Varve Budruk, Pune"
     },
     menu: {
       title: "Our Menu | 14-Category Pure Veg & Jain Multi-Cuisine Menu — Kuubera Pure Veg",
@@ -46,19 +72,38 @@
     gallery: {
       title: "Gallery | A Glimpse of Kuubera (@_kuubera_) — Interiors, Ambience & Food",
       heading: "GALLERY",
-      subtitle: "A Visual Journey Through Kuubera Pure Veg (@_kuubera_)"
+      subtitle: "Actual Photographs & Moments from Kuubera Pure Veg & Kuubera Lawns (@_kuubera_)"
     },
     reviews: {
-      title: "Guest Reviews | What Our Guests Say — Kuubera Pure Veg (4.6 ★ Rated)",
-      heading: "GUEST REVIEWS",
+      title: "Customer Reviews | What Our Guests Say — Kuubera Pure Veg (4.6 ★ Rated)",
+      heading: "CUSTOMER REVIEWS",
       subtitle: "Verified Experiences from Families & Highway Travellers at Varve Budruk, Pune"
     },
     contact: {
-      title: "Contact & Location | Visit Kuubera Pure Veg, Gat No. 91, Varve Budruk, Pune",
-      heading: "CONTACT & LOCATION",
-      subtitle: "Gat No. 91, Tal. Bhor, Varve Budruk, Maharashtra – 412205 • +91 90281 67333"
+      title: "Contact Us | Visit Kuubera Pure Veg, Gat No. 91, Varve Budruk, Pune",
+      heading: "CONTACT US",
+      subtitle: "Gat No. 91, Varve Budruk, Near Khed Shivapur Toll Naka, Pune – 412205 • +91 90281 67333"
+    },
+    book: {
+      title: "Book a Table | Reservation Enquiry — Kuubera Pure Veg, Varve Budruk, Pune",
+      heading: "BOOK A TABLE",
+      subtitle: "Submit a Table Reservation Enquiry • Open Daily: 7:00 AM – 11:00 PM"
     }
   };
+
+  function resolvePageFromLocation() {
+    // 1. Check real pathname first (/about, /menu, /book, etc.)
+    const rawPath = (window.location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+    if (ROUTE_TO_PAGE[rawPath]) {
+      return ROUTE_TO_PAGE[rawPath];
+    }
+    // 2. Fallback to legacy hash links (#about, #menu, etc.)
+    const hash = (window.location.hash || "").replace(/^#\/?/, "").toLowerCase();
+    if (hash && PAGE_TO_PATH[hash]) {
+      return hash;
+    }
+    return "home";
+  }
 
   // Royal Inner Page Hero Banner
   function InnerPageBanner({ heading, subtitle, onBackHome }) {
@@ -66,7 +111,7 @@
       "div",
       {
         className:
-          "relative bg-[#091735] text-[#FFF9EF] py-14 sm:py-20 px-4 border-b-2 border-[#D4AF37] overflow-hidden"
+          "relative bg-[#091735] text-[#FFF9EF] py-12 sm:py-16 px-4 border-b border-[#D4AF37]/50 overflow-hidden"
       },
       h("div", {
         className:
@@ -82,10 +127,13 @@
               "inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#E8D7A5] mb-3"
           },
           h(
-            "button",
+            "a",
             {
-              type: "button",
-              onClick: onBackHome,
+              href: "/",
+              onClick: (e) => {
+                e.preventDefault();
+                onBackHome();
+              },
               className: "hover:text-[#D4AF37] transition-colors"
             },
             "HOME"
@@ -97,7 +145,7 @@
           "h1",
           {
             className:
-              "font-serif text-3xl sm:text-5xl font-bold uppercase tracking-wider gold-metallic-text"
+              "font-serif text-3xl sm:text-5xl font-bold uppercase tracking-wider text-[#D4AF37]"
           },
           heading
         ),
@@ -115,7 +163,7 @@
     // Load initial data from editable `/data/*.js` files (with optional localStorage overrides from Admin Studio)
     const [config, setConfig] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_config_v5");
+        const saved = localStorage.getItem("kuubera_config_v6");
         return saved ? JSON.parse(saved) : window.KUUBERA_CONFIG;
       } catch (e) {
         return window.KUUBERA_CONFIG;
@@ -124,7 +172,7 @@
 
     const [menuItems, setMenuItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_menu_v5");
+        const saved = localStorage.getItem("kuubera_menu_v6");
         return saved ? JSON.parse(saved) : window.KUUBERA_MENU_ITEMS;
       } catch (e) {
         return window.KUUBERA_MENU_ITEMS;
@@ -133,7 +181,7 @@
 
     const [signatureDishes, setSignatureDishes] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_signatures_v5");
+        const saved = localStorage.getItem("kuubera_signatures_v6");
         return saved ? JSON.parse(saved) : window.KUUBERA_SIGNATURE_DISHES;
       } catch (e) {
         return window.KUUBERA_SIGNATURE_DISHES;
@@ -142,7 +190,7 @@
 
     const [galleryItems, setGalleryItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_gallery_v5");
+        const saved = localStorage.getItem("kuubera_gallery_v6");
         return saved ? JSON.parse(saved) : window.KUUBERA_GALLERY_ITEMS;
       } catch (e) {
         return window.KUUBERA_GALLERY_ITEMS;
@@ -157,34 +205,34 @@
     // Persist owner edits automatically
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_config_v5", JSON.stringify(config));
+        localStorage.setItem("kuubera_config_v6", JSON.stringify(config));
       } catch (e) {}
     }, [config]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_menu_v5", JSON.stringify(menuItems));
+        localStorage.setItem("kuubera_menu_v6", JSON.stringify(menuItems));
       } catch (e) {}
     }, [menuItems]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_signatures_v5", JSON.stringify(signatureDishes));
+        localStorage.setItem("kuubera_signatures_v6", JSON.stringify(signatureDishes));
       } catch (e) {}
     }, [signatureDishes]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_gallery_v5", JSON.stringify(galleryItems));
+        localStorage.setItem("kuubera_gallery_v6", JSON.stringify(galleryItems));
       } catch (e) {}
     }, [galleryItems]);
 
     const handleResetToDefaults = () => {
       try {
-        localStorage.removeItem("kuubera_config_v5");
-        localStorage.removeItem("kuubera_menu_v5");
-        localStorage.removeItem("kuubera_signatures_v5");
-        localStorage.removeItem("kuubera_gallery_v5");
+        localStorage.removeItem("kuubera_config_v6");
+        localStorage.removeItem("kuubera_menu_v6");
+        localStorage.removeItem("kuubera_signatures_v6");
+        localStorage.removeItem("kuubera_gallery_v6");
       } catch (e) {}
       setConfig(window.KUUBERA_CONFIG);
       setMenuItems(window.KUUBERA_MENU_ITEMS);
@@ -192,36 +240,30 @@
       setGalleryItems(window.KUUBERA_GALLERY_ITEMS);
     };
 
-    // Page Navigation & Hash Routing
-    const VALID_PAGES = ["home", "about", "menu", "lawns", "gallery", "reviews", "contact"];
-    const getPageFromHash = () => {
-      const hash = (window.location.hash || "").replace("#", "").toLowerCase();
-      if (VALID_PAGES.includes(hash)) {
-        return hash;
-      }
-      return "home";
-    };
-
-    const [currentPage, setCurrentPage] = React.useState(getPageFromHash);
+    const [currentPage, setCurrentPage] = React.useState(resolvePageFromLocation);
     const [lawnsEventFocus, setLawnsEventFocus] = React.useState("Weddings & Receptions");
     const [reservationModalOpen, setReservationModalOpen] = React.useState(false);
     const [printableMenuOpen, setPrintableMenuOpen] = React.useState(false);
     const [adminDrawerOpen, setAdminDrawerOpen] = React.useState(false);
 
+    // Sync with Browser Back / Forward buttons & Hash links
     React.useEffect(() => {
-      const onHashChange = () => {
-        const hash = (window.location.hash || "").replace("#", "").toLowerCase();
+      const handleLocationChange = () => {
+        const hash = (window.location.hash || "").replace(/^#\/?/, "").toLowerCase();
         if (hash === "admin") {
           setAdminDrawerOpen(true);
           return;
         }
-        if (VALID_PAGES.includes(hash)) {
-          setCurrentPage(hash);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        setCurrentPage(resolvePageFromLocation());
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      window.addEventListener("hashchange", onHashChange);
-      return () => window.removeEventListener("hashchange", onHashChange);
+
+      window.addEventListener("popstate", handleLocationChange);
+      window.addEventListener("hashchange", handleLocationChange);
+      return () => {
+        window.removeEventListener("popstate", handleLocationChange);
+        window.removeEventListener("hashchange", handleLocationChange);
+      };
     }, []);
 
     // Update document title dynamically for SEO
@@ -230,20 +272,21 @@
       document.title = meta.title;
     }, [currentPage]);
 
+    // Clean History API navigation (real URLs: /, /about, /menu, /lawns, /gallery, /reviews, /contact, /book)
     const navigateTo = (pageId) => {
-      setCurrentPage(pageId);
-      window.location.hash = pageId;
+      const targetPage = PAGE_TO_PATH[pageId] ? pageId : "home";
+      const targetPath = PAGE_TO_PATH[targetPage];
+      setCurrentPage(targetPage);
+      try {
+        if (window.location.protocol !== "file:") {
+          window.history.pushState({ page: targetPage }, "", targetPath);
+        } else {
+          window.location.hash = targetPage;
+        }
+      } catch (e) {
+        window.location.hash = targetPage;
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    const navigateToLawnsEnquiry = (eventTitle) => {
-      if (eventTitle) setLawnsEventFocus(eventTitle);
-      setCurrentPage("lawns");
-      window.location.hash = "lawns";
-      setTimeout(() => {
-        const el = document.getElementById("lawns-enquiry-form");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 120);
     };
 
     return h(
@@ -253,74 +296,25 @@
       h(Navbar, {
         currentPage,
         onNavigate: navigateTo,
-        onOpenReservation: () => setReservationModalOpen(true),
+        onOpenReservation: () => navigateTo("book"),
         config
       }),
 
-      // Main Page Content View
+      // Dedicated Page View Container with Smooth Page Transitions
       h(
         "main",
-        { className: "flex-1" },
+        { key: currentPage, className: "flex-1 animate-pageReveal" },
 
-        // ==================== PAGE 1: HOME (Complete Flagship Experience) ====================
+        // ==================== ROUTE: / (COMPACT FULL-SCREEN AMBIENCE HOMEPAGE — NO ENDLESS SCROLLING) ====================
         currentPage === "home" &&
-          h(
-            React.Fragment,
-            null,
-            h(HeroSection, {
-              config,
-              videos,
-              onExploreMenu: () => navigateTo("menu"),
-              onFindUs: () => navigateTo("contact"),
-              onOpenReservation: () => setReservationModalOpen(true)
-            }),
-            h(VideoReelsCarouselSection, {
-              videos,
-              config
-            }),
-            h(AboutSection, {
-              config,
-              isFullPage: false,
-              onNavigate: navigateTo
-            }),
-            h(LawnsShowcaseSection, {
-              config,
-              onExploreLawns: () => navigateTo("lawns"),
-              onEnquireEvent: navigateToLawnsEnquiry
-            }),
-            h(SignatureDishesSection, {
-              signatureDishes,
-              onExploreFullMenu: () => navigateTo("menu")
-            }),
-            h(InteractiveMenuSection, {
-              categories,
-              menuItems,
-              config,
-              isFullPage: false,
-              onNavigateMenuPage: () => navigateTo("menu"),
-              onOpenPrintableMenu: () => setPrintableMenuOpen(true)
-            }),
-            h(SpecialExperienceSection, {
-              config,
-              onOpenReservation: () => setReservationModalOpen(true),
-              onExploreMenu: () => navigateTo("menu")
-            }),
-            h(GallerySection, {
-              categories: galleryCategories,
-              galleryItems,
-              config,
-              isFullPage: false,
-              onNavigateGallery: () => navigateTo("gallery")
-            }),
-            h(ReviewsSection, {
-              reviews,
-              config,
-              isFullPage: false
-            }),
-            h(ContactLocationSection, { config })
-          ),
+          h(HeroSection, {
+            config,
+            onNavigate: navigateTo,
+            onExploreKuubera: () => navigateTo("about"),
+            onExploreMenu: () => navigateTo("menu")
+          }),
 
-        // ==================== PAGE 2: ABOUT KUUBERA ====================
+        // ==================== ROUTE: /about (OUR STORY) ====================
         currentPage === "about" &&
           h(
             React.Fragment,
@@ -337,17 +331,12 @@
             }),
             h(SpecialExperienceSection, {
               config,
-              onOpenReservation: () => setReservationModalOpen(true),
+              onOpenReservation: () => navigateTo("book"),
               onExploreMenu: () => navigateTo("menu")
-            }),
-            h(ReviewsSection, {
-              reviews,
-              config,
-              isFullPage: false
             })
           ),
 
-        // ==================== PAGE 3: OUR MENU ====================
+        // ==================== ROUTE: /menu (OUR MENU) ====================
         currentPage === "menu" &&
           h(
             React.Fragment,
@@ -373,19 +362,15 @@
             })
           ),
 
-        // ==================== PAGE 4: KUUBERA LAWNS (OUTDOOR EVENTS & CELEBRATIONS) ====================
+        // ==================== ROUTE: /lawns (KUUBERA LAWNS — OUTDOOR EVENTS) ====================
         currentPage === "lawns" &&
-          h(
-            React.Fragment,
-            null,
-            h(KuuberaLawnsPage, {
-              config,
-              onNavigate: navigateTo,
-              initialEventType: lawnsEventFocus
-            })
-          ),
+          h(KuuberaLawnsPage, {
+            config,
+            onNavigate: navigateTo,
+            initialEventType: lawnsEventFocus
+          }),
 
-        // ==================== PAGE 5: GALLERY ====================
+        // ==================== ROUTE: /gallery (GALLERY & OFFICIAL REELS) ====================
         currentPage === "gallery" &&
           h(
             React.Fragment,
@@ -395,24 +380,19 @@
               subtitle: PAGE_META.gallery.subtitle,
               onBackHome: () => navigateTo("home")
             }),
-            h(VideoReelsCarouselSection, {
-              videos,
-              config
-            }),
             h(GallerySection, {
               categories: galleryCategories,
               galleryItems,
               config,
               isFullPage: true
             }),
-            h(SpecialExperienceSection, {
-              config,
-              onOpenReservation: () => setReservationModalOpen(true),
-              onExploreMenu: () => navigateTo("menu")
+            h(VideoReelsCarouselSection, {
+              videos,
+              config
             })
           ),
 
-        // ==================== PAGE 5: REVIEWS ====================
+        // ==================== ROUTE: /reviews (CUSTOMER REVIEWS) ====================
         currentPage === "reviews" &&
           h(
             React.Fragment,
@@ -426,11 +406,10 @@
               reviews,
               config,
               isFullPage: true
-            }),
-            h(ContactLocationSection, { config })
+            })
           ),
 
-        // ==================== PAGE 6: CONTACT & LOCATION ====================
+        // ==================== ROUTE: /contact (CONTACT US) ====================
         currentPage === "contact" &&
           h(
             React.Fragment,
@@ -441,42 +420,59 @@
               onBackHome: () => navigateTo("home")
             }),
             h(ContactLocationSection, { config })
+          ),
+
+        // ==================== ROUTE: /book (BOOK A TABLE) ====================
+        currentPage === "book" &&
+          h(
+            React.Fragment,
+            null,
+            h(InnerPageBanner, {
+              heading: PAGE_META.book.heading,
+              subtitle: PAGE_META.book.subtitle,
+              onBackHome: () => navigateTo("home")
+            }),
+            h(BookTablePage, {
+              config,
+              onNavigate: navigateTo
+            })
           )
       ),
 
-      // Royal Footer
-      h(Footer, {
-        onNavigate: navigateTo,
-        onOpenReservation: () => setReservationModalOpen(true),
-        onOpenAdmin: () => setAdminDrawerOpen(true),
-        config
-      }),
+      // Royal Footer (Shown on dedicated inner pages; keeps Homepage compact within 1 viewport!)
+      currentPage !== "home" &&
+        h(Footer, {
+          onNavigate: navigateTo,
+          onOpenReservation: () => navigateTo("book"),
+          onOpenAdmin: () => setAdminDrawerOpen(true),
+          config
+        }),
 
-      // Floating Quick Action Pill (WhatsApp & Call)
-      h(
-        "div",
-        {
-          className:
-            "fixed bottom-5 right-5 z-40 flex items-center gap-2 no-print"
-        },
+      // Subtle Floating WhatsApp Quick Action (On Inner Pages so Homepage ambience stays uncluttered)
+      currentPage !== "home" &&
         h(
-          "a",
+          "div",
           {
-            href: `https://wa.me/${config.contact.whatsappNumber}?text=${encodeURIComponent(
-              "Hello Kuubera Pure Veg, I would like to enquire about dining / table reservation."
-            )}`,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            "aria-label": "Chat with Kuubera Pure Veg on WhatsApp",
-            className:
-              "inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-semibold text-xs uppercase tracking-wider shadow-[0_6px_20px_rgba(5,150,105,0.5)] border border-[#D4AF37] hover:bg-emerald-500 hover:scale-105 transition-all"
+            className: "fixed bottom-5 right-5 z-40 flex items-center gap-2 no-print"
           },
-          h("span", { className: "w-2 h-2 rounded-full bg-white animate-ping" }),
-          "WhatsApp"
-        )
-      ),
+          h(
+            "a",
+            {
+              href: `https://wa.me/${config.contact.whatsappNumber}?text=${encodeURIComponent(
+                "Hello Kuubera Pure Veg, I would like to enquire about dining / table reservation."
+              )}`,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              "aria-label": "Chat with Kuubera Pure Veg on WhatsApp",
+              className:
+                "inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-semibold text-xs uppercase tracking-wider shadow-[0_6px_20px_rgba(5,150,105,0.5)] border border-[#D4AF37] hover:bg-emerald-500 hover:scale-105 transition-all"
+            },
+            h("span", { className: "w-2 h-2 rounded-full bg-white animate-ping" }),
+            "WhatsApp"
+          )
+        ),
 
-      // Modals & Admin Studio Drawer
+      // Modals & Owner Admin Studio Drawer
       h(ReservationModal, {
         isOpen: reservationModalOpen,
         onClose: () => setReservationModalOpen(false),

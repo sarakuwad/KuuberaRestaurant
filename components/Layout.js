@@ -9,13 +9,13 @@
   const { KuuberaLogo, GoldOrnamentDivider } = window.KuuberaBrand;
 
   const NAV_ITEMS = [
-    { id: "home", label: "HOME" },
-    { id: "about", label: "ABOUT" },
-    { id: "menu", label: "MENU" },
-    { id: "lawns", label: "KUUBERA LAWNS", isNew: true },
-    { id: "gallery", label: "GALLERY" },
-    { id: "reviews", label: "REVIEWS" },
-    { id: "contact", label: "CONTACT" }
+    { id: "home", label: "HOME", path: "/" },
+    { id: "about", label: "OUR STORY", path: "/about" },
+    { id: "menu", label: "MENU", path: "/menu" },
+    { id: "lawns", label: "LAWNS", path: "/lawns", isNew: true },
+    { id: "gallery", label: "GALLERY", path: "/gallery" },
+    { id: "reviews", label: "REVIEWS", path: "/reviews" },
+    { id: "contact", label: "CONTACT", path: "/contact" }
   ];
 
   function Navbar({ currentPage, onNavigate, onOpenReservation, config }) {
@@ -31,22 +31,30 @@
       return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const handleNavClick = (pageId) => {
+    const handleNavClick = (pageId, e) => {
+      if (e) e.preventDefault();
       setMobileMenuOpen(false);
       onNavigate(pageId);
     };
 
+    const isHome = currentPage === "home";
+
     return h(
       "header",
-      { className: "sticky top-0 z-50 w-full transition-all duration-300" },
-      // Optional Top Royal Announcement Bar
-      config.announcement &&
+      {
+        className: `${
+          isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+        } z-50 w-full transition-all duration-300`
+      },
+      // Optional Top Royal Announcement Bar (Shown on inner pages so Homepage ambience remains 100% full-screen)
+      !isHome &&
+        config.announcement &&
         config.announcement.enabled &&
         h(
           "div",
           {
             className:
-              "bg-[#091735] border-b border-[#D4AF37]/30 text-[#E8D7A5] text-[11px] md:text-xs py-2 px-4"
+              "bg-[#091735] border-b border-[#D4AF37]/30 text-[#E8D7A5] text-[11px] md:text-xs py-1.5 px-4"
           },
           h(
             "div",
@@ -98,32 +106,34 @@
         {
           "aria-label": "Primary Navigation",
           className: `w-full transition-all duration-300 border-b ${
-            scrolled
+            isHome && !scrolled
+              ? "bg-[#091735]/75 backdrop-blur-md border-[#D4AF37]/35 py-3.5"
+              : scrolled
               ? "bg-[#10265C]/95 backdrop-blur-md shadow-[0_10px_30px_rgba(9,23,53,0.75)] border-[#D4AF37]/45 py-3"
-              : "bg-[#10265C] border-[#D4AF37]/30 py-4"
+              : "bg-[#10265C] border-[#D4AF37]/30 py-3.5"
           }`
         },
         h(
           "div",
           { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4" },
-          // Brand Logo
+          // Brand Logo (Easy Return-to-Home)
           h(KuuberaLogo, {
             size: scrolled ? "sm" : "md",
             onClick: () => handleNavClick("home")
           }),
 
-          // Desktop Links
+          // Desktop Links (Real URLs with SPA navigation)
           h(
             "div",
             { className: "hidden lg:flex items-center gap-5 xl:gap-7" },
             NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
               return h(
-                "button",
+                "a",
                 {
                   key: item.id,
-                  type: "button",
-                  onClick: () => handleNavClick(item.id),
+                  href: item.path,
+                  onClick: (e) => handleNavClick(item.id, e),
                   className: `nav-gold-underline relative py-2 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300 inline-flex items-center gap-1.5 whitespace-nowrap ${
                     isActive ? "text-[#D4AF37] active-nav" : "text-[#FFF9EF] hover:text-[#E8D7A5]"
                   }`
@@ -134,7 +144,7 @@
                     "span",
                     {
                       className:
-                        "px-1.5 py-0.5 text-[9px] font-bold tracking-wider bg-[#8D2028] text-[#FFFFFF] border border-[#C6A15B]/60 rounded-sm leading-none"
+                        "px-1.5 py-0.5 text-[9px] font-bold tracking-wider bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm leading-none"
                     },
                     "NEW"
                   )
@@ -142,17 +152,20 @@
             })
           ),
 
-          // Desktop CTA Button: BOOK A TABLE
+          // Desktop CTA Button: BOOK A TABLE (/book)
           h(
             "div",
             { className: "hidden lg:flex items-center gap-3" },
             h(
-              "button",
+              "a",
               {
-                type: "button",
-                onClick: onOpenReservation,
-                className:
-                  "relative overflow-hidden px-6 py-2.5 text-xs font-semibold tracking-[0.2em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-[0_4px_15px_rgba(139,23,38,0.45)] hover:bg-[#a31c2d] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 active:scale-[0.99]"
+                href: "/book",
+                onClick: (e) => handleNavClick("book", e),
+                className: `relative overflow-hidden px-5 py-2.5 text-xs font-semibold tracking-[0.2em] uppercase rounded-sm border transition-all duration-300 active:scale-[0.99] whitespace-nowrap ${
+                  currentPage === "book"
+                    ? "bg-[#D4AF37] text-[#091735] border-[#D4AF37] shadow-md"
+                    : "bg-[#8B1726] text-[#FFF9EF] border-[#D4AF37] shadow-[0_4px_15px_rgba(139,23,38,0.45)] hover:bg-[#a31c2d] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+                }`
               },
               "BOOK A TABLE"
             )
@@ -163,10 +176,10 @@
             "div",
             { className: "flex lg:hidden items-center gap-2.5" },
             h(
-              "button",
+              "a",
               {
-                type: "button",
-                onClick: onOpenReservation,
+                href: "/book",
+                onClick: (e) => handleNavClick("book", e),
                 className:
                   "px-3.5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm"
               },
@@ -207,15 +220,15 @@
             },
             h(
               "div",
-              { className: "flex flex-col space-y-3" },
+              { className: "flex flex-col space-y-2.5" },
               NAV_ITEMS.map((item) => {
                 const isActive = currentPage === item.id;
                 return h(
-                  "button",
+                  "a",
                   {
                     key: item.id,
-                    type: "button",
-                    onClick: () => handleNavClick(item.id),
+                    href: item.path,
+                    onClick: (e) => handleNavClick(item.id, e),
                     className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all flex items-center justify-between ${
                       isActive
                         ? "border-[#D4AF37] bg-[#10265C] text-[#D4AF37]"
@@ -228,12 +241,25 @@
                       "span",
                       {
                         className:
-                          "px-2 py-0.5 text-[9px] font-bold tracking-wider bg-[#8D2028] text-[#FFFFFF] border border-[#C6A15B]/60 rounded-sm"
+                          "px-2 py-0.5 text-[9px] font-bold tracking-wider bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm"
                       },
                       "NEW"
                     )
                 );
-              })
+              }),
+              h(
+                "a",
+                {
+                  href: "/book",
+                  onClick: (e) => handleNavClick("book", e),
+                  className: `w-full text-left py-2.5 px-3 rounded-sm text-sm font-semibold tracking-[0.2em] uppercase border-l-2 transition-all ${
+                    currentPage === "book"
+                      ? "border-[#D4AF37] bg-[#8B1726] text-[#FFF9EF]"
+                      : "border-[#D4AF37]/60 bg-[#8B1726]/80 text-[#FFF9EF]"
+                  }`
+                },
+                "BOOK A TABLE"
+              )
             ),
             h(
               "div",
@@ -362,10 +388,13 @@
                   "li",
                   { key: item.id },
                   h(
-                    "button",
+                    "a",
                     {
-                      type: "button",
-                      onClick: () => onNavigate(item.id),
+                      href: item.path,
+                      onClick: (e) => {
+                        e.preventDefault();
+                        onNavigate(item.id);
+                      },
                       className:
                         "text-[#E8D7A5]/85 hover:text-[#D4AF37] transition-colors tracking-wider text-xs uppercase font-medium"
                     },
@@ -377,10 +406,13 @@
                 "li",
                 null,
                 h(
-                  "button",
+                  "a",
                   {
-                    type: "button",
-                    onClick: onOpenReservation,
+                    href: "/book",
+                    onClick: (e) => {
+                      e.preventDefault();
+                      onNavigate("book");
+                    },
                     className:
                       "text-[#D4AF37] hover:text-[#FFF9EF] transition-colors tracking-wider text-xs uppercase font-semibold"
                   },

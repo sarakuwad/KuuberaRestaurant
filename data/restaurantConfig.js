@@ -28,11 +28,12 @@ window.KUUBERA_CONFIG = {
     phoneClean: "+919028167333",
     whatsappNumber: "919028167333",
     addressLines: [
-      "Gat No. 91, Tal. Bhor,",
-      "Varve Budruk,",
+      "Gat No. 91, Varve Budruk,",
+      "Near Khed Shivapur Toll Naka,",
+      "Taluka Bhor, District Pune,",
       "Maharashtra – 412205, India."
     ],
-    landmarkNote: "Located along the Pune–Satara / Bangalore Highway (NH-48) near Khed Shivapur Toll Plaza",
+    landmarkNote: "Located along the Pune–Satara / Bangalore Highway (NH-48) near Khed Shivapur Toll Naka",
     openingHours: "Daily: 7:00 AM – 11:00 PM",
     openingHoursStructured: {
       days: "Monday – Sunday (All Days)",
@@ -66,28 +67,28 @@ window.KUUBERA_CONFIG = {
     ]
   },
 
-  // Authentic Kuubera Brand Photographs (Extracted from Official @_kuubera_ Reels)
+  // Authentic Owner-Supplied Kuubera Photographs
   brandImages: {
     heroBackground: {
-      imageUrl: "./assets/images/frames/kuubera-frame-07.webp",
+      imageUrl: "./assets/images/kuubera-hero-interior.webp",
       isOwnerPhotoUploaded: true,
-      recommendedPath: "assets/images/frames/kuubera-frame-07.webp",
-      title: "Kuubera Pure Veg Grand Entrance & Dining Hall",
-      note: "Authentic @_kuubera_ restaurant entrance and dining interior"
+      recommendedPath: "assets/images/kuubera-hero-interior.webp",
+      title: "Kuubera Pure Veg Grand Dining Hall & Panoramic Ambience",
+      note: "Actual Kuubera Pure Veg restaurant dining interior"
     },
     aboutSectionPhoto: {
-      imageUrl: "./assets/images/frames/kuubera-frame-10.webp",
+      imageUrl: "./assets/images/kuubera-window-dining.webp",
       isOwnerPhotoUploaded: true,
-      recommendedPath: "assets/images/frames/kuubera-frame-10.webp",
-      title: "Kuubera Pure Veg Ambience & Family Dining Area",
-      note: "Authentic @_kuubera_ spacious dining interior and mandala window"
+      recommendedPath: "assets/images/kuubera-window-dining.webp",
+      title: "Scenic Window-Side Family Dining at Kuubera",
+      note: "Actual Kuubera Pure Veg window-side dining ambience"
     },
     specialExperiencePhoto: {
-      imageUrl: "./assets/images/frames/kuubera-frame-20.webp",
+      imageUrl: "./assets/images/kuubera-exterior-sunset.webp",
       isOwnerPhotoUploaded: true,
-      recommendedPath: "assets/images/frames/kuubera-frame-20.webp",
-      title: "Family Gatherings & Scenic Dining at Kuubera",
-      note: "Authentic @_kuubera_ family dining experience"
+      recommendedPath: "assets/images/kuubera-exterior-sunset.webp",
+      title: "Kuubera Pure Veg Highway Facade at Sunset",
+      note: "Actual Kuubera Pure Veg exterior architecture at Varve Budruk"
     }
   }
 };
