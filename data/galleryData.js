@@ -1,9 +1,10 @@
 /**
  * ============================================================================
- * KUUBERA PURE VEG — OWNER EDITABLE INSTAGRAM & RESTAURANT GALLERY
+ * KUUBERA PURE VEG — OWNER EDITABLE RESTAURANT & FOOD PHOTO GALLERY
  * ============================================================================
  * Official Instagram: @_kuubera_ (https://www.instagram.com/_kuubera_/)
- * Populated with actual Kuubera Pure Veg & Kuubera Lawns photographs.
+ * Populated exclusively with genuine high-resolution Kuubera Pure Veg,
+ * Kuubera Lawns, and signature dish photographs.
  * ============================================================================
  */
 
@@ -12,9 +13,7 @@ window.KUUBERA_GALLERY_CATEGORIES = [
   "Restaurant Interiors",
   "Exterior & Entrance",
   "Kuubera Lawns",
-  "Food Photographs",
-  "Family Dining",
-  "Food Preparation"
+  "Food Photographs"
 ];
 
 window.KUUBERA_GALLERY_ITEMS = [
@@ -91,51 +90,75 @@ window.KUUBERA_GALLERY_ITEMS = [
     placeholderArt: "exterior-arch"
   },
   {
-    id: "gal-food-dosa",
-    title: "Freshly Roasted Dosa on the Tawa",
+    id: "gal-food-pav-bhaji",
+    title: "Signature Butter Pav Bhaji",
     category: "Food Photographs",
-    caption: "Crisp golden South Indian dosas prepared fresh to order and served with piping hot sambar and coconut chutney.",
-    instagramRef: "@_kuubera_ • South Indian",
+    caption: "Rich tawa-cooked vegetable bhaji garnished with fresh coriander, served with golden butter-toasted pav, onions, and lemon.",
+    instagramRef: "Kuubera Pure Veg • Signature Dish",
     gridSpan: "col-span-12 md:col-span-4 row-span-1",
     aspectClass: "min-h-[260px]",
-    imageUrl: "./assets/images/frames/kuubera-frame-19.webp",
-    recommendedPath: "assets/images/frames/kuubera-frame-19.webp",
-    placeholderArt: "food-dosa"
+    imageUrl: "./assets/images/menu/pav-bhaji.webp",
+    recommendedPath: "assets/images/menu/pav-bhaji.webp",
+    placeholderArt: "pav-bhaji"
   },
   {
-    id: "gal-family",
-    title: "Family Dining & Together Moments",
-    category: "Family Dining",
-    caption: "Comfortable seating arrangements designed for families, road-trip groups, and joyful gatherings.",
-    instagramRef: "@_kuubera_ • Family Hospitality",
+    id: "gal-food-paneer-tikka",
+    title: "Tandoori Paneer Tikka",
+    category: "Food Photographs",
+    caption: "Char-grilled cottage cheese cubes marinated in royal tandoori spices, plated with fresh garden garnish.",
+    instagramRef: "Kuubera Pure Veg • Tandoor Starter",
     gridSpan: "col-span-12 md:col-span-4 row-span-1",
     aspectClass: "min-h-[260px]",
-    imageUrl: "./assets/images/frames/kuubera-frame-20.webp",
-    recommendedPath: "assets/images/frames/kuubera-frame-20.webp",
-    placeholderArt: "family-table"
+    imageUrl: "./assets/images/menu/paneer-tikka.webp",
+    recommendedPath: "assets/images/menu/paneer-tikka.webp",
+    placeholderArt: "paneer-tikka"
   },
   {
-    id: "gal-feast",
-    title: "Punjabi & North Indian Feast Spread",
+    id: "gal-food-misal",
+    title: "Authentic Misal Pav",
     category: "Food Photographs",
-    caption: "Rich Paneer Butter Masala, Tandoori Roti, and freshly prepared vegetarian specialities.",
-    instagramRef: "@_kuubera_ • Multi-Cuisine",
+    caption: "Sprouted moth bean usal topped with farsan, chopped onions, coriander, and lemon, served with spicy kat and soft pav.",
+    instagramRef: "Kuubera Pure Veg • Maharashtrian",
     gridSpan: "col-span-12 md:col-span-6 row-span-1",
-    aspectClass: "min-h-[260px]",
-    imageUrl: "./assets/images/frames/kuubera-frame-22.webp",
-    recommendedPath: "assets/images/frames/kuubera-frame-22.webp",
-    placeholderArt: "royal-thali"
+    aspectClass: "min-h-[280px]",
+    imageUrl: "./assets/images/menu/misal-pav.webp",
+    recommendedPath: "assets/images/menu/misal-pav.webp",
+    placeholderArt: "misal-pav"
   },
   {
-    id: "gal-kitchen",
-    title: "Hygienic Kitchen & Fresh Preparation",
-    category: "Food Preparation",
-    caption: "Spotless, gloved food preparation and high hygiene standards across our 100% pure vegetarian kitchen.",
-    instagramRef: "@_kuubera_ • Kitchen Hygiene",
+    id: "gal-food-pitthala",
+    title: "Pitthala Bhakri (Kuubera Special)",
+    category: "Food Photographs",
+    caption: "Comforting rural Maharashtrian pitthala paired with hot freshly patted bhakri, green chilli thecha, roasted peanuts, and onion.",
+    instagramRef: "Kuubera Pure Veg • Kuubera Special",
     gridSpan: "col-span-12 md:col-span-6 row-span-1",
-    aspectClass: "min-h-[260px]",
-    imageUrl: "./assets/images/frames/kuubera-frame-12.webp",
-    recommendedPath: "assets/images/frames/kuubera-frame-12.webp",
-    placeholderArt: "open-kitchen"
+    aspectClass: "min-h-[280px]",
+    imageUrl: "./assets/images/menu/pitthala-bhakri.webp",
+    recommendedPath: "assets/images/menu/pitthala-bhakri.webp",
+    placeholderArt: "pitthala-bhakri"
+  },
+  {
+    id: "gal-food-bhel",
+    title: "Fresh Chowpati Bhel",
+    category: "Food Photographs",
+    caption: "Crisp puffed rice tossed with tangy tamarind and mint chutneys, fine sev, peanuts, tomatoes, and puri.",
+    instagramRef: "Kuubera Pure Veg • Chaat",
+    gridSpan: "col-span-12 md:col-span-6 row-span-1",
+    aspectClass: "min-h-[280px]",
+    imageUrl: "./assets/images/menu/bhel.webp",
+    recommendedPath: "assets/images/menu/bhel.webp",
+    placeholderArt: "bhel"
+  },
+  {
+    id: "gal-food-vada-pav",
+    title: "Classic Vada Pav",
+    category: "Food Photographs",
+    caption: "Piping-hot spiced batata vada served inside soft pav with dry red garlic chutney and fried green chilli.",
+    instagramRef: "Kuubera Pure Veg • Highway Favourite",
+    gridSpan: "col-span-12 md:col-span-6 row-span-1",
+    aspectClass: "min-h-[280px]",
+    imageUrl: "./assets/images/menu/vada-pav.webp",
+    recommendedPath: "assets/images/menu/vada-pav.webp",
+    placeholderArt: "vada-pav"
   }
 ];

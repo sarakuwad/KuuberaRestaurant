@@ -17,7 +17,7 @@
 (function () {
   const h = React.createElement;
   const { Navbar, Footer } = window.KuuberaLayout;
-  const { HeroSection, VideoReelsCarouselSection, AboutSection, SpecialExperienceSection } = window.KuuberaHeroAbout;
+  const { HeroSection, AboutSection, SpecialExperienceSection } = window.KuuberaHeroAbout;
   const { LawnsShowcaseSection, KuuberaLawnsPage } = window.KuuberaLawns;
   const { SignatureDishesSection, InteractiveMenuSection } = window.KuuberaMenu;
   const { GallerySection, ReviewsSection } = window.KuuberaGalleryReviews;
@@ -164,7 +164,7 @@
     // Load initial data from editable `/data/*.js` files (with optional localStorage overrides from Admin Studio)
     const [config, setConfig] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_config_v6");
+        const saved = localStorage.getItem("kuubera_config_v7");
         return saved ? JSON.parse(saved) : window.KUUBERA_CONFIG;
       } catch (e) {
         return window.KUUBERA_CONFIG;
@@ -173,7 +173,7 @@
 
     const [menuItems, setMenuItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_menu_v6");
+        const saved = localStorage.getItem("kuubera_menu_v7");
         return saved ? JSON.parse(saved) : window.KUUBERA_MENU_ITEMS;
       } catch (e) {
         return window.KUUBERA_MENU_ITEMS;
@@ -182,7 +182,7 @@
 
     const [signatureDishes, setSignatureDishes] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_signatures_v6");
+        const saved = localStorage.getItem("kuubera_signatures_v7");
         return saved ? JSON.parse(saved) : window.KUUBERA_SIGNATURE_DISHES;
       } catch (e) {
         return window.KUUBERA_SIGNATURE_DISHES;
@@ -191,7 +191,7 @@
 
     const [galleryItems, setGalleryItems] = React.useState(() => {
       try {
-        const saved = localStorage.getItem("kuubera_gallery_v6");
+        const saved = localStorage.getItem("kuubera_gallery_v7");
         return saved ? JSON.parse(saved) : window.KUUBERA_GALLERY_ITEMS;
       } catch (e) {
         return window.KUUBERA_GALLERY_ITEMS;
@@ -201,39 +201,38 @@
     const categories = window.KUUBERA_MENU_CATEGORIES;
     const galleryCategories = window.KUUBERA_GALLERY_CATEGORIES;
     const reviews = window.KUUBERA_REVIEWS;
-    const videos = window.KUUBERA_VIDEOS || [];
 
     // Persist owner edits automatically
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_config_v6", JSON.stringify(config));
+        localStorage.setItem("kuubera_config_v7", JSON.stringify(config));
       } catch (e) {}
     }, [config]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_menu_v6", JSON.stringify(menuItems));
+        localStorage.setItem("kuubera_menu_v7", JSON.stringify(menuItems));
       } catch (e) {}
     }, [menuItems]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_signatures_v6", JSON.stringify(signatureDishes));
+        localStorage.setItem("kuubera_signatures_v7", JSON.stringify(signatureDishes));
       } catch (e) {}
     }, [signatureDishes]);
 
     React.useEffect(() => {
       try {
-        localStorage.setItem("kuubera_gallery_v6", JSON.stringify(galleryItems));
+        localStorage.setItem("kuubera_gallery_v7", JSON.stringify(galleryItems));
       } catch (e) {}
     }, [galleryItems]);
 
     const handleResetToDefaults = () => {
       try {
-        localStorage.removeItem("kuubera_config_v6");
-        localStorage.removeItem("kuubera_menu_v6");
-        localStorage.removeItem("kuubera_signatures_v6");
-        localStorage.removeItem("kuubera_gallery_v6");
+        localStorage.removeItem("kuubera_config_v7");
+        localStorage.removeItem("kuubera_menu_v7");
+        localStorage.removeItem("kuubera_signatures_v7");
+        localStorage.removeItem("kuubera_gallery_v7");
       } catch (e) {}
       setConfig(window.KUUBERA_CONFIG);
       setMenuItems(window.KUUBERA_MENU_ITEMS);
@@ -372,7 +371,7 @@
             initialEventType: lawnsEventFocus
           }),
 
-        // ==================== ROUTE: /gallery (GALLERY & OFFICIAL REELS) ====================
+        // ==================== ROUTE: /gallery (PHOTO GALLERY) ====================
         currentPage === "gallery" &&
           h(
             React.Fragment,
@@ -387,10 +386,6 @@
               galleryItems,
               config,
               isFullPage: true
-            }),
-            h(VideoReelsCarouselSection, {
-              videos,
-              config
             })
           ),
 

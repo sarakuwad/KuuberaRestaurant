@@ -267,265 +267,6 @@
     );
   }
 
-  // OPENING PAGE INTERACTIVE 24-VIDEO CAROUSEL ("EXPERIENCE KUUBERA IN MOTION")
-  function VideoReelsCarouselSection({ videos = [], config }) {
-    const [activeIdx, setActiveIdx] = React.useState(0);
-    const [isMuted, setIsMuted] = React.useState(true);
-    const trackRef = React.useRef(null);
-    const cardRefs = React.useRef([]);
-
-    if (!videos || videos.length === 0) return null;
-
-    const selectVideo = (idx) => {
-      const normalized = (idx + videos.length) % videos.length;
-      setActiveIdx(normalized);
-      const targetEl = cardRefs.current[normalized];
-      if (targetEl && trackRef.current) {
-        targetEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      }
-    };
-
-    const scrollTrack = (dir) => {
-      if (!trackRef.current) return;
-      trackRef.current.scrollBy({ left: dir * 320, behavior: "smooth" });
-    };
-
-    return h(
-      "section",
-      {
-        id: "video-carousel-section",
-        className:
-          "bg-[#091735] text-[#FFF9EF] py-16 md:py-24 border-y-2 border-[#D4AF37]/60 relative overflow-hidden"
-      },
-      h(
-        "div",
-        { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-        // Header + Carousel Controls
-        h(
-          "div",
-          { className: "flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" },
-          h(
-            "div",
-            null,
-            h(
-              "div",
-              {
-                className:
-                  "inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-[#D4AF37] mb-2"
-              },
-              h("span", { className: "w-2 h-2 rounded-full bg-[#8B1726] border border-[#D4AF37]" }),
-              `LIVE FROM ${config.links.instagramHandle} • ${videos.length} OFFICIAL VIDEOS`
-            ),
-            h(
-              "h2",
-              {
-                className:
-                  "font-serif text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-wide gold-metallic-text"
-              },
-              "EXPERIENCE KUUBERA IN MOTION"
-            ),
-            h(
-              "p",
-              { className: "mt-2 text-sm sm:text-base text-[#E8D7A5]/85 max-w-2xl" },
-              "Swipe through our restaurant ambience, sizzling delicacies, fresh kitchen preparation, and family dining moments."
-            )
-          ),
-
-          // Sound Toggle & Prev/Next Carousel Controls
-          h(
-            "div",
-            { className: "flex items-center gap-3 self-start md:self-end flex-wrap" },
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => setIsMuted(!isMuted),
-                className:
-                  "px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] hover:bg-[#a31c2d] transition-all"
-              },
-              isMuted ? "Unmute Audio 🔇" : "Audio On 🔊"
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => {
-                  selectVideo(activeIdx - 1);
-                  scrollTrack(-1);
-                },
-                "aria-label": "Previous Video",
-                className:
-                  "w-11 h-11 rounded-sm bg-[#10265C] border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#091735] transition-all font-bold"
-              },
-              "←"
-            ),
-            h(
-              "span",
-              { className: "text-xs font-mono text-[#E8D7A5] px-1" },
-              `${activeIdx + 1} / ${videos.length}`
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => {
-                  selectVideo(activeIdx + 1);
-                  scrollTrack(1);
-                },
-                "aria-label": "Next Video",
-                className:
-                  "w-11 h-11 rounded-sm bg-[#10265C] border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#091735] transition-all font-bold"
-              },
-              "→"
-            )
-          )
-        ),
-
-        // Horizontal 24-Video Reel Carousel Track
-        h(
-          "div",
-          {
-            ref: trackRef,
-            className:
-              "flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory hide-scrollbar scroll-smooth"
-          },
-          videos.map((vid, idx) => {
-            const isActive = idx === activeIdx;
-            return h(
-              "div",
-              {
-                key: vid.id,
-                ref: (el) => {
-                  cardRefs.current[idx] = el;
-                },
-                onClick: () => setActiveIdx(idx),
-                className: `snap-center shrink-0 w-[260px] sm:w-[290px] md:w-[310px] rounded-sm overflow-hidden bg-[#10265C] transition-all duration-300 cursor-pointer flex flex-col ${
-                  isActive
-                    ? "border-2 border-[#D4AF37] shadow-[0_0_30px_rgba(212,175,55,0.4)] scale-[1.01]"
-                    : "border border-[#D4AF37]/35 opacity-85 hover:opacity-100 hover:border-[#D4AF37]/80"
-                }`
-              },
-              // Video Viewport (9:16 Vertical Reel Aspect Ratio)
-              h(
-                "div",
-                { className: "relative w-full h-[420px] sm:h-[460px] bg-[#060f24] overflow-hidden" },
-                isActive
-                  ? h("video", {
-                      key: vid.file + "-active",
-                      src: vid.file,
-                      autoPlay: true,
-                      muted: isMuted,
-                      controls: true,
-                      playsInline: true,
-                      onEnded: () => selectVideo(idx + 1),
-                      className: "w-full h-full object-cover"
-                    })
-                  : h("video", {
-                      key: vid.file + "-preview",
-                      src: `${vid.file}#t=0.5`,
-                      preload: "metadata",
-                      muted: true,
-                      playsInline: true,
-                      className: "w-full h-full object-cover pointer-events-none"
-                    }),
-
-                // Top Tag Badge
-                h(
-                  "div",
-                  {
-                    className:
-                      "absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none"
-                  },
-                  h(
-                    "span",
-                    {
-                      className:
-                        "px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-[#091735]/90 text-[#D4AF37] border border-[#D4AF37]/50 rounded-sm"
-                    },
-                    vid.tag || `Reel #${idx + 1}`
-                  ),
-                  h(
-                    "span",
-                    {
-                      className:
-                        "px-2 py-0.5 text-[10px] font-mono bg-[#091735]/85 text-[#E8D7A5] rounded-sm"
-                    },
-                    `#${String(idx + 1).padStart(2, "0")}`
-                  )
-                ),
-
-                // Center Play Button Overlay on Inactive Cards
-                !isActive &&
-                  h(
-                    "div",
-                    {
-                      className:
-                        "absolute inset-0 bg-[#091735]/35 hover:bg-[#091735]/15 transition-colors flex items-center justify-center"
-                    },
-                    h(
-                      "div",
-                      {
-                        className:
-                          "w-14 h-14 rounded-full bg-[#8B1726]/95 border-2 border-[#D4AF37] text-[#FFF9EF] flex items-center justify-center shadow-xl text-lg pl-1"
-                      },
-                      "▶"
-                    )
-                  )
-              ),
-
-              // Card Footer Caption
-              h(
-                "div",
-                {
-                  className:
-                    "p-3.5 bg-[#10265C] border-t border-[#D4AF37]/30 flex items-center justify-between gap-2"
-                },
-                h(
-                  "p",
-                  { className: "font-serif text-sm font-bold text-[#FFF9EF] truncate" },
-                  vid.title
-                ),
-                h(
-                  "span",
-                  {
-                    className: `text-[10px] font-bold uppercase tracking-wider shrink-0 px-2 py-0.5 rounded-sm ${
-                      isActive
-                        ? "bg-[#D4AF37] text-[#091735]"
-                        : "bg-[#091735] text-[#D4AF37] border border-[#D4AF37]/40"
-                    }`
-                  },
-                  isActive ? "Playing" : "Watch"
-                )
-              )
-            );
-          })
-        ),
-
-        // Quick Reel Selector Pills (1 to 24)
-        h(
-          "div",
-          { className: "mt-4 flex items-center justify-center gap-1.5 flex-wrap" },
-          videos.map((v, idx) =>
-            h(
-              "button",
-              {
-                key: v.id,
-                type: "button",
-                onClick: () => selectVideo(idx),
-                className: `w-7 h-7 text-[10px] font-bold rounded-sm border transition-all ${
-                  idx === activeIdx
-                    ? "bg-[#D4AF37] text-[#091735] border-[#D4AF37] scale-110"
-                    : "bg-[#10265C] text-[#E8D7A5] border-[#D4AF37]/30 hover:border-[#D4AF37]"
-                }`
-              },
-              idx + 1
-            )
-          )
-        )
-      )
-    );
-  }
-
   // 4. ABOUT KUUBERA SECTION (Editorial Layout + 6 Gold Pillars)
   function AboutSection({ config, isFullPage = false, onNavigate }) {
     const aboutImg = config.brandImages && config.brandImages.aboutSectionPhoto;
@@ -553,22 +294,13 @@
             h(
               "div",
               { className: "relative shadow-2xl border border-[#D4AF37] bg-[#091735]" },
-              aboutImg && aboutImg.imageUrl
-                ? h(KuuberaPhotoSlot, {
-                    imageUrl: aboutImg.imageUrl,
-                    title: aboutImg.title,
-                    recommendedPath: aboutImg.recommendedPath,
-                    categoryBadge: "ABOUT KUUBERA",
-                    className: "w-full h-[380px] sm:h-[440px]"
-                  })
-                : h("video", {
-                    src: "./assets/videos/21f800b8002646eabbe9aac305221ce7.mp4",
-                    autoPlay: true,
-                    loop: true,
-                    muted: true,
-                    playsInline: true,
-                    className: "w-full h-[380px] sm:h-[440px] object-cover"
-                  }),
+              h(KuuberaPhotoSlot, {
+                imageUrl: (aboutImg && aboutImg.imageUrl) || "./assets/images/kuubera-window-dining.webp",
+                title: (aboutImg && aboutImg.title) || "Kuubera Pure Veg Dining Ambience",
+                recommendedPath: (aboutImg && aboutImg.recommendedPath) || "assets/images/kuubera-window-dining.webp",
+                categoryBadge: "ABOUT KUUBERA",
+                className: "w-full h-[380px] sm:h-[440px]"
+              }),
               // Royal Corner Caption Plaque
               h(
                 "div",
@@ -832,22 +564,13 @@
                 className:
                   "p-2.5 bg-[#091735]/80 border-2 border-[#D4AF37] shadow-[0_15px_40px_rgba(0,0,0,0.45)] rounded-sm group"
               },
-              specialImg && specialImg.imageUrl
-                ? h(KuuberaPhotoSlot, {
-                    imageUrl: specialImg.imageUrl,
-                    title: specialImg.title,
-                    recommendedPath: specialImg.recommendedPath,
-                    categoryBadge: "TOGETHERNESS",
-                    className: "w-full h-72 sm:h-80"
-                  })
-                : h("video", {
-                    src: "./assets/videos/ebdd278b8b6b49c9a250033707052f1d.mp4",
-                    autoPlay: true,
-                    loop: true,
-                    muted: true,
-                    playsInline: true,
-                    className: "w-full h-72 sm:h-80 object-cover rounded-sm"
-                  })
+              h(KuuberaPhotoSlot, {
+                imageUrl: (specialImg && specialImg.imageUrl) || "./assets/images/kuubera-exterior-sunset.webp",
+                title: (specialImg && specialImg.title) || "Kuubera Pure Veg Exterior",
+                recommendedPath: (specialImg && specialImg.recommendedPath) || "assets/images/kuubera-exterior-sunset.webp",
+                categoryBadge: "TOGETHERNESS",
+                className: "w-full h-72 sm:h-80"
+              })
             )
           )
         )
@@ -857,7 +580,6 @@
 
   window.KuuberaHeroAbout = {
     HeroSection,
-    VideoReelsCarouselSection,
     AboutSection,
     SpecialExperienceSection
   };
