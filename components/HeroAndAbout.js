@@ -86,125 +86,34 @@
     { id: "book", path: "/book", label: "BOOK A TABLE", sub: "Reservation Enquiry", icon: "book" }
   ];
 
-  // Curated Full-Screen Ambience & Exterior Carousel Slides (100% Authentic Kuubera Photographs)
-  const HERO_AMBIENCE_SLIDES = [
-    {
-      src: "./assets/images/kuubera-hero-interior.webp",
-      label: "Grand Dining Hall",
-      position: "center center",
-      alt: "Kuubera Pure Veg spacious main dining hall interior overlooking greenery at Varve Budruk, Pune"
-    },
-    {
-      src: "./assets/images/kuubera-lawns.webp",
-      label: "Kuubera Lawns",
-      position: "center center",
-      alt: "Kuubera Lawns open-air twilight outdoor seating courtyard with illuminated KUUBERA waterfall wall"
-    },
-    {
-      src: "./assets/images/kuubera-exterior-sunset.webp",
-      label: "Sunset Exterior",
-      position: "center 55%",
-      alt: "Kuubera Pure Veg restaurant exterior facade and parking forecourt at golden sunset"
-    },
-    {
-      src: "./assets/images/kuubera-window-dining.webp",
-      label: "Scenic Window Dining",
-      position: "center 48%",
-      alt: "Window-side family dining seating overlooking lush trees at Kuubera Pure Veg"
-    },
-    {
-      src: "./assets/images/kuubera-brick-signage.webp",
-      label: "Terracotta Entrance",
-      position: "center 45%",
-      alt: "Signature terracotta brick signage wall welcoming guests at Kuubera Pure Veg"
-    }
-  ];
-
-  // 3. HOMEPAGE — FULL-SCREEN AMBIENCE CAROUSEL, PROMINENT KUUBERA WORDMARK & 6 BOLD NAV CARDS
+  // 3. HOMEPAGE — FULL-SCREEN ACTUAL AMBIENCE PHOTOGRAPH, PROMINENT KUUBERA WORDMARK & 6 BOLD NAV CARDS
   function HeroSection({ config, onNavigate, onExploreKuubera, onExploreMenu }) {
-    const [activeSlide, setActiveSlide] = React.useState(0);
-    const [isPaused, setIsPaused] = React.useState(false);
-    const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
-
-    const slides = React.useMemo(() => {
-      const customHero =
-        config && config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl;
-      if (customHero && !HERO_AMBIENCE_SLIDES.some((s) => s.src === customHero)) {
-        return [
-          { src: customHero, label: "Main Ambience", position: "center center", alt: "Kuubera Pure Veg Restaurant Ambience" },
-          ...HERO_AMBIENCE_SLIDES
-        ];
-      }
-      return HERO_AMBIENCE_SLIDES;
-    }, [config]);
-
-    // Respect prefers-reduced-motion accessibility preference
-    React.useEffect(() => {
-      if (typeof window === "undefined" || !window.matchMedia) return;
-      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const update = () => setPrefersReducedMotion(Boolean(mq.matches));
-      update();
-      if (mq.addEventListener) mq.addEventListener("change", update);
-      return () => {
-        if (mq.removeEventListener) mq.removeEventListener("change", update);
-      };
-    }, []);
-
-    // Automatic crossfade every 5.5 seconds (pauses on reduced motion or manual pause)
-    React.useEffect(() => {
-      if (isPaused || prefersReducedMotion || slides.length <= 1) return;
-      const timer = setInterval(() => {
-        setActiveSlide((prev) => (prev + 1) % slides.length);
-      }, 5500);
-      return () => clearInterval(timer);
-    }, [isPaused, prefersReducedMotion, slides.length]);
-
-    const goPrev = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    const goNext = () => setActiveSlide((prev) => (prev + 1) % slides.length);
+    const heroPhoto =
+      (config.brandImages && config.brandImages.heroBackground && config.brandImages.heroBackground.imageUrl) ||
+      "./assets/images/kuubera-hero-interior.webp";
 
     return h(
       "section",
       {
-        "aria-roledescription": "carousel",
-        "aria-label": "Kuubera Pure Veg Restaurant Ambience & Exterior Showcase",
         className:
           "relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#091735] text-[#FFF9EF] pt-20 sm:pt-24 pb-5 sm:pb-7 px-4 sm:px-6 lg:px-10"
       },
-      // Full-Screen Smooth Crossfade & Subtle Zoom Background Carousel
-      h(
-        "div",
-        { className: "absolute inset-0 w-full h-full overflow-hidden pointer-events-none" },
-        slides.map((slide, idx) => {
-          const isCurrent = idx === activeSlide;
-          return h("div", {
-            key: slide.src,
-            role: "img",
-            "aria-label": slide.alt,
-            "aria-hidden": !isCurrent,
-            style: {
-              backgroundImage: `url('${slide.src}')`,
-              backgroundSize: "cover",
-              backgroundPosition: slide.position || "center center",
-              opacity: isCurrent ? 1 : 0,
-              transform: isCurrent && !prefersReducedMotion ? "scale(1.06)" : "scale(1.0)",
-              transition: prefersReducedMotion
-                ? "opacity 0.25s ease"
-                : "opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1), transform 6200ms ease-out"
-            },
-            className: "absolute inset-0 w-full h-full will-change-[opacity,transform]"
-          });
-        })
-      ),
-
-      // Balanced Dark Navy Overlay — Keeps Actual Ambience Clearly Visible While Ensuring Crisp Contrast
+      // Full-Screen Edge-to-Edge Actual Kuubera Restaurant Ambience Photograph
       h("div", {
-        className:
-          "absolute inset-0 bg-gradient-to-b from-[#091735]/62 via-[#091735]/34 to-[#091735]/86 pointer-events-none"
+        role: "img",
+        "aria-label": "Kuubera Pure Veg actual restaurant dining hall interior overlooking greenery at Varve Budruk, Pune",
+        style: {
+          backgroundImage: `url('${heroPhoto}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center center"
+        },
+        className: "absolute inset-0 w-full h-full animate-subtleZoom pointer-events-none"
       }),
-      // Subtle radial cushion strictly behind center text for effortless readability on bright skies/windows
+
+      // Subtle Dark Navy Vignette Overlay — Keeps the Actual Ambience Visually Prominent While Ensuring Crisp Readability
       h("div", {
         className:
-          "absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(9,23,53,0.48)_0%,_rgba(9,23,53,0.08)_62%,_rgba(9,23,53,0.32)_100%)] pointer-events-none"
+          "absolute inset-0 bg-gradient-to-b from-[#091735]/70 via-[#091735]/38 to-[#091735]/90 pointer-events-none"
       }),
 
       // Subtle Gold Architectural Frame
@@ -315,84 +224,10 @@
         )
       ),
 
-      // Bottom Block: Subtle Gold Carousel Indicators + 6 Enlarged, Bold Navigation Cards
+      // 5. SIX PROMINENT, ENLARGED, BOLD NAVIGATION CARDS
       h(
         "div",
-        { className: "relative z-20 max-w-7xl mx-auto w-full space-y-3.5" },
-        // Small, Elegant Gold Carousel Navigation Indicators & Accessibility Pause Control
-        h(
-          "div",
-          {
-            onMouseEnter: () => setIsPaused(true),
-            onMouseLeave: () => setIsPaused(false),
-            className: "flex items-center justify-center gap-3"
-          },
-          h(
-            "div",
-            {
-              className:
-                "inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#091735]/72 backdrop-blur-md border border-[#D4AF37]/40 shadow-md"
-            },
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: goPrev,
-                "aria-label": "Previous restaurant photograph",
-                className: "w-5 h-5 flex items-center justify-center text-[#E8D7A5] hover:text-[#D4AF37] text-sm leading-none transition-colors"
-              },
-              "‹"
-            ),
-            h(
-              "div",
-              { className: "flex items-center gap-1.5" },
-              slides.map((slide, idx) => {
-                const isCurrent = idx === activeSlide;
-                return h("button", {
-                  key: slide.src,
-                  type: "button",
-                  onClick: () => setActiveSlide(idx),
-                  "aria-label": `Show ${slide.label}`,
-                  "aria-current": isCurrent ? "true" : "false",
-                  className: `h-1.5 rounded-full transition-all duration-300 ${
-                    isCurrent
-                      ? "w-6 bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.75)]"
-                      : "w-1.5 bg-[#E8D7A5]/45 hover:bg-[#E8D7A5]/85"
-                  }`
-                });
-              })
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: goNext,
-                "aria-label": "Next restaurant photograph",
-                className: "w-5 h-5 flex items-center justify-center text-[#E8D7A5] hover:text-[#D4AF37] text-sm leading-none transition-colors"
-              },
-              "›"
-            ),
-            h("span", { className: "hidden sm:inline text-[#D4AF37]/35 text-xs" }, "|"),
-            h(
-              "span",
-              { className: "hidden sm:inline text-[10px] uppercase tracking-[0.18em] text-[#E8D7A5]/90 font-medium min-w-[115px] text-center" },
-              slides[activeSlide] ? slides[activeSlide].label : ""
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => setIsPaused((p) => !p),
-                "aria-label": isPaused ? "Resume ambience slideshow" : "Pause ambience slideshow",
-                title: isPaused ? "Resume slideshow" : "Pause slideshow",
-                className: "text-[10px] text-[#D4AF37] hover:text-[#FFF9EF] px-1 transition-colors"
-              },
-              isPaused ? "▶" : "❚❚"
-            )
-          )
-        ),
-
-        // 5. SIX PROMINENT, ENLARGED, BOLD NAVIGATION CARDS
+        { className: "relative z-20 max-w-7xl mx-auto w-full pt-4" },
         h(
           "div",
           {
