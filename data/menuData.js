@@ -507,7 +507,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("cha-1", "Veg Manchurian Dry", "Chinese", "Chinese", 360, "Crisp vegetable dumplings wok-tossed in a savoury soy, ginger, and bell pepper glaze.", { isJain: true, isPopular: true, image: "./assets/images/menu/veg-manchurian-dry.webp" }),
   m("cha-2", "Veg Chilly Dry", "Chinese", "Chinese", 360, "Crispy vegetable bites tossed with green chillies, capsicum, and tangy soy sauce.", { isJain: true }),
   m("cha-3", "Gobi Manchurian Dry", "Chinese", "Chinese", 340, "Crunchy batter-fried cauliflower florets tossed in classic Manchurian sauce.", { isJain: true }),
-  m("cha-4", "Veg Crispy", "Chinese", "Chinese", 370, "Crunchy batter-fried seasonal vegetables tossed in a tangy, mildly spiced Schezwan glaze.", { isJain: true, isPopular: true }),
+  m("cha-4", "Veg Crispy", "Chinese", "Chinese", 370, "Crunchy batter-fried seasonal vegetables tossed in a tangy, mildly spiced Schezwan glaze.", { isJain: true, isPopular: true, image: "./assets/images/menu/veg-crispy.webp" }),
   m("cha-5", "Veg Garlic", "Chinese", "Chinese", 360, "Crisp vegetables wok-tossed in a bold burnt-garlic sauce."),
   m("cha-6", "Veg 65", "Chinese", "Chinese", 340, "South-meets-Chinese spiced crispy vegetable nuggets tempered with curry leaves and chillies.", { isJain: true }),
   m("cha-7", "Spicy Roasted Chilli Potato", "Chinese", "Chinese", 360, "Crispy potato wedges wok-tossed with fiery red chillies, sesame, and spring onions."),
