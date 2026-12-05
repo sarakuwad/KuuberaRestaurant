@@ -48,7 +48,8 @@ window.KUUBERA_CONFIG = {
     instagramUrl: "https://www.instagram.com/_kuubera_/",
     googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Kuubera+Pure+Veg+Gat+No+91+Varve+Budruk+Khed+Shivapur+Pune+Maharashtra+412205",
     googleMapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=Kuubera+Pure+Veg+Gat+No+91+Varve+Budruk+Khed+Shivapur+Pune+Maharashtra+412205",
-    googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Kuubera+Pure+Veg+Varve+Budruk+Khed+Shivapur+Reviews",
+    googleReviewsUrl: "https://g.page/r/CYNDqlsear0kEAE/review",
+    googleWriteReviewUrl: "https://g.page/r/CYNDqlsear0kEAE/review",
     googleMapsEmbedUrl: "https://www.google.com/maps?q=Kuubera+Pure+Veg,Gat+No+91,Varve+Budruk,Khed+Shivapur,Maharashtra+412205&output=embed",
     menuPdfUrl: "./assets/menu/kuubera-full-menu.pdf",
     digitalMenuUrl: "https://kuubera-detailed-menu.vercel.app"

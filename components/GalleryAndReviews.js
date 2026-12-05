@@ -375,16 +375,46 @@
       carouselRef.current.scrollBy({ left: dir * 420, behavior: "smooth" });
     };
 
+    const googleWriteReviewUrl =
+      (config && config.links && config.links.googleWriteReviewUrl) ||
+      "https://g.page/r/CYNDqlsear0kEAE/review";
+
+    // Official 4-color Google "G" Logo SVG
+    const GoogleLogoIcon = h(
+      "svg",
+      {
+        viewBox: "0 0 24 24",
+        className: "w-5 h-5 shrink-0",
+        "aria-hidden": "true"
+      },
+      h("path", {
+        fill: "#4285F4",
+        d: "M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.98h3.85c2.25-2.07 3.57-5.12 3.57-8.59z"
+      }),
+      h("path", {
+        fill: "#34A853",
+        d: "M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.24 21.3 7.31 24 12 24z"
+      }),
+      h("path", {
+        fill: "#FBBC05",
+        d: "M5.25 14.29A7.22 7.22 0 014.87 12c0-.79.14-1.56.38-2.29V6.63H1.27A11.99 11.99 0 000 12c0 1.94.46 3.77 1.27 5.37l3.98-3.08z"
+      }),
+      h("path", {
+        fill: "#EA4335",
+        d: "M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.63l3.98 3.08c.95-2.85 3.61-4.96 6.75-4.96z"
+      })
+    );
+
     return h(
       "section",
       {
         id: "reviews-section",
-        className: "bg-[#FFF9EF] text-[#091735] py-20 md:py-28 relative overflow-hidden"
+        className: "bg-[#FFF9EF] text-[#091735] py-16 md:py-24 relative overflow-hidden"
       },
       h(
         "div",
         { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-        // Header + Verified Rating Summary Card
+        // Header + Verified Rating Summary Card & Direct Google Review Button
         h(
           "div",
           {
@@ -411,50 +441,81 @@
             ),
             h(
               "p",
-              { className: "text-sm sm:text-base text-[#091735]/80 max-w-2xl leading-relaxed" },
-              "Genuine publicly shared reviews from families and travellers who stopped at Kuubera Pure Veg near Khed Shivapur Toll Naka, Varve Budruk."
+              { className: "text-base sm:text-lg text-[#091735]/85 max-w-xl leading-relaxed" },
+              "Loved your experience? We'd love to hear from you."
             )
           ),
 
-          // Right Verified Rating Summary Box (5 cols)
+          // Right Verified Rating Summary Box + Prominent WRITE A GOOGLE REVIEW Button (5 cols)
           h(
             "div",
             {
               className:
-                "lg:col-span-5 bg-[#10265C] text-[#FFF9EF] p-6 sm:p-7 rounded-sm border-2 border-[#D4AF37] shadow-xl flex items-center justify-between gap-6"
+                "lg:col-span-5 bg-[#10265C] text-[#FFF9EF] p-6 sm:p-7 rounded-sm border-2 border-[#D4AF37] shadow-xl space-y-5"
             },
             h(
               "div",
-              { className: "text-center pr-6 border-r border-[#D4AF37]/30 shrink-0" },
+              { className: "flex items-center justify-between gap-5 sm:gap-6" },
               h(
-                "p",
-                { className: "font-serif text-4xl sm:text-5xl font-bold text-[#D4AF37]" },
-                config.ratingsSummary.overallRating
+                "div",
+                { className: "text-center pr-5 sm:pr-6 border-r border-[#D4AF37]/30 shrink-0" },
+                h(
+                  "p",
+                  { className: "font-serif text-4xl sm:text-5xl font-bold text-[#D4AF37]" },
+                  config.ratingsSummary.overallRating
+                ),
+                h(
+                  "div",
+                  { className: "flex items-center justify-center gap-0.5 text-[#D4AF37] my-1 text-base" },
+                  "★★★★★"
+                ),
+                h("p", { className: "text-[10px] uppercase tracking-widest text-[#E8D7A5]" }, "Out of 5.0")
               ),
               h(
                 "div",
-                { className: "flex items-center justify-center gap-0.5 text-[#D4AF37] my-1 text-base" },
-                "★★★★★"
-              ),
-              h("p", { className: "text-[10px] uppercase tracking-widest text-[#E8D7A5]" }, "Out of 5.0")
+                { className: "space-y-1.5" },
+                h(
+                  "p",
+                  { className: "font-serif text-lg font-bold text-[#FFF9EF]" },
+                  config.ratingsSummary.totalReviewsText
+                ),
+                h(
+                  "p",
+                  { className: "text-xs text-[#E8D7A5]/90" },
+                  "Across Google & Local Dining Directories"
+                ),
+                h(
+                  "p",
+                  { className: "text-xs font-semibold text-[#D4AF37] pt-1" },
+                  "100% Pure Vegetarian & Jain Dining"
+                )
+              )
             ),
+
+            // Prominent Direct Google Review Button directly below rating summary
             h(
               "div",
-              { className: "space-y-1.5" },
+              { className: "pt-4 border-t border-[#D4AF37]/35" },
               h(
-                "p",
-                { className: "font-serif text-lg font-bold text-[#FFF9EF]" },
-                config.ratingsSummary.totalReviewsText
-              ),
-              h(
-                "p",
-                { className: "text-xs text-[#E8D7A5]/90" },
-                "Across Google & Local Dining Directories"
-              ),
-              h(
-                "p",
-                { className: "text-xs font-semibold text-[#D4AF37] pt-1" },
-                "100% Pure Vegetarian & Jain Dining"
+                "a",
+                {
+                  href: googleWriteReviewUrl,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className:
+                    "group w-full inline-flex items-center justify-center gap-3 px-5 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] bg-[#FFF9EF] text-[#10265C] border-2 border-[#D4AF37] rounded-sm shadow-[0_8px_24px_rgba(9,23,53,0.45)] hover:bg-[#E8D7A5] hover:text-[#091735] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+                },
+                GoogleLogoIcon,
+                h("span", null, "WRITE A GOOGLE REVIEW"),
+                h(
+                  "span",
+                  {
+                    className:
+                      "text-[#10265C] transition-transform duration-300 group-hover:translate-x-0.5",
+                    "aria-hidden": "true"
+                  },
+                  "→"
+                )
               )
             )
           )

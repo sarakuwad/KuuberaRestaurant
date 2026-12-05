@@ -893,39 +893,11 @@
       "section",
       {
         id: "menu-section",
-        className: "bg-[#FFF9EF] text-[#091735] py-20 md:py-28 relative"
+        className: "bg-[#FFF9EF] text-[#091735] py-12 md:py-16 relative"
       },
       h(
         "div",
         { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-        // Section Header
-        h(
-          "div",
-          { className: "text-center max-w-3xl mx-auto mb-12" },
-          h(
-            "span",
-            {
-              className:
-                "inline-block px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.25em] bg-[#10265C] text-[#D4AF37] border border-[#D4AF37] rounded-sm mb-3"
-            },
-            "100% PURE VEGETARIAN & JAIN FRIENDLY"
-          ),
-          h(
-            "h2",
-            {
-              className:
-                "font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#10265C] uppercase tracking-wide"
-            },
-            "OUR ROYAL MULTI-CUISINE MENU"
-          ),
-          h(GoldOrnamentDivider, { className: "my-4" }),
-          h(
-            "p",
-            { className: "text-sm sm:text-base text-[#091735]/80 leading-relaxed" },
-            "Explore Kuubera's complete official 12-page menu book in our interactive flipbook below, or browse all 450 dishes with detailed descriptions and food photographs in our digital menu. South Indian (7:00 AM – 10:30 PM) • Pav Bhaji (10:00 AM – 11:30 PM) • Punjabi, Chinese & Soups (11:00 AM – 11:30 PM)."
-          )
-        ),
-
         // Interactive 12-Page Official Menu Book & Visual Card Showcase
         h(RoyalMenuBookShowcase, { onOpenPrintableMenu }),
 
