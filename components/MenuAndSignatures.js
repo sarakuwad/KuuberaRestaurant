@@ -876,61 +876,18 @@
     onNavigateMenuPage,
     onOpenPrintableMenu
   }) {
-    const [selectedCategory, setSelectedCategory] = React.useState("All Categories");
-    const [activeFilter, setActiveFilter] = React.useState("All");
-    const [searchQuery, setSearchQuery] = React.useState("");
-    const [showPhotosOnCards, setShowPhotosOnCards] = React.useState(false);
+    const digitalMenuUrl =
+      (config && config.links && config.links.digitalMenuUrl) ||
+      "https://kuubera-detailed-menu.vercel.app";
 
-    const QUICK_FILTERS = ["All", "Popular", "Jain", "South Indian", "North Indian"];
-
-    // Filter logic combining Category Tab + Quick Filter Pill + Search Bar
-    const filteredItems = React.useMemo(() => {
-      return menuItems.filter((item) => {
-        // 1. Category tab filter
-        if (selectedCategory !== "All Categories" && item.category !== selectedCategory) {
-          return false;
-        }
-        // 2. Quick filter pills
-        if (activeFilter === "Popular" && !item.isPopular) return false;
-        if (activeFilter === "Jain" && !item.isJain) return false;
-        if (
-          activeFilter === "South Indian" &&
-          item.category !== "South Indian" &&
-          item.cuisineGroup !== "South Indian"
-        ) {
-          return false;
-        }
-        if (
-          activeFilter === "North Indian" &&
-          item.category !== "North Indian" &&
-          item.category !== "Punjabi" &&
-          item.cuisineGroup !== "North Indian"
-        ) {
-          return false;
-        }
-        // 3. Search query filter
-        if (searchQuery.trim() !== "") {
-          const q = searchQuery.toLowerCase().trim();
-          const matchName = item.name.toLowerCase().includes(q);
-          const matchCat = item.category.toLowerCase().includes(q);
-          const matchDesc = (item.description || "").toLowerCase().includes(q);
-          return matchName || matchCat || matchDesc;
-        }
-        return true;
-      });
-    }, [menuItems, selectedCategory, activeFilter, searchQuery]);
-
-    // Group filtered items by category for elegant presentation
-    const groupedCategories = React.useMemo(() => {
-      const groups = {};
-      filteredItems.forEach((item) => {
-        if (!groups[item.category]) groups[item.category] = [];
-        groups[item.category].push(item);
-      });
-      return groups;
-    }, [filteredItems]);
-
-    const orderedVisibleCategories = categories.filter((cat) => groupedCategories[cat] && groupedCategories[cat].length > 0);
+    const cuisineHighlights = [
+      "South Indian",
+      "North Indian & Punjabi",
+      "Indo-Chinese",
+      "Pav Bhaji & Street Eats",
+      "Special Jain Creations",
+      "Beverages & Desserts"
+    ];
 
     return h(
       "section",
@@ -965,317 +922,121 @@
           h(
             "p",
             { className: "text-sm sm:text-base text-[#091735]/80 leading-relaxed" },
-            "Explore Kuubera's complete official 12-page menu book in our interactive flipbook below, or search and filter across all 14 pure vegetarian & Jain categories. South Indian (7:00 AM – 10:30 PM) • Pav Bhaji (10:00 AM – 11:30 PM) • Punjabi, Chinese & Soups (11:00 AM – 11:30 PM)."
+            "Explore Kuubera's complete official 12-page menu book in our interactive flipbook below, or browse all 450 dishes with detailed descriptions and food photographs in our digital menu. South Indian (7:00 AM – 10:30 PM) • Pav Bhaji (10:00 AM – 11:30 PM) • Punjabi, Chinese & Soups (11:00 AM – 11:30 PM)."
           )
         ),
 
         // Interactive 12-Page Official Menu Book & Visual Card Showcase
         h(RoyalMenuBookShowcase, { onOpenPrintableMenu }),
 
-        // Interactive Controls Bar: Search + Quick Filters + Download Full Menu
+        // Premium Royal Blue & Gold Complete Digital Menu Section
         h(
           "div",
           {
+            id: "discover-complete-menu",
             className:
-              "bg-[#10265C] text-[#FFF9EF] p-5 sm:p-6 rounded-sm border-2 border-[#D4AF37] shadow-xl mb-8 space-y-5"
+              "relative mb-14 bg-gradient-to-br from-[#091735] via-[#10265C] to-[#091735] text-[#FFF9EF] rounded-sm border-2 border-[#D4AF37] shadow-[0_24px_64px_rgba(9,23,53,0.45)] overflow-hidden px-6 py-12 sm:px-12 sm:py-16 text-center"
           },
-          // Top Row: Search Input + Quick Filter Pills + Download Button
+          // Ambient Royal Gold Radial Highlight
+          h("div", {
+            className:
+              "absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.16)_0%,_rgba(16,38,92,0.3)_48%,_rgba(9,23,53,0.75)_100%)] pointer-events-none"
+          }),
+          // Inner Fine Architectural Gold Border Frame
+          h("div", {
+            className:
+              "absolute inset-2.5 sm:inset-4 border border-[#D4AF37]/35 rounded-sm pointer-events-none",
+            "aria-hidden": "true"
+          }),
+          // Four Royal Gold Corner Ornaments
+          h("div", { className: "absolute top-2.5 left-2.5 sm:top-4 sm:left-4 w-5 h-5 border-t-2 border-l-2 border-[#D4AF37] pointer-events-none" }),
+          h("div", { className: "absolute top-2.5 right-2.5 sm:top-4 sm:right-4 w-5 h-5 border-t-2 border-r-2 border-[#D4AF37] pointer-events-none" }),
+          h("div", { className: "absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 w-5 h-5 border-b-2 border-l-2 border-[#D4AF37] pointer-events-none" }),
+          h("div", { className: "absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 w-5 h-5 border-b-2 border-r-2 border-[#D4AF37] pointer-events-none" }),
+
+          // Foreground Content
           h(
             "div",
-            { className: "flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4" },
-            // Search Box
+            { className: "relative z-10 max-w-3xl mx-auto flex flex-col items-center" },
             h(
               "div",
-              { className: "relative flex-1 max-w-md" },
-              h(
-                "svg",
-                {
-                  viewBox: "0 0 24 24",
-                  className: "w-4 h-4 text-[#D4AF37] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none",
-                  fill: "none",
-                  stroke: "currentColor",
-                  strokeWidth: "2"
-                },
-                h("circle", { cx: "11", cy: "11", r: "8" }),
-                h("path", { d: "M21 21l-4.35-4.35", strokeLinecap: "round" })
-              ),
-              h("input", {
-                type: "search",
-                value: searchQuery,
-                onChange: (e) => setSearchQuery(e.target.value),
-                placeholder: "Search dishes (e.g. Masala Dosa, Jain Pav Bhaji, Paneer)...",
-                "aria-label": "Search menu dishes",
+              {
                 className:
-                  "w-full pl-10 pr-4 py-2.5 text-sm bg-[#091735] text-[#FFF9EF] placeholder-[#E8D7A5]/55 border border-[#D4AF37]/60 rounded-sm focus:outline-none focus:border-[#D4AF37]"
-              })
+                  "inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-[#091735]/80 border border-[#D4AF37]/60 text-[11px] font-bold uppercase tracking-[0.26em] text-[#E8D7A5] mb-5"
+              },
+              h("span", { className: "w-2 h-2 rounded-full bg-[#D4AF37]" }),
+              "INTERACTIVE DIGITAL MENU • 450 PURE VEG DISHES"
+            ),
+            h(
+              "h3",
+              {
+                className:
+                  "font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-[#D4AF37] drop-shadow-[0_3px_16px_rgba(9,23,53,0.8)]"
+              },
+              "Discover Our Complete Menu"
+            ),
+            h(GoldOrnamentDivider, { className: "my-5" }),
+            h(
+              "p",
+              {
+                className:
+                  "text-base sm:text-lg text-[#FFF9EF]/92 max-w-2xl mx-auto leading-relaxed font-normal"
+              },
+              "Explore 450 dishes across our diverse cuisines, with detailed descriptions and food photographs."
             ),
 
-            // Quick Filter Pills: All | Popular | Jain | South Indian | North Indian
+            // Subtle Cuisine Highlights Strip
             h(
               "div",
-              { className: "flex items-center gap-2 flex-wrap" },
-              h("span", { className: "text-[11px] uppercase tracking-widest text-[#E8D7A5] mr-1 hidden sm:inline" }, "Filter:"),
-              QUICK_FILTERS.map((flt) => {
-                const active = activeFilter === flt;
-                return h(
-                  "button",
+              { className: "mt-6 flex flex-wrap items-center justify-center gap-2" },
+              cuisineHighlights.map((cuisine) =>
+                h(
+                  "span",
                   {
-                    key: flt,
-                    type: "button",
-                    onClick: () => {
-                      setActiveFilter(flt);
-                      if (flt === "South Indian" || flt === "North Indian") {
-                        setSelectedCategory("All Categories");
-                      }
-                    },
-                    className: `px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-sm border transition-all ${
-                      active
-                        ? "bg-[#D4AF37] text-[#091735] border-[#D4AF37] shadow-sm"
-                        : "bg-[#091735]/80 text-[#E8D7A5] border-[#D4AF37]/40 hover:border-[#D4AF37]"
-                    }`
+                    key: cuisine,
+                    className:
+                      "px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] bg-[#091735]/70 text-[#E8D7A5] border border-[#D4AF37]/35 rounded-sm"
                   },
-                  flt === "Jain" ? "Jain Friendly" : flt
-                );
-              })
+                  cuisine
+                )
+              )
             ),
 
-            // Toggle Photo Cards + DOWNLOAD FULL MENU Button
+            // Primary Metallic Gold CTA Button linked to External Digital Menu
             h(
               "div",
-              { className: "flex items-center gap-2.5 shrink-0" },
+              { className: "mt-9 flex flex-col items-center gap-3 w-full sm:w-auto" },
               h(
-                "button",
+                "a",
                 {
-                  type: "button",
-                  onClick: () => setShowPhotosOnCards(!showPhotosOnCards),
+                  href: digitalMenuUrl,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
                   className:
-                    "px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider bg-[#091735] text-[#E8D7A5] border border-[#D4AF37]/45 rounded-sm hover:border-[#D4AF37] transition-all"
+                    "group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-7 sm:px-10 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] bg-gradient-to-r from-[#C59B27] via-[#D4AF37] to-[#E8D7A5] text-[#091735] border-2 border-[#F5E9C4]/90 rounded-sm shadow-[0_12px_32px_rgba(212,175,55,0.35)] hover:shadow-[0_16px_42px_rgba(212,175,55,0.55)] hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 transition-all duration-300"
                 },
-                showPhotosOnCards ? "Hide Photo Slots" : "Show Photo Slots"
-              ),
-              h(
-                "button",
-                {
-                  type: "button",
-                  onClick: onOpenPrintableMenu,
-                  className:
-                    "inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm hover:bg-[#a31c2d] transition-all shadow-md"
-                },
+                h("span", null, "EXPLORE ALL 450 DISHES & PHOTOS"),
                 h(
                   "svg",
-                  { viewBox: "0 0 24 24", className: "w-4 h-4 text-[#D4AF37]", fill: "none", stroke: "currentColor", strokeWidth: "2" },
-                  h("path", { d: "M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3", strokeLinecap: "round", strokeLinejoin: "round" })
-                ),
-                "DOWNLOAD FULL MENU"
-              )
-            )
-          ),
-
-          // 14 Category Navigation Tabs
-          h(
-            "div",
-            { className: "pt-3 border-t border-[#D4AF37]/25" },
-            h(
-              "div",
-              { className: "flex items-center gap-2 overflow-x-auto pb-1.5 hide-scrollbar" },
-              ["All Categories", ...categories].map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return h(
-                  "button",
                   {
-                    key: cat,
-                    type: "button",
-                    onClick: () => setSelectedCategory(cat),
-                    className: `shrink-0 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all ${
-                      isSelected
-                        ? "bg-[#D4AF37] text-[#091735] font-bold shadow-md"
-                        : "bg-[#091735]/60 text-[#FFF9EF]/85 hover:bg-[#091735] hover:text-[#D4AF37] border border-[#D4AF37]/25"
-                    }`
+                    viewBox: "0 0 24 24",
+                    className: "w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1",
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: "2.4",
+                    "aria-hidden": "true"
                   },
-                  cat
-                );
-              })
+                  h("path", { d: "M7 17L17 7M9 7h8v8", strokeLinecap: "round", strokeLinejoin: "round" })
+                )
+              ),
+              h(
+                "p",
+                { className: "text-[11px] tracking-wider uppercase text-[#E8D7A5]/75" },
+                "Opens Kuubera's Dedicated Digital Menu Experience"
+              )
             )
           )
         ),
-
-        // Menu Results Count & Clear Filter Bar
-        h(
-          "div",
-          { className: "flex items-center justify-between gap-4 mb-8 text-xs text-[#091735]/75" },
-          h(
-            "p",
-            null,
-            `Showing ${filteredItems.length} verified pure vegetarian dishes`,
-            selectedCategory !== "All Categories" ? ` in "${selectedCategory}"` : "",
-            activeFilter !== "All" ? ` • Filter: ${activeFilter}` : "",
-            searchQuery ? ` • Search: "${searchQuery}"` : ""
-          ),
-          (selectedCategory !== "All Categories" || activeFilter !== "All" || searchQuery !== "") &&
-            h(
-              "button",
-              {
-                type: "button",
-                onClick: () => {
-                  setSelectedCategory("All Categories");
-                  setActiveFilter("All");
-                  setSearchQuery("");
-                },
-                className: "text-[#8B1726] font-semibold uppercase tracking-wider hover:underline"
-              },
-              "Reset All Filters ×"
-            )
-        ),
-
-        // Empty State if search matches nothing
-        orderedVisibleCategories.length === 0
-          ? h(
-              "div",
-              {
-                className:
-                  "text-center py-16 px-4 bg-white border border-[#D4AF37]/40 rounded-sm shadow-sm"
-              },
-              h(
-                "p",
-                { className: "font-serif text-2xl text-[#10265C] font-bold mb-2" },
-                "No dishes matched your current search or filter."
-              ),
-              h(
-                "p",
-                { className: "text-sm text-[#091735]/70 mb-6" },
-                "Try clearing your search filter or exploring all 14 menu categories."
-              ),
-              h(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => {
-                    setSelectedCategory("All Categories");
-                    setActiveFilter("All");
-                    setSearchQuery("");
-                  },
-                  className:
-                    "px-6 py-2.5 text-xs font-semibold uppercase tracking-widest bg-[#10265C] text-[#D4AF37] border border-[#D4AF37] rounded-sm"
-                },
-                "Show All Menu Categories"
-              )
-            )
-          : // Category Groups & Dish Cards Grid
-            h(
-              "div",
-              { className: "space-y-14" },
-              orderedVisibleCategories.map((categoryName) => {
-                const items = groupedCategories[categoryName];
-                return h(
-                  "div",
-                  { key: categoryName, className: "space-y-6" },
-                  // Category Banner Heading
-                  h(
-                    "div",
-                    {
-                      className:
-                        "flex items-center justify-between border-b-2 border-[#D4AF37] pb-3"
-                    },
-                    h(
-                      "div",
-                      { className: "flex items-center gap-3" },
-                      h("span", { className: "w-2.5 h-2.5 rotate-45 bg-[#8B1726] border border-[#D4AF37]" }),
-                      h(
-                        "h3",
-                        {
-                          className:
-                            "font-serif text-2xl sm:text-3xl font-bold text-[#10265C] uppercase tracking-wide"
-                        },
-                        categoryName
-                      )
-                    ),
-                    h(
-                      "span",
-                      {
-                        className:
-                          "text-xs font-semibold uppercase tracking-widest text-[#10265C]/70"
-                      },
-                      `${items.length} ${items.length === 1 ? "Dish" : "Dishes"}`
-                    )
-                  ),
-
-                  // Dish Cards Grid
-                  h(
-                    "div",
-                    { className: "grid grid-cols-1 md:grid-cols-2 gap-5" },
-                    items.map((dish) => {
-                      const priceObj = formatDishPrice(dish.price);
-                      const hasUploadedPhoto = Boolean(dish.image && dish.image.trim() !== "");
-
-                      return h(
-                        "div",
-                        {
-                          key: dish.id,
-                          className:
-                            "group bg-white border border-[#D4AF37]/40 rounded-sm p-5 shadow-sm hover:shadow-lg hover:border-[#D4AF37] transition-all duration-300 flex flex-col justify-between gap-4"
-                        },
-                        // Optional Dish Photo Slot (Always shown if owner uploaded a photo, or when user toggles Show Photo Slots)
-                        (hasUploadedPhoto || showPhotosOnCards) &&
-                          h(KuuberaPhotoSlot, {
-                            imageUrl: dish.image,
-                            title: dish.name,
-                            recommendedPath: dish.recommendedImagePath,
-                            categoryBadge: dish.category,
-                            className: "w-full h-56 sm:h-60 mb-1 rounded-sm"
-                          }),
-
-                        h(
-                          "div",
-                          { className: "space-y-2" },
-                          // Top Badges Row: Pure Veg + Popular + Jain (No Prices Displayed)
-                          h(
-                            "div",
-                            { className: "flex items-center justify-between gap-2 flex-wrap" },
-                            h(
-                              "div",
-                              { className: "flex items-center gap-2 flex-wrap" },
-                              h(VegIndicator, { showLabel: false }),
-                              dish.isPopular &&
-                                h(
-                                  "span",
-                                  {
-                                    className:
-                                      "px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#8B1726]/10 text-[#8B1726] border border-[#8B1726]/30 rounded-sm"
-                                  },
-                                  "★ Popular"
-                                ),
-                              dish.isJain && h(JainIndicator, { lightMode: true })
-                            )
-                          ),
-
-                          // Dish Name with Dotted Leader
-                          h(
-                            "div",
-                            { className: "flex items-baseline justify-between gap-2 pt-1" },
-                            h(
-                              "h4",
-                              {
-                                className:
-                                  "font-serif text-xl font-bold text-[#091735] group-hover:text-[#8B1726] transition-colors"
-                              },
-                              dish.name
-                            )
-                          ),
-
-                          // Description
-                          dish.description &&
-                            h(
-                              "p",
-                              { className: "text-xs sm:text-sm text-[#091735]/75 leading-relaxed" },
-                              dish.description
-                            )
-                        )
-                      );
-                    })
-                  )
-                );
-              })
-            ),
 
         // Bottom Banner Note on Pricing Integrity & Download Menu CTA
         h(
