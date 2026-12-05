@@ -1221,7 +1221,7 @@
                             title: dish.name,
                             recommendedPath: dish.recommendedImagePath,
                             categoryBadge: dish.category,
-                            className: "w-full h-44 mb-1 rounded-sm"
+                            className: "w-full h-56 sm:h-60 mb-1 rounded-sm"
                           }),
 
                         h(

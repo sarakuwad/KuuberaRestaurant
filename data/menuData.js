@@ -161,8 +161,8 @@ window.KUUBERA_MENU_ITEMS = [
   m("dosa-11", "Ghee Mysore Masala Dosa (Special)", "South Indian", "South Indian", 240, "Special Mysore masala dosa roasted in pure aromatic ghee.", { isPopular: true }),
   m("dosa-12", "Cheese Mysore Dosa", "South Indian", "South Indian", 240, "Mysore dosa topped with melted cheese.", { isJain: true }),
   m("dosa-13", "Cheese Mysore Masala Dosa", "South Indian", "South Indian", 270, "Spicy Mysore masala dosa generously topped with grated cheese.", { isPopular: true }),
-  m("dosa-14", "Rava Dosa", "South Indian", "South Indian", 190, "Crisp netted semolina crepe seasoned with cumin, black pepper, and herbs.", { isJain: true }),
-  m("dosa-15", "Rava Masala Dosa", "South Indian", "South Indian", 210, "Crispy semolina rava dosa filled with spiced potato masala."),
+  m("dosa-14", "Rava Dosa", "South Indian", "South Indian", 190, "Crisp netted semolina crepe seasoned with cumin, black pepper, and herbs.", { isJain: true, image: "./assets/images/menu/rava-dosa.webp" }),
+  m("dosa-15", "Rava Masala Dosa", "South Indian", "South Indian", 210, "Crispy semolina rava dosa filled with spiced potato masala.", { image: "./assets/images/menu/rava-dosa.webp" }),
   m("dosa-16", "Onion Rava Sada", "South Indian", "South Indian", 190, "Crisp semolina dosa studded with finely chopped onions and green chillies."),
   m("dosa-17", "Onion Rava Masala", "South Indian", "South Indian", 210, "Onion semolina rava dosa with spiced potato filling."),
   m("dosa-18", "Paper Sada Dosa", "South Indian", "South Indian", 280, "Extra-long, wafer-thin crispy paper dosa served with sambar and chutneys.", { isJain: true }),
@@ -181,7 +181,7 @@ window.KUUBERA_MENU_ITEMS = [
   // UTTAPAM
   m("utt-1", "Plain Uttapam", "South Indian", "South Indian", 160, "Thick, savoury South Indian rice-lentil pancake served with sambar and chutney.", { isJain: true }),
   m("utt-2", "Masala Uttapam", "South Indian", "South Indian", 180, "Thick uttapam topped with spiced masala and herbs."),
-  m("utt-3", "Onion Uttapam", "South Indian", "South Indian", 190, "Fluffy uttapam topped with caramelized chopped onions and coriander."),
+  m("utt-3", "Onion Uttapam", "South Indian", "South Indian", 190, "Fluffy uttapam topped with caramelized chopped onions, green chillies, and fresh coriander.", { image: "./assets/images/menu/chilli-onion-uttapam.webp" }),
   m("utt-4", "Tomato Uttapam", "South Indian", "South Indian", 190, "Savoury uttapam topped with fresh ripe tomatoes and herbs.", { isJain: true }),
   m("utt-5", "Onion Tomato Uttapam", "South Indian", "South Indian", 190, "Classic uttapam topped with juicy tomatoes, onions, and green chillies.", { isPopular: true }),
   m("utt-6", "Cheese Uttapam", "South Indian", "South Indian", 190, "Plain uttapam generously topped with grated cheese.", { isJain: true }),
@@ -213,7 +213,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("mh-2", "Poha", "Maharashtrian", "Snacks", 90, "Classic light and fluffy Maharashtrian Kanda Poha topped with farsan and fresh coriander.", { isPopular: true }),
   m("mh-3", "Vada Pav", "Maharashtrian", "Snacks", 40, "Mumbai & Pune's iconic spiced potato fritter tucked inside soft pav with spicy dry garlic chutney.", { isPopular: true, image: "./assets/images/menu/vada-pav.webp" }),
   m("mh-4", "Misal Pav", "Maharashtrian", "Snacks", 150, "Zesty sprouted moth bean usal topped with farsan, onions, and coriander, served with pav.", { isPopular: true, image: "./assets/images/menu/misal-pav.webp" }),
-  m("mh-5", "Kanda Bhaji", "Maharashtrian", "Snacks", 120, "Crispy golden-fried onion and gram flour fritters—perfect with hot masala tea.", { isPopular: true }),
+  m("mh-5", "Kanda Bhaji", "Maharashtrian", "Snacks", 120, "Crispy golden-fried onion and gram flour fritters—perfect with hot masala tea.", { isPopular: true, image: "./assets/images/menu/kanda-bhaji.webp" }),
   m("mh-6", "Puri Bhaji", "Maharashtrian", "North Indian", 210, "Puffed golden puris served with homestyle spiced potato bhaji."),
   m("mh-7", "Pitthala Bhakri (Kuubera Special)", "Maharashtrian", "North Indian", 280, "Authentic rural Maharashtrian tempered gram-flour pitthala served with hot freshly patted bhakri and thecha.", { isJain: true, isPopular: true, image: "./assets/images/menu/pitthala-bhakri.webp" }),
   m("mh-8", "Matki Bhakri", "Maharashtrian", "North Indian", 290, "Spiced sprouted moth bean matki usal served with traditional jowar/bajra bhakri."),
@@ -223,7 +223,7 @@ window.KUUBERA_MENU_ITEMS = [
   // ==========================================================================
   // PAGE 2: SNACKS, SANDWICHES & BURGERS
   // ==========================================================================
-  m("snk-1", "Sabudana Wada", "Snacks", "Snacks", 120, "Crispy deep-fried sago and crushed peanut patties served with sweetened curd/chutney (Fasting friendly).", { isJain: false, isPopular: true }),
+  m("snk-1", "Sabudana Wada", "Snacks", "Snacks", 120, "Crispy deep-fried sago and crushed peanut patties served with sweetened curd/chutney (Fasting friendly).", { isJain: false, isPopular: true, image: "./assets/images/menu/sabudana-wada.webp" }),
   m("snk-2", "Sabudana Khichadi", "Snacks", "Snacks", 120, "soaked tapioca pearls tossed with roasted peanuts, cumin, and mild green chillies.", { isPopular: true }),
   m("snk-3", "Batata Wada (With Chatani & Sambar)", "Snacks", "Snacks", 120, "Hot golden gram-flour coated spiced potato balls served with chutney and sambar."),
   m("snk-4", "Dahi Wada", "Snacks", "Snacks", 160, "Soft lentil dumplings soaked in chilled seasoned yogurt, topped with sweet tamarind and mint chutneys.", { isJain: true, isPopular: true }),
@@ -288,7 +288,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("piz-6", "Paneer Tikka Pizza", "Pav Bhaji & Street Food", "Street Food", 330, "Fusion pizza topped with spiced tandoori paneer tikka cubes, capsicum, and cheese.", { isJain: true, isPopular: true }),
 
   // CHAAT
-  m("cht-1", "Pani Puri (10 Puri)", "Pav Bhaji & Street Food", "Street Food", 90, "Plate of 10 crispy puris served with tangy mint-coriander pani, sweet tamarind chutney, and filling.", { isJain: true, isPopular: true }),
+  m("cht-1", "Pani Puri (10 Puri)", "Pav Bhaji & Street Food", "Street Food", 90, "Plate of 10 crispy puris served with tangy mint-coriander pani, sweet tamarind chutney, and filling.", { isJain: true, isPopular: true, image: "./assets/images/menu/pani-puri.webp" }),
   m("cht-2", "Sukhi Bhel", "Pav Bhaji & Street Food", "Street Food", 110, "Dry crunchy puffed rice tossed with sev, farsan, dry chutney, and fresh coriander.", { isJain: true }),
   m("cht-3", "Chowpati Bhel (Oli Bhel)", "Pav Bhaji & Street Food", "Street Food", 140, "Mumbai Chowpatty-style wet bhel tossed with sweet-and-sour tamarind and mint chutneys.", { isJain: true, isPopular: true, image: "./assets/images/menu/bhel.webp" }),
   m("cht-4", "Shev Batata Puri", "Pav Bhaji & Street Food", "Street Food", 150, "Crisp flat puris topped with diced potatoes, three chutneys, and fine nylon sev."),
@@ -504,7 +504,7 @@ window.KUUBERA_MENU_ITEMS = [
   // PAGE 6 & PAGE 7: CHINESE — APPETIZERS, GRAVY, RICE & NOODLES
   // ==========================================================================
   // CHINESE APPETIZERS (Page 7)
-  m("cha-1", "Veg Manchurian Dry", "Chinese", "Chinese", 360, "Crisp vegetable dumplings wok-tossed in a savoury soy, ginger, and bell pepper glaze.", { isJain: true, isPopular: true }),
+  m("cha-1", "Veg Manchurian Dry", "Chinese", "Chinese", 360, "Crisp vegetable dumplings wok-tossed in a savoury soy, ginger, and bell pepper glaze.", { isJain: true, isPopular: true, image: "./assets/images/menu/veg-manchurian-dry.webp" }),
   m("cha-2", "Veg Chilly Dry", "Chinese", "Chinese", 360, "Crispy vegetable bites tossed with green chillies, capsicum, and tangy soy sauce.", { isJain: true }),
   m("cha-3", "Gobi Manchurian Dry", "Chinese", "Chinese", 340, "Crunchy batter-fried cauliflower florets tossed in classic Manchurian sauce.", { isJain: true }),
   m("cha-4", "Veg Crispy", "Chinese", "Chinese", 370, "Crunchy batter-fried seasonal vegetables tossed in a tangy, mildly spiced Schezwan glaze.", { isJain: true, isPopular: true }),
@@ -582,7 +582,7 @@ window.KUUBERA_MENU_ITEMS = [
   m("fjc-6", "Pineapple Fresh Juice", "Beverages", "Beverages", 190, "Tropical freshly extracted pineapple juice.", { isJain: true }),
   m("fjc-7", "Grapes Fresh Juice", "Beverages", "Beverages", 190, "Sweet and tangy fresh black/green grape juice.", { isJain: true }),
   m("fjc-8", "Apple Fresh Juice", "Beverages", "Beverages", 230, "Freshly pressed crisp apple juice.", { isJain: true }),
-  m("fjc-9", "Anar (Pomegranate) Juice", "Beverages", "Beverages", 280, "Antioxidant-rich freshly pressed ruby pomegranate juice.", { isJain: true }),
+  m("fjc-9", "Anar (Pomegranate) Juice", "Beverages", "Beverages", 280, "Antioxidant-rich freshly pressed ruby pomegranate juice.", { isJain: true, image: "./assets/images/menu/pomegranate-juice.webp" }),
   m("fjc-10", "Cocktail Fresh Juice", "Beverages", "Beverages", 230, "Medley of seasonal fresh mixed fruits.", { isJain: true }),
 
   // MOCKTAILS (Page 8)
