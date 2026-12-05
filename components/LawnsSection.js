@@ -873,20 +873,20 @@
 
             h(
               "div",
-              { className: "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5" },
+              { className: "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" },
               MINIMAL_LAWNS_EVENTS.map((ev) =>
                 h(
                   "article",
                   {
                     key: ev.id,
                     className:
-                      "group bg-[#FFFFFF] border border-[#D4AF37]/45 hover:border-[#D4AF37] rounded-sm px-3.5 py-4 sm:px-6 sm:py-5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center justify-between text-center gap-3.5"
+                      "group bg-[#FFFFFF] border border-[#D4AF37]/45 hover:border-[#D4AF37] rounded-sm px-3 py-3.5 sm:px-5 sm:py-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center justify-center text-center gap-2.5"
                   },
                   h(
                     "div",
                     {
                       className:
-                        "w-10 h-10 sm:w-11 sm:h-11 rounded-sm bg-[#10265C] border border-[#D4AF37]/70 flex items-center justify-center shrink-0"
+                        "w-10 h-10 rounded-sm bg-[#10265C] border border-[#D4AF37]/70 flex items-center justify-center shrink-0"
                     },
                     h(LawnsIcon, { type: ev.icon, className: "w-5 h-5 text-[#D4AF37]" })
                   ),
@@ -894,21 +894,27 @@
                     "h3",
                     {
                       className:
-                        "font-serif text-sm sm:text-lg md:text-xl font-bold text-[#10265C] leading-snug"
+                        "font-serif text-sm sm:text-lg font-bold text-[#10265C] leading-snug"
                     },
                     ev.title
-                  ),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => scrollToEnquiry(ev.title),
-                      className:
-                        "inline-flex items-center justify-center gap-1 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#10265C] text-[#D4AF37] border border-[#D4AF37]/65 rounded-sm hover:bg-[#8B1726] hover:text-[#FFF9EF] hover:border-[#D4AF37] transition-colors"
-                    },
-                    "ENQUIRE →"
                   )
                 )
+              )
+            ),
+
+            // Single Prominent Central Enquiry Button Below Grid
+            h(
+              "div",
+              { className: "mt-7 sm:mt-8 text-center" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => scrollToEnquiry(),
+                  className:
+                    "inline-flex items-center justify-center gap-2.5 px-7 sm:px-10 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] bg-[#10265C] text-[#D4AF37] border-2 border-[#D4AF37] rounded-sm shadow-[0_10px_28px_rgba(16,38,92,0.28)] hover:bg-[#091735] hover:text-[#FFF9EF] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+                },
+                "ENQUIRE FOR YOUR EVENT →"
               )
             )
           )
