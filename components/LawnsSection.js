@@ -175,12 +175,11 @@
             },
             [
               "Weddings & Receptions",
-              "Engagement / Sangeet / Mehndi",
-              "Corporate Events & Offsites",
+              "Corporate Events",
               "Birthdays & Anniversaries",
-              "Festivities & Cultural Functions",
-              "Family Reunions & Social Events",
-              "Party Orders & Custom Catering"
+              "Festive Celebrations",
+              "Family Gatherings",
+              "Party Orders & Catering"
             ].map((ev) => h("option", { key: ev, value: ev }, ev))
           )
         ),
@@ -265,12 +264,12 @@
           "Event Vision / Special Requirements (Optional)"
         ),
         h("textarea", {
-          rows: 3,
+          rows: 2,
           value: form.notes,
           onChange: (e) => setForm({ ...form, notes: e.target.value }),
-          placeholder: "Tell us about your occasion, preferred timing (day / evening), decor ideas, or menu requests...",
+          placeholder: "Occasion timing, decor or menu notes...",
           className:
-            "w-full px-3.5 py-2.5 text-sm bg-[#10265C] text-[#FFF9EF] placeholder-[#E8D7A5]/45 border border-[#D4AF37]/45 rounded-sm focus:outline-none focus:border-[#D4AF37]"
+            "w-full px-3.5 py-2 text-sm bg-[#10265C] text-[#FFF9EF] placeholder-[#E8D7A5]/45 border border-[#D4AF37]/45 rounded-sm focus:outline-none focus:border-[#D4AF37]"
         })
       ),
 
@@ -653,13 +652,46 @@
   }
 
   // ==========================================================================
-  // 2. DEDICATED FULL PAGE — KUUBERA LAWNS (EVENTS, CELEBRATIONS & BOOKING)
+  // 2. DEDICATED FULL PAGE — KUUBERA LAWNS (MINIMAL, COMPACT & PHOTOGRAPHY-LED)
   // ==========================================================================
+  const MINIMAL_LAWNS_EVENTS = [
+    { id: "weddings", title: "Weddings & Receptions", icon: "rings" },
+    { id: "corporate", title: "Corporate Events", icon: "briefcase" },
+    { id: "birthdays", title: "Birthdays & Anniversaries", icon: "cake" },
+    { id: "festivities", title: "Festive Celebrations", icon: "sparkle" },
+    { id: "family", title: "Family Gatherings", icon: "users" },
+    { id: "catering", title: "Party Orders & Catering", icon: "dining" }
+  ];
+
+  const COMPACT_VENUE_HIGHLIGHTS = [
+    { label: "Illuminated Waterfall", icon: "waterfall" },
+    { label: "Pure Veg & Jain", icon: "leaf" },
+    { label: "Outdoor Seating", icon: "layout" },
+    { label: "NH-48 Location", icon: "pin" }
+  ];
+
+  const VENUE_PHOTO_STRIP = [
+    {
+      src: "./assets/images/kuubera-lawns-wedding.jpg",
+      alt: "Kuubera Lawns — Daytime floral wedding mandap and waterfall wall"
+    },
+    {
+      src: "./assets/images/kuubera-lawns-corporate.jpg",
+      alt: "Kuubera Lawns — Twilight corporate dining courtyard with illuminated waterfall"
+    },
+    {
+      src: "./assets/images/kuubera-lawns-birthday.jpg",
+      alt: "Kuubera Lawns — Evening birthday celebration stage and candlelit banquet tables"
+    }
+  ];
+
   function KuuberaLawnsPage({ config, onNavigate, initialEventType }) {
     const lawnsData = window.KUUBERA_LAWNS_DATA;
-    const [selectedEventForForm, setSelectedEventForForm] = React.useState(
-      initialEventType || "Weddings & Receptions"
-    );
+    const validInitial = MINIMAL_LAWNS_EVENTS.some((e) => e.title === initialEventType)
+      ? initialEventType
+      : "Weddings & Receptions";
+    const [selectedEventForForm, setSelectedEventForForm] = React.useState(validInitial);
+    const [lightboxPhoto, setLightboxPhoto] = React.useState(null);
 
     if (!lawnsData) return null;
 
@@ -673,66 +705,70 @@
       "div",
       { className: "bg-[#091735] text-[#FFF9EF]" },
 
-      // Cinematic Hero Showcase of Kuubera Lawns
+      // 1. Photography-Led Compact Full-Bleed Hero
       h(
         "section",
-        { className: "relative min-h-[75vh] flex items-end overflow-hidden border-b border-[#D4AF37]/35" },
+        { className: "relative min-h-[52vh] sm:min-h-[60vh] flex items-end overflow-hidden" },
         h("img", {
           src: lawnsData.heroImage,
-          alt: "Kuubera Lawns — Open-air twilight celebration venue",
-          className: "absolute inset-0 w-full h-full object-cover"
+          alt: "Kuubera Lawns — Open-air twilight celebration venue with illuminated waterfall wall",
+          onClick: () =>
+            setLightboxPhoto({
+              src: lawnsData.heroImage,
+              alt: "Kuubera Lawns — Open-Air Twilight Courtyard"
+            }),
+          className: "absolute inset-0 w-full h-full object-cover cursor-zoom-in"
         }),
         h("div", {
           className:
-            "absolute inset-0 bg-gradient-to-t from-[#091735] via-[#091735]/55 to-[#091735]/35 pointer-events-none"
+            "absolute inset-0 bg-gradient-to-t from-[#091735] via-[#091735]/35 to-transparent pointer-events-none"
         }),
         h(
           "div",
-          { className: "relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pb-20" },
+          { className: "relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pb-12" },
           h(
             "div",
-            { className: "max-w-3xl space-y-4 animate-heroEntrance" },
+            { className: "flex flex-col md:flex-row md:items-end justify-between gap-5 animate-heroEntrance" },
             h(
               "div",
-              { className: "inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#E8D7A5]" },
+              { className: "space-y-2" },
               h(
-                "button",
-                { type: "button", onClick: () => onNavigate("home"), className: "hover:text-[#D4AF37] transition-colors" },
-                "HOME"
+                "div",
+                { className: "inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#E8D7A5]" },
+                h(
+                  "button",
+                  { type: "button", onClick: () => onNavigate("home"), className: "hover:text-[#D4AF37] transition-colors" },
+                  "HOME"
+                ),
+                h("span", { className: "text-[#D4AF37]" }, "◆"),
+                h("span", { className: "text-[#D4AF37] font-semibold" }, "KUUBERA LAWNS")
               ),
-              h("span", { className: "text-[#D4AF37]" }, "◆"),
-              h("span", { className: "text-[#D4AF37] font-semibold" }, "KUUBERA LAWNS")
-            ),
-            h(
-              "h1",
-              {
-                className:
-                  "font-serif text-4xl sm:text-6xl md:text-7xl font-semibold uppercase tracking-[0.06em] text-[#FFF9EF] leading-[1.08]"
-              },
-              lawnsData.headline
-            ),
-            h(
-              "p",
-              { className: "font-serif italic text-2xl sm:text-3xl text-[#D4AF37]" },
-              lawnsData.tagline
-            ),
-            h(
-              "p",
-              { className: "text-sm sm:text-base text-[#FFF9EF]/90 leading-relaxed max-w-2xl" },
-              lawnsData.description
+              h(
+                "h1",
+                {
+                  className:
+                    "font-serif text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[0.08em] text-[#FFF9EF] leading-none drop-shadow-[0_4px_20px_rgba(9,23,53,0.9)]"
+                },
+                "KUUBERA LAWNS"
+              ),
+              h(
+                "p",
+                { className: "font-display italic text-lg sm:text-2xl text-[#D4AF37] tracking-wide" },
+                "Celebrate Under the Open Sky"
+              )
             ),
             h(
               "div",
-              { className: "pt-4 flex flex-wrap items-center gap-4" },
+              { className: "flex items-center gap-3 shrink-0" },
               h(
                 "button",
                 {
                   type: "button",
                   onClick: () => scrollToEnquiry("Weddings & Receptions"),
                   className:
-                    "px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFFFFF] border border-[#D4AF37]/70 rounded-sm shadow-lg hover:bg-[#a1252e] transition-all"
+                    "px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37] rounded-sm shadow-lg hover:bg-[#a31c2d] transition-all"
                 },
-                "Enquire for an Event"
+                "ENQUIRE NOW"
               ),
               h(
                 "button",
@@ -740,99 +776,138 @@
                   type: "button",
                   onClick: () => onNavigate("menu"),
                   className:
-                    "px-7 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] bg-[#10265C]/85 text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm hover:bg-[#D4AF37] hover:text-[#091735] transition-all backdrop-blur-sm"
+                    "px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] bg-[#10265C]/85 text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm hover:bg-[#D4AF37] hover:text-[#091735] transition-all backdrop-blur-sm"
                 },
-                "Explore Catering Menu"
+                "VIEW MENU"
               )
             )
           )
         )
       ),
 
-      // Warm Ivory Editorial Section: 6 Event & Celebration Categories
+      // 2. Single Compact Venue Highlights Icon Strip (No descriptions or individual boxes)
       h(
-        "section",
-        { className: "bg-[#FFF9EF] text-[#091735] py-20 md:py-28" },
+        "div",
+        {
+          className:
+            "bg-[#091735] border-y border-[#D4AF37]/45"
+        },
         h(
           "div",
-          { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
+          {
+            className:
+              "max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-4 grid grid-cols-2 md:grid-cols-4 gap-y-2.5 gap-x-2 sm:gap-x-4 md:gap-0 md:divide-x md:divide-[#D4AF37]/25"
+          },
+          COMPACT_VENUE_HIGHLIGHTS.map((item) =>
+            h(
+              "div",
+              {
+                key: item.label,
+                className: "flex items-center justify-center gap-1.5 sm:gap-2.5 px-1 sm:px-2 min-w-0"
+              },
+              h(LawnsIcon, { type: item.icon, className: "w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#D4AF37] shrink-0" }),
+              h(
+                "span",
+                {
+                  className:
+                    "text-[10px] sm:text-xs font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-[#FFF9EF] leading-tight sm:whitespace-nowrap text-center"
+                },
+                item.label
+              )
+            )
+          )
+        )
+      ),
+
+      // 3. Compact Ivory Section: Venue Photography Strip + 6 Minimal Event Cards (3x2 Desktop / 2x3 Mobile)
+      h(
+        "section",
+        { className: "bg-[#FFF9EF] text-[#091735] py-10 sm:py-14" },
+        h(
+          "div",
+          { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12" },
+
+          // Venue Photography Strip (Primary Visual Attraction)
           h(
             "div",
-            { className: "text-center max-w-3xl mx-auto mb-14" },
-            h(
-              "p",
-              { className: "text-xs font-semibold uppercase tracking-[0.28em] text-[#8B1726] mb-2" },
-              "EVENTS & OCCASIONS AT KUUBERA LAWNS"
-            ),
-            h(
-              "h2",
-              { className: "font-serif text-3xl sm:text-5xl font-semibold uppercase tracking-wide text-[#10265C]" },
-              "Host Every Milestone With Grace"
-            ),
-            h(GoldOrnamentDivider, { className: "my-4" }),
-            h(
-              "p",
-              { className: "text-sm sm:text-base text-[#091735]/80 leading-relaxed" },
-              "Whether you are planning a grand open-air wedding reception, a focused corporate dinner, or an intimate family festivity, our outdoor courtyard and pure vegetarian kitchen adapt effortlessly to your celebration."
+            { className: "grid grid-cols-3 gap-2.5 sm:gap-4" },
+            VENUE_PHOTO_STRIP.map((photo) =>
+              h(
+                "button",
+                {
+                  key: photo.src,
+                  type: "button",
+                  onClick: () => setLightboxPhoto(photo),
+                  "aria-label": `Expand ${photo.alt}`,
+                  className:
+                    "group relative aspect-[4/3] rounded-sm overflow-hidden border border-[#D4AF37]/50 bg-[#091735] shadow-md cursor-zoom-in focus:outline-none focus:border-[#D4AF37]"
+                },
+                h("img", {
+                  src: photo.src,
+                  alt: photo.alt,
+                  loading: "lazy",
+                  className:
+                    "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                })
+              )
             )
           ),
 
+          // Minimal Event Cards Grid: 3x2 Desktop, 2x3 Mobile
           h(
             "div",
-            { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" },
-            lawnsData.eventTypes.map((ev) =>
+            null,
+            h(
+              "div",
+              { className: "text-center mb-6 sm:mb-8" },
               h(
-                "article",
+                "h2",
                 {
-                  key: ev.id,
                   className:
-                    "bg-[#FFFFFF] border border-[#D4AF37]/40 rounded-sm p-7 shadow-sm hover:shadow-xl hover:border-[#D4AF37] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-5"
+                    "font-serif text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.08em] text-[#10265C]"
                 },
+                "EVENTS & CELEBRATIONS"
+              ),
+              h(GoldOrnamentDivider, { className: "mt-2.5" })
+            ),
+
+            h(
+              "div",
+              { className: "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5" },
+              MINIMAL_LAWNS_EVENTS.map((ev) =>
                 h(
-                  "div",
-                  { className: "space-y-3.5" },
+                  "article",
+                  {
+                    key: ev.id,
+                    className:
+                      "group bg-[#FFFFFF] border border-[#D4AF37]/45 hover:border-[#D4AF37] rounded-sm px-3.5 py-4 sm:px-6 sm:py-5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-center justify-between text-center gap-3.5"
+                  },
                   h(
                     "div",
-                    { className: "flex items-center justify-between gap-3" },
-                    h(
-                      "div",
-                      {
-                        className:
-                          "w-12 h-12 rounded-sm bg-[#10265C] border border-[#D4AF37]/60 flex items-center justify-center"
-                      },
-                      h(LawnsIcon, { type: ev.icon, className: "w-6 h-6 text-[#D4AF37]" })
-                    ),
-                    h(
-                      "span",
-                      { className: "text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B1726]" },
-                      "Pure Veg & Jain"
-                    )
+                    {
+                      className:
+                        "w-10 h-10 sm:w-11 sm:h-11 rounded-sm bg-[#10265C] border border-[#D4AF37]/70 flex items-center justify-center shrink-0"
+                    },
+                    h(LawnsIcon, { type: ev.icon, className: "w-5 h-5 text-[#D4AF37]" })
                   ),
-                  h("h3", { className: "font-serif text-2xl font-semibold text-[#10265C]" }, ev.title),
-                  h("p", { className: "text-xs font-semibold uppercase tracking-wider text-[#D4AF37]" }, ev.subtitle),
-                  h("p", { className: "text-sm text-[#091735]/80 leading-relaxed" }, ev.description),
                   h(
-                    "ul",
-                    { className: "space-y-1.5 pt-2 border-t border-[#D4AF37]/25" },
-                    ev.highlights.map((hl) =>
-                      h(
-                        "li",
-                        { key: hl, className: "text-xs font-medium text-[#10265C] flex items-center gap-2" },
-                        h("span", { className: "text-[#D4AF37]" }, "◆"),
-                        hl
-                      )
-                    )
+                    "h3",
+                    {
+                      className:
+                        "font-serif text-sm sm:text-lg md:text-xl font-bold text-[#10265C] leading-snug"
+                    },
+                    ev.title
+                  ),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => scrollToEnquiry(ev.title),
+                      className:
+                        "inline-flex items-center justify-center gap-1 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#10265C] text-[#D4AF37] border border-[#D4AF37]/65 rounded-sm hover:bg-[#8B1726] hover:text-[#FFF9EF] hover:border-[#D4AF37] transition-colors"
+                    },
+                    "ENQUIRE →"
                   )
-                ),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => scrollToEnquiry(ev.title),
-                    className:
-                      "w-full py-2.5 px-4 text-xs font-semibold uppercase tracking-[0.18em] bg-[#10265C] text-[#FFF9EF] border border-[#D4AF37]/50 rounded-sm hover:bg-[#8B1726] transition-colors"
-                  },
-                  `Enquire for ${ev.title.split(" & ")[0]} →`
                 )
               )
             )
@@ -840,96 +915,88 @@
         )
       ),
 
-      // Deep Royal Blue Venue Highlights & Interactive Booking Enquiry Section
+      // 4. Compact Royal Blue Event Enquiry Section (Venue Photo + Preserved Enquiry Form)
       h(
         "section",
         {
           id: "lawns-enquiry-form",
-          className: "bg-[#10265C] text-[#FFF9EF] py-20 md:py-28 border-t border-[#D4AF37]/35"
+          className: "bg-[#10265C] text-[#FFF9EF] py-10 sm:py-14 border-t border-[#D4AF37]/40"
         },
         h(
           "div",
           { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
           h(
             "div",
-            { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 items-start" },
-            // Left: Venue Highlights & Direct Contact Info (5 cols)
-            h(
-              "div",
-              { className: "lg:col-span-5 space-y-6" },
-              h(
-                "div",
-                null,
-                h(
-                  "p",
-                  { className: "text-xs font-semibold uppercase tracking-[0.26em] text-[#D4AF37] mb-2" },
-                  "PLAN YOUR GATHERING"
-                ),
-                h(
-                  "h2",
-                  { className: "font-serif text-3xl sm:text-4xl font-semibold uppercase text-[#FFF9EF]" },
-                  "Begin Planning Your Celebration"
-                ),
-                h(
-                  "p",
-                  { className: "text-sm text-[#E8D7A5]/90 leading-relaxed mt-3" },
-                  "Share your preferred date, event type, and guest estimate. Our Kuubera Lawns hospitality team will connect directly with you to arrange a site visit and craft a tailored pure vegetarian or Jain dining menu."
-                )
-              ),
-
-              h(
-                "div",
-                { className: "space-y-3.5" },
-                lawnsData.venueHighlights.map((hl) =>
-                  h(
-                    "div",
-                    {
-                      key: hl.title,
-                      className: "flex items-start gap-3.5 p-4 bg-[#091735]/75 border border-[#D4AF37]/30 rounded-sm"
-                    },
-                    h(
-                      "div",
-                      {
-                        className:
-                          "w-9 h-9 rounded-sm bg-[#10265C] border border-[#D4AF37]/50 flex items-center justify-center shrink-0 mt-0.5"
-                      },
-                      h(LawnsIcon, { type: hl.icon, className: "w-4 h-4 text-[#D4AF37]" })
-                    ),
-                    h(
-                      "div",
-                      null,
-                      h("h4", { className: "font-serif text-lg font-semibold text-[#FFF9EF]" }, hl.title),
-                      h("p", { className: "text-xs text-[#E8D7A5]/80 leading-relaxed mt-0.5" }, hl.desc)
-                    )
-                  )
-                )
-              ),
-
-              // Venue Address & Party Order Notice
-              h(
-                "div",
-                { className: "p-5 bg-[#091735] border border-[#D4AF37]/45 rounded-sm space-y-2 text-xs text-[#E8D7A5]" },
-                h("p", { className: "font-semibold uppercase tracking-[0.2em] text-[#D4AF37]" }, lawnsData.partyOrderNotice),
-                h("p", null, config.contact.addressLines.join(" ")),
-                h("p", { className: "text-[#FFF9EF] font-medium" }, `Open Daily: ${config.contact.openingHours}`)
-              )
-            ),
-
-            // Right: Interactive Event Booking Enquiry Form (7 cols)
+            { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch" },
+            // Left: Venue Photograph & Essential Contact Bar (5 cols)
             h(
               "div",
               {
                 className:
-                  "lg:col-span-7 bg-[#091735] border border-[#D4AF37]/55 rounded-sm p-6 sm:p-9 shadow-2xl"
+                  "lg:col-span-5 relative rounded-sm overflow-hidden border border-[#D4AF37]/55 bg-[#091735] shadow-xl flex flex-col justify-between min-h-[240px] lg:min-h-0"
               },
               h(
                 "div",
-                { className: "pb-5 mb-5 border-b border-[#D4AF37]/25" },
-                h("h3", { className: "font-serif text-2xl sm:text-3xl font-semibold text-[#D4AF37]" }, "Kuubera Lawns Event Enquiry"),
+                { className: "relative flex-1 min-h-[200px] overflow-hidden" },
+                h("img", {
+                  src: lawnsData.heroImage,
+                  alt: "Kuubera Lawns twilight venue setup",
+                  loading: "lazy",
+                  onClick: () =>
+                    setLightboxPhoto({
+                      src: lawnsData.heroImage,
+                      alt: "Kuubera Lawns — Twilight Venue Setup"
+                    }),
+                  className: "w-full h-full object-cover cursor-zoom-in hover:scale-105 transition-transform duration-700"
+                }),
+                h("div", {
+                  className:
+                    "absolute inset-0 bg-gradient-to-t from-[#091735] via-transparent to-transparent pointer-events-none"
+                })
+              ),
+              h(
+                "div",
+                { className: "p-4 sm:p-5 bg-[#091735] border-t border-[#D4AF37]/35 space-y-1.5 text-xs" },
                 h(
                   "p",
-                  { className: "text-xs text-[#E8D7A5]/80 mt-1" },
-                  "Sends your occasion details straight to our team on WhatsApp (+91 90281 67333) for immediate assistance and site-visit scheduling."
+                  { className: "font-serif text-lg font-bold text-[#D4AF37] uppercase tracking-wider" },
+                  "Book Kuubera Lawns"
+                ),
+                h(
+                  "p",
+                  { className: "text-[#E8D7A5]/90" },
+                  "Gat No. 91, Varve Budruk, Near Khed Shivapur (NH-48), Pune"
+                ),
+                h(
+                  "div",
+                  { className: "flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[#FFF9EF] font-medium" },
+                  h("span", null, config.contact.openingHours),
+                  h(
+                    "a",
+                    {
+                      href: `tel:${config.contact.phoneClean}`,
+                      className: "text-[#D4AF37] hover:underline font-semibold"
+                    },
+                    config.contact.phoneDisplay
+                  )
+                )
+              )
+            ),
+
+            // Right: Preserved Interactive Event Booking Enquiry Form (7 cols)
+            h(
+              "div",
+              {
+                className:
+                  "lg:col-span-7 bg-[#091735] border border-[#D4AF37]/55 rounded-sm p-5 sm:p-7 shadow-2xl"
+              },
+              h(
+                "div",
+                { className: "pb-3.5 mb-4 border-b border-[#D4AF37]/25" },
+                h(
+                  "h2",
+                  { className: "font-serif text-2xl sm:text-3xl font-bold text-[#D4AF37]" },
+                  "Event Enquiry"
                 )
               ),
               h(LawnsEnquiryForm, {
@@ -940,7 +1007,53 @@
             )
           )
         )
-      )
+      ),
+
+      // Lightbox Modal for Venue Photographs
+      lightboxPhoto &&
+        h(
+          "div",
+          {
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": lightboxPhoto.alt,
+            onClick: () => setLightboxPhoto(null),
+            className:
+              "fixed inset-0 z-50 bg-[#091735]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
+          },
+          h(
+            "div",
+            {
+              onClick: (e) => e.stopPropagation(),
+              className:
+                "max-w-5xl w-full bg-[#10265C] border border-[#D4AF37]/75 rounded-sm overflow-hidden shadow-2xl"
+            },
+            h(
+              "div",
+              { className: "px-5 py-3 bg-[#091735] border-b border-[#D4AF37]/35 flex items-center justify-between gap-4" },
+              h(
+                "span",
+                { className: "font-serif text-base sm:text-lg font-semibold text-[#D4AF37] uppercase tracking-wider truncate" },
+                "KUUBERA LAWNS"
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setLightboxPhoto(null),
+                  className:
+                    "px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-[#8B1726] text-[#FFF9EF] border border-[#D4AF37]/60 rounded-sm"
+                },
+                "Close ✕"
+              )
+            ),
+            h("img", {
+              src: lightboxPhoto.src,
+              alt: lightboxPhoto.alt,
+              className: "w-full max-h-[80vh] object-contain bg-[#091735]"
+            })
+          )
+        )
     );
   }
 

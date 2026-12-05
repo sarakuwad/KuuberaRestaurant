@@ -10,35 +10,26 @@
   const { KuuberaLogo, GoldOrnamentDivider, FeatureGoldIcon, KuuberaPhotoSlot } = window.KuuberaBrand;
 
   const ABOUT_FEATURES = [
+    { title: "Pure Vegetarian & Jain", icon: "leaf" },
+    { title: "Multi-Cuisine Dining", icon: "cloche" },
+    { title: "Family-Friendly Ambience", icon: "family" },
+    { title: "Freshly Prepared Food", icon: "flame" },
+    { title: "Comfortable Seating", icon: "palace" },
+    { title: "Warm Hospitality", icon: "heartHands" }
+  ];
+
+  const ABOUT_HIGHLIGHT_CARDS = [
     {
-      title: "Pure Vegetarian Dining",
-      desc: "100% pure vegetarian kitchen with dedicated Jain food preparation available on request.",
-      icon: "leaf"
+      title: "Clean Kitchen & Dining",
+      desc: "Clean surroundings and hygienic food preparation."
     },
     {
-      title: "Diverse Multi-Cuisine Menu",
-      desc: "From crisp South Indian dosas to rich Punjabi curries, Indo-Chinese starters, and Mumbai street eats.",
-      icon: "cloche"
+      title: "Authentic Jain Options",
+      desc: "Freshly prepared Jain delicacies."
     },
     {
-      title: "Family-Friendly Atmosphere",
-      desc: "Spacious, neat, and welcoming seating designed for families, children, elders, and group travellers.",
-      icon: "family"
-    },
-    {
-      title: "Freshly Prepared Food",
-      desc: "Cooked fresh to order in a clean kitchen with a visible food preparation area praised by guests.",
-      icon: "flame"
-    },
-    {
-      title: "Comfortable Dining",
-      desc: "Thoughtfully designed interiors with scenic surroundings near Khed Shivapur on the Pune–Satara highway.",
-      icon: "palace"
-    },
-    {
-      title: "Warm Hospitality",
-      desc: "Courteous, well-mannered, and attentive staff committed to making every meal memorable.",
-      icon: "heartHands"
+      title: "Prime Highway Location",
+      desc: "Near Khed Shivapur, Pune–Satara Highway."
     }
   ];
 
@@ -268,7 +259,7 @@
     );
   }
 
-  // 4. ABOUT KUUBERA SECTION (Editorial Layout + 6 Gold Pillars)
+  // 4. ABOUT KUUBERA SECTION (Minimal Editorial Layout + 6 Compact Pillars)
   function AboutSection({ config, isFullPage = false, onNavigate }) {
     const aboutImg = config.brandImages && config.brandImages.aboutSectionPhoto;
 
@@ -276,38 +267,37 @@
       "section",
       {
         id: "about-section",
-        className: "bg-[#FFF9EF] text-[#091735] py-20 md:py-28 relative overflow-hidden"
+        className: "bg-[#FFF9EF] text-[#091735] py-10 sm:py-14 relative overflow-hidden"
       },
       h(
         "div",
         { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
         h(
           "div",
-          { className: "grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" },
-          // Left Column: Live Video or Framed Photograph Showcase (5 cols)
+          { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" },
+          // Left Column: Framed Photograph Showcase (5 cols)
           h(
             "div",
             { className: "lg:col-span-5 relative group" },
             h("div", {
               className:
-                "absolute -inset-3 border-2 border-[#D4AF37]/50 translate-x-3 translate-y-3 pointer-events-none hidden sm:block"
+                "absolute -inset-2.5 border-2 border-[#D4AF37]/45 translate-x-2.5 translate-y-2.5 pointer-events-none hidden sm:block"
             }),
             h(
               "div",
-              { className: "relative shadow-2xl border border-[#D4AF37] bg-[#091735]" },
+              { className: "relative shadow-xl border border-[#D4AF37] bg-[#091735]" },
               h(KuuberaPhotoSlot, {
                 imageUrl: (aboutImg && aboutImg.imageUrl) || "./assets/images/kuubera-window-dining.webp",
                 title: (aboutImg && aboutImg.title) || "Kuubera Pure Veg Dining Ambience",
                 recommendedPath: (aboutImg && aboutImg.recommendedPath) || "assets/images/kuubera-window-dining.webp",
-                categoryBadge: "ABOUT KUUBERA",
-                className: "w-full h-[380px] sm:h-[440px]"
+                className: "w-full h-[280px] sm:h-[340px]"
               }),
               // Royal Corner Caption Plaque
               h(
                 "div",
                 {
                   className:
-                    "bg-[#10265C] text-[#FFF9EF] px-5 py-4 border-t border-[#D4AF37] flex items-center justify-between"
+                    "bg-[#10265C] text-[#FFF9EF] px-4 py-3 border-t border-[#D4AF37] flex items-center justify-between"
                 },
                 h(
                   "div",
@@ -320,7 +310,7 @@
                   h(
                     "p",
                     { className: "text-xs text-[#E8D7A5]" },
-                    "Near Khed Shivapur Toll Plaza, Pune"
+                    "Near Khed Shivapur, Pune"
                   )
                 ),
                 h(
@@ -335,67 +325,45 @@
             )
           ),
 
-          // Right Column: Editorial Story & 6 Gold Feature Cards (7 cols)
+          // Right Column: Concise Philosophy & 6 Compact Feature Cards (7 cols)
           h(
             "div",
-            { className: "lg:col-span-7 space-y-6" },
+            { className: "lg:col-span-7 space-y-5" },
             h(
               "div",
-              { className: "inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#8B1726]" },
-              h("span", { className: "h-[1px] w-8 bg-[#8B1726]" }),
-              "OUR HOSPITALITY PHILOSOPHY"
-            ),
-
-            h(
-              "h2",
-              {
-                className:
-                  "font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#10265C] tracking-wide leading-tight"
-              },
-              "THE ART OF PURE VEGETARIAN DINING"
-            ),
-
-            h(
-              "div",
-              { className: "space-y-4 text-[#091735]/85 text-base sm:text-lg leading-relaxed font-normal" },
+              { className: "space-y-2.5" },
               h(
-                "p",
-                null,
-                "At Kuubera, we believe that great food brings people together. Every visit is an opportunity to enjoy delicious vegetarian cuisine, warm hospitality and memorable moments with family and friends."
+                "h2",
+                {
+                  className:
+                    "font-serif text-3xl sm:text-4xl font-bold text-[#10265C] tracking-wide leading-tight"
+                },
+                "The Art of Pure Vegetarian Dining"
               ),
               h(
                 "p",
-                null,
-                "Whether you're stopping by for breakfast, enjoying a relaxed lunch or sharing dinner with your loved ones, Kuubera welcomes you with an experience worth remembering."
+                { className: "text-[#091735]/80 text-base sm:text-lg leading-relaxed font-normal" },
+                "Exceptional vegetarian cuisine, elegant ambience and warm hospitality."
               )
             ),
 
-            // 6 Highlighted Features with Elegant Gold Icons
+            // 6 Compact Feature Cards (Icons & Headings Only)
             h(
               "div",
-              { className: "pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4" },
+              { className: "pt-1 grid grid-cols-2 gap-2.5 sm:gap-3.5" },
               ABOUT_FEATURES.map((feat) =>
                 h(
                   "div",
                   {
                     key: feat.title,
                     className:
-                      "flex items-start gap-3.5 p-4 rounded-sm bg-white border border-[#D4AF37]/35 shadow-sm hover:shadow-md hover:border-[#D4AF37] transition-all duration-300"
+                      "flex items-center gap-2.5 sm:gap-3.5 px-3 py-2.5 sm:px-4 sm:py-3 rounded-sm bg-white border border-[#D4AF37]/40 shadow-sm hover:shadow-md hover:border-[#D4AF37] transition-all duration-300"
                   },
                   h(FeatureGoldIcon, { type: feat.icon }),
                   h(
-                    "div",
-                    null,
-                    h(
-                      "h3",
-                      { className: "font-serif text-base font-bold text-[#10265C]" },
-                      feat.title
-                    ),
-                    h(
-                      "p",
-                      { className: "text-xs text-[#091735]/75 mt-1 leading-relaxed" },
-                      feat.desc
-                    )
+                    "h3",
+                    { className: "font-serif text-xs sm:text-base font-bold text-[#10265C] leading-snug" },
+                    feat.title
                   )
                 )
               )
@@ -404,7 +372,7 @@
             !isFullPage &&
               h(
                 "div",
-                { className: "pt-4 flex flex-wrap items-center gap-4" },
+                { className: "pt-2 flex flex-wrap items-center gap-3" },
                 h(
                   "button",
                   {
@@ -434,39 +402,18 @@
             "div",
             {
               className:
-                "mt-20 pt-16 border-t border-[#D4AF37]/30 grid grid-cols-1 md:grid-cols-3 gap-8"
+                "mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-[#D4AF37]/30 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
             },
-            h(
-              "div",
-              { className: "bg-[#10265C] text-[#FFF9EF] p-8 rounded-sm border border-[#D4AF37]/60 shadow-xl" },
-              h("p", { className: "text-xs uppercase tracking-[0.22em] text-[#D4AF37] mb-2" }, "01 • Hygiene & Transparency"),
-              h("h3", { className: "font-serif text-2xl font-bold text-[#FFF9EF] mb-3" }, "Spotless Kitchen & Dining"),
+            ABOUT_HIGHLIGHT_CARDS.map((card) =>
               h(
-                "p",
-                { className: "text-sm text-[#E8D7A5]/90 leading-relaxed" },
-                "Guests consistently highlight our neat, spacious dining hall, clean washrooms, and visible food preparation area that inspires complete confidence in our hygiene standards."
-              )
-            ),
-            h(
-              "div",
-              { className: "bg-[#10265C] text-[#FFF9EF] p-8 rounded-sm border border-[#D4AF37]/60 shadow-xl" },
-              h("p", { className: "text-xs uppercase tracking-[0.22em] text-[#D4AF37] mb-2" }, "02 • Custom Dietary Care"),
-              h("h3", { className: "font-serif text-2xl font-bold text-[#FFF9EF] mb-3" }, "Authentic Jain Options"),
-              h(
-                "p",
-                { className: "text-sm text-[#E8D7A5]/90 leading-relaxed" },
-                "Whether you crave Jain Pav Bhaji, Jain Sabji-Roti meals, or South Indian delicacies, our kitchen thoughtfully prepares no-onion, no-garlic dishes with generous portions for families."
-              )
-            ),
-            h(
-              "div",
-              { className: "bg-[#10265C] text-[#FFF9EF] p-8 rounded-sm border border-[#D4AF37]/60 shadow-xl" },
-              h("p", { className: "text-xs uppercase tracking-[0.22em] text-[#D4AF37] mb-2" }, "03 • Ideal Highway Landmark"),
-              h("h3", { className: "font-serif text-2xl font-bold text-[#FFF9EF] mb-3" }, "Near Khed Shivapur"),
-              h(
-                "p",
-                { className: "text-sm text-[#E8D7A5]/90 leading-relaxed" },
-                "Conveniently situated at Gat No. 91, Varve Budruk, Kuubera is a cherished stop for families travelling along the Pune–Satara highway or visiting Ketkawale Balaji Temple and Trimandir."
+                "div",
+                {
+                  key: card.title,
+                  className:
+                    "bg-[#10265C] text-[#FFF9EF] px-5 py-5 sm:px-6 sm:py-6 rounded-sm border border-[#D4AF37]/60 shadow-lg"
+                },
+                h("h3", { className: "font-serif text-xl sm:text-2xl font-bold text-[#D4AF37] mb-1.5" }, card.title),
+                h("p", { className: "text-sm text-[#FFF9EF]/90 leading-relaxed" }, card.desc)
               )
             )
           )
@@ -482,7 +429,7 @@
       "section",
       {
         className:
-          "relative bg-[#8B1726] text-[#FFF9EF] py-20 md:py-24 overflow-hidden border-y-2 border-[#D4AF37]"
+          "relative bg-[#8B1726] text-[#FFF9EF] py-12 sm:py-16 overflow-hidden border-y-2 border-[#D4AF37]"
       },
       h(
         "div",
@@ -497,24 +444,16 @@
         { className: "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
         h(
           "div",
-          { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center" },
+          { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" },
           // Left Column: Crimson & Gold Royal Typography (7 cols)
           h(
             "div",
-            { className: "lg:col-span-7 space-y-6 text-center lg:text-left" },
-            h(
-              "span",
-              {
-                className:
-                  "inline-block px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] bg-[#091735]/40 text-[#E8D7A5] border border-[#D4AF37]/60 rounded-sm"
-              },
-              "THE KUUBERA DINING EXPERIENCE"
-            ),
+            { className: "lg:col-span-7 space-y-4 text-center lg:text-left" },
             h(
               "h2",
               {
                 className:
-                  "font-serif text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-wide leading-tight gold-metallic-text"
+                  "font-serif text-3xl sm:text-4xl font-bold uppercase tracking-wide leading-tight gold-metallic-text"
               },
               "GOOD FOOD. GREAT COMPANY. UNFORGETTABLE MOMENTS."
             ),
@@ -522,7 +461,7 @@
               "p",
               {
                 className:
-                  "text-base sm:text-lg md:text-xl text-[#FFF9EF]/95 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light"
+                  "text-base sm:text-lg text-[#FFF9EF]/95 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light"
               },
               "From everyday cravings to memorable family gatherings, Kuubera is where good food and togetherness come naturally."
             ),
@@ -530,7 +469,7 @@
               "div",
               {
                 className:
-                  "pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+                  "pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5"
               },
               h(
                 "button",
@@ -538,7 +477,7 @@
                   type: "button",
                   onClick: onOpenReservation,
                   className:
-                    "w-full sm:w-auto px-7 py-3.5 text-xs font-bold uppercase tracking-[0.22em] bg-[#D4AF37] text-[#091735] rounded-sm shadow-lg hover:bg-[#E8D7A5] transition-all"
+                    "w-full sm:w-auto px-7 py-3 text-xs font-bold uppercase tracking-[0.22em] bg-[#D4AF37] text-[#091735] rounded-sm shadow-lg hover:bg-[#E8D7A5] transition-all"
                 },
                 "PLAN A FAMILY VISIT"
               ),
@@ -548,14 +487,14 @@
                   type: "button",
                   onClick: onExploreMenu,
                   className:
-                    "w-full sm:w-auto px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] bg-transparent text-[#FFF9EF] border border-[#D4AF37] rounded-sm hover:bg-[#091735]/50 transition-all"
+                    "w-full sm:w-auto px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] bg-transparent text-[#FFF9EF] border border-[#D4AF37] rounded-sm hover:bg-[#091735]/50 transition-all"
                 },
                 "BROWSE MENU"
               )
             )
           ),
 
-          // Right Column: Live Kuubera Video / Photo Showcase (5 cols)
+          // Right Column: Kuubera Exterior Photograph Showcase (5 cols)
           h(
             "div",
             { className: "lg:col-span-5" },
@@ -563,14 +502,13 @@
               "div",
               {
                 className:
-                  "p-2.5 bg-[#091735]/80 border-2 border-[#D4AF37] shadow-[0_15px_40px_rgba(0,0,0,0.45)] rounded-sm group"
+                  "p-2 bg-[#091735]/80 border-2 border-[#D4AF37] shadow-[0_15px_40px_rgba(0,0,0,0.45)] rounded-sm group"
               },
               h(KuuberaPhotoSlot, {
                 imageUrl: (specialImg && specialImg.imageUrl) || "./assets/images/kuubera-exterior-sunset.webp",
                 title: (specialImg && specialImg.title) || "Kuubera Pure Veg Exterior",
                 recommendedPath: (specialImg && specialImg.recommendedPath) || "assets/images/kuubera-exterior-sunset.webp",
-                categoryBadge: "TOGETHERNESS",
-                className: "w-full h-72 sm:h-80"
+                className: "w-full h-56 sm:h-64"
               })
             )
           )

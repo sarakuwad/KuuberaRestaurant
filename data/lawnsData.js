@@ -82,7 +82,7 @@ window.KUUBERA_LAWNS_DATA = {
     },
     {
       title: "100% Pure Veg & Jain Hospitality",
-      desc: "Backed by Kuubera Pure Veg's spotless kitchen, offering curated vegetarian and dedicated no-onion, no-garlic Jain menus for every guest.",
+      desc: "Backed by Kuubera Pure Veg's clean kitchen, offering curated vegetarian and dedicated no-onion, no-garlic Jain menus for every guest.",
       icon: "leaf"
     },
     {
